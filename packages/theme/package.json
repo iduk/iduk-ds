@@ -1,10 +1,13 @@
 {
   "name": "@iduk-ds/theme",
-  "version": "0.4.0",
-  "description": "입력 4개(primary, neutral, radius, font)와 선택 입력(palette, brandDark)으로 theme.css를 만드는 생성기와 기본 테마",
+  "version": "0.5.1",
+  "description": "브랜드 컬러 하나로 완성하는 Tailwind CSS v4, shadcn/ui 테마. 국내 서비스 화면을 AI와 함께 만드세요.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://iduk-ds.vercel.app",
+  "bugs": {
+    "url": "https://github.com/iduk/iduk-ds/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iduk/iduk-ds.git",
