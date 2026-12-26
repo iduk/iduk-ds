@@ -286,7 +286,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "체크박스",
-      "description": "선택 = 진한 면(selected) + on-selected 체크, 선택 안 함 = border-control 테두리(3:1). 기본값 해제. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "선택 = brand-primary 면 + brand-on-primary 체크, 선택 안 함 = border-control 테두리(3:1). 기본값 해제. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [
         "radix-ui"
       ],
@@ -305,7 +305,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "라디오 그룹",
-      "description": "선택 = 진한 면 + on-selected 점, 선택 안 함 = border-control 테두리(3:1). 선택 타일 · 선택 행(RadioGroupCard)을 포함한다. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "선택 = brand-primary 면 + brand-on-primary 점, 선택 안 함 = border-control 테두리(3:1). 선택 타일 · 선택 행(RadioGroupCard)을 포함한다. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [
         "radix-ui"
       ],

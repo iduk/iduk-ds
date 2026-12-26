@@ -77,7 +77,7 @@ npx @iduk-ds/theme --config ds.config.json --out src/theme.css
 | 유틸리티 | 역할 |
 |---|---|
 | `selected` · `on-selected` | 선택 상태의 면 · 테두리 · 인디케이터와 그 위 글자. 밝은 화면은 `fg`와 같은 진한색, 어두운 화면은 밝은색으로 뒤집힌다. 브랜드와 무관하다 |
-| `selected-mark` | 선택 면 위의 체크 · 점. 입력색 그대로이고 면과 4.5:1이 안 되면 `on-selected`와 같다(라임은 밝은 화면에서 라임, 어두운 화면에서 진한색). 쓰는 범위는 [brand.md](brand.md) 4절 |
+| `selected-mark` | 진한 `selected` 면 위의 작은 표시(Timeline 완료 단계의 체크). 입력색 그대로이고 면과 4.5:1이 안 되면 `on-selected`와 같음(라임은 밝은 화면에서 라임, 어두운 화면에서 진한색). 쓰는 범위는 [brand.md](brand.md) 4절 |
 | `price-discount` | 할인율 글자. 오류색과 역할이 달라 이름을 나눈다 |
 | `date-holiday` | 달력의 일요일 · 공휴일 글자 |
 

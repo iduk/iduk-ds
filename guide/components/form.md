@@ -117,13 +117,14 @@ export default [
 
 | 컨트롤 | 꺼짐 | 켜짐 | 비활성 |
 |---|---|---|---|
-| Checkbox | `border-border-control` · `bg-surface` | `bg-selected` + `selected-mark` 체크(일부 선택은 가로줄) | `bg-surface-muted` · 체크 `fg-disabled` |
-| Radio | 같다 | `bg-selected` + `selected-mark` 점 | 같다 |
+| Checkbox | `border-border-control` · `bg-surface` | `bg-brand-primary` + `brand-on-primary` 체크(일부 선택은 가로줄) | `bg-surface-muted` · 체크 `fg-disabled` |
+| Radio | 같다 | `bg-brand-primary` + `brand-on-primary` 점 | 같다 |
 | Switch | 트랙 `border-strong` + 흰 손잡이(`brand-on-dark`) | 트랙 `brand-primary` + 손잡이 `brand-on-primary` | 투명도 40% |
 
 - 체크박스 · 라디오의 `border-control`은 배경 · 면과 3:1이다. 꺼짐 상태는 테두리가 컨트롤의 유일한 모양이라 3:1이 필요하다.
+- 선택한 체크박스 · 라디오 면: 입력색 그대로라 밝은 입력색에서는 배경 대비 3:1 미만. 선택 상태는 면 위의 체크 · 점(4.5:1 이상)으로 전달.
 - 꺼진 스위치의 트랙은 3:1의 예외로 옅게 둔다(밝은 화면 약 1.5:1). 진한 회색은 켜진 것보다 눈에 띈다. 켜짐과 꺼짐은 손잡이 위치와 옆 라벨이 함께 전한다.
-- 체크박스 · 라디오의 선택 면은 진한색(`selected`)이고 그 위의 작은 표시만 브랜드 색(`selected-mark`)이다. 켜진 스위치는 주요 버튼과 배경색 · 그 위의 색이 같다([brand.md](../brand.md) 4절). 상태는 체크 · 점 · 손잡이 위치가 함께 전달한다.
+- 선택한 체크박스 · 라디오와 켜진 스위치는 주요 버튼과 배경색 · 그 위의 색이 같다([brand.md](../brand.md) 4절). 상태는 체크 · 점 · 손잡이 위치가 함께 전달한다.
 - 가격 · 혜택을 비교하며 고르면 점 라디오 대신 `RadioGroupCard`를 쓴다([choose.md](choose.md)).
 - 기본은 체크 안 함 · 꺼짐이다. 유료 · 동의 항목을 미리 선택해 두지 않는다([compliance.md](../compliance.md) 2절).
 

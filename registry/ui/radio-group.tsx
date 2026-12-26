@@ -1,4 +1,4 @@
-// @iduk-ds radio-group v0.3.1
+// @iduk-ds radio-group v0.4.0
 "use client"
 
 import * as React from "react"
@@ -11,16 +11,16 @@ function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGr
 }
 
 /*
- * 선택 = 진한 면(selected) + 브랜드 색 점(selected-mark). Checkbox 와 같은 면 방식이다. 선택 안 함 = border-control 테두리(바탕 대비 3:1).
+ * 선택 = 켜진 스위치와 같은 색(brand-primary 면 + brand-on-primary 점). Checkbox 와 같은 면 방식이다. 선택 안 함 = border-control 테두리(바탕 대비 3:1).
  */
 function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "relative aspect-square size-5 shrink-0 rounded-full border border-border-control bg-surface text-on-selected motion-safe:transition-colors",
+        "relative aspect-square size-5 shrink-0 rounded-full border border-border-control bg-surface motion-safe:transition-colors",
         "aria-invalid:border-danger-fg",
-        "data-[state=checked]:border-selected data-[state=checked]:bg-selected",
+        "data-[state=checked]:border-brand-primary data-[state=checked]:bg-brand-primary",
         "disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-fg-disabled",
         "disabled:data-[state=checked]:border-border disabled:data-[state=checked]:bg-surface-muted disabled:data-[state=checked]:text-fg-disabled",
         "pointer-coarse:after:absolute pointer-coarse:after:-inset-3",
@@ -28,7 +28,7 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
       )}
       {...props}
     >
-      <RadioGroupPrimitive.Indicator data-slot="radio-group-indicator" className="relative flex items-center justify-center text-selected-mark data-disabled:text-fg-disabled">
+      <RadioGroupPrimitive.Indicator data-slot="radio-group-indicator" className="relative flex items-center justify-center text-brand-on-primary data-disabled:text-fg-disabled">
         <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>

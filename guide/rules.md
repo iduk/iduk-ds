@@ -45,7 +45,7 @@
 | Hover | `surface-hover`(버튼 제외) | 그대로 | 그대로 |
 | Pressed | `surface-pressed` | 그대로 | 그대로 |
 | Focus | 그대로 | 그대로 | 6절 |
-| Selected | 체크박스 · 라디오 · 칩 · 날짜는 `selected` + `on-selected`, 선택 타일은 `selected` 2px 테두리, 목록 행은 `surface-muted`, 탭은 `fg` + `selected` 인디케이터. 체크 · 점만 `selected-mark`, 켜진 스위치는 `brand-primary` + `brand-on-primary`([brand.md](brand.md) 4절) | `fg` | 그대로 |
+| Selected | 체크박스 · 라디오 · 켜진 스위치는 `brand-primary` + `brand-on-primary`, 칩 · 날짜는 `selected` + `on-selected`, 선택 타일은 `selected` 2px 테두리, 목록 행은 `surface-muted`, 탭은 `fg` + `selected` 인디케이터([brand.md](brand.md) 4절) | `fg` | 그대로 |
 | Read-only | `surface-subtle` | `fg` | 그대로 |
 | Disabled | `surface-muted` | `fg-disabled` | `border`(또는 없음) |
 | Invalid | 그대로 | 오류 문구는 `danger-fg` | `border-danger-fg`, 아이콘 + 글자를 함께 둔다 |
