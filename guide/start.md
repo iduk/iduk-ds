@@ -1,0 +1,86 @@
+# 적용 방법
+
+사람과 AI 에이전트가 같은 규칙을 읽는다. 값은 토큰이 갖고, 규칙 문서는 토큰 이름 · 역할 · 규칙을 다룬다. 이 문서는 어디를 어떤 순서로 읽고 무엇을 하는지만 적는다. 색 · 크기 · 문구를 규칙 문서에 없이 새로 만들지 않는다. 없으면 멈추고 결정을 요청한다.
+
+## 0. 먼저 읽는다
+
+1. [rules.md](rules.md): 토큰 · 글자 · 크기 · 반경 · 상태 · 포커스 · 경계 · 그림자 · 컴포넌트 선택.
+2. 만들려는 컴포넌트의 `components/*.md`. 색은 [brand.md](brand.md), 법 규정은 [compliance.md](compliance.md).
+
+문서 전체 색인은 [llms.txt](llms.txt).
+
+## 1. 테마
+
+프로젝트마다 바꾸는 값은 `primary` · `neutral` · `radius` · `font`와 선택 `palette` · `brandDark` 뿐이다. 새 입력을 늘리지 않는다.
+
+```bash
+pnpm add @iduk-ds/theme
+npx ds-theme --primary '#0068B7' --out src/theme.css      # 값은 프로젝트의 브랜드 값
+```
+
+```css
+@import "tailwindcss";
+@import "./theme.css";
+```
+
+- `npx shadcn@latest init`이 앱 CSS에 넣은 `:root` · `.dark`의 색 · `--radius` 값과 `@theme inline` 블록은 지운다. `theme.css`가 같은 이름(`--background` · `--primary` · `--border` · `--ring` · `--radius` 등)을 정하는데, 뒤에 남아 있으면 그 값이 이긴다.
+- 기본 글꼴 파일은 프로젝트가 연결한다([foundations.md](foundations.md) 「기본 글꼴 연결」).
+- 입력색의 명도 · 채도를 대비를 맞추려고 보정하지 않는다. 대비는 그 위의 글자색을 골라 맞춘다(`brandDark`).
+- 생성기가 `알림:`을 내면 [brand.md](brand.md) 5절과 비교해 사용자에게 알린다.
+
+## 2. 컴포넌트
+
+React 19, Tailwind CSS v4, Node.js 22 이상에서 shadcn/ui를 초기화한 프로젝트가 대상이다. `components.json`이 없으면 `npx shadcn@latest init`으로 먼저 만든다.
+
+열림 · 닫힘 움직임은 shadcn 기본 설정의 `tw-animate-css`를 쓴다. 앱 CSS에 없으면 `pnpm add tw-animate-css` 뒤 `@import "tw-animate-css";`를 더한다.
+
+`components.json`에 레지스트리를 등록하고 shadcn CLI로 복사한다. 자체 CLI는 없다.
+
+```json
+{ "registries": { "@iduk-ds": "https://iduk-ds.vercel.app/r/{name}.json" } }
+```
+
+```bash
+npx shadcn@latest add @iduk-ds/button @iduk-ds/field @iduk-ds/input
+```
+
+| 목적 | 레지스트리 이름 | 문서 |
+|---|---|---|
+| 상단 바 · 푸터 · 사이드 메뉴 · 옆 패널 · 브레드크럼 | `app-bar` `footer` `side-nav` `side-panel` `breadcrumb` | [components/layout.md](components/layout.md) |
+| 버튼 | `button` | [components/button.md](components/button.md) |
+| 고르기 · 가격 · 목록 카드 | `radio-group` `stepper` `price` `action-bar` `summary-button` `split-picker` `media-card` | [components/choose.md](components/choose.md) |
+| 검색 · 동의 · 범위 | `search-field` `agreement` `slider` `segmented-control` | [components/form.md](components/form.md) |
+| 폼 기본 | `label` `separator` `field` `input` `textarea` `input-group` `checkbox` `radio-group` `switch` `select` `popover` `calendar` `date-picker` `combobox` | [components/form.md](components/form.md) |
+| 생년월일 · 휴대폰 번호 · 카드 번호 · 인증번호 · 주소 · 간편 로그인 | `format-input` `split-input` `code-field` `address-field` `social-button` | [components/korean-input.md](components/korean-input.md) |
+| 모달 | `dialog` `alert-dialog` | [components/dialog.md](components/dialog.md) |
+| 하단 시트 | `bottom-sheet` | [components/bottom-sheet.md](components/bottom-sheet.md) |
+| 알림 | `toast` | [components/toast.md](components/toast.md) |
+| 탭 | `tabs` | [components/tabs.md](components/tabs.md) |
+| 로딩 | `spinner` `skeleton` (+ `button`의 `loading`) | [components/loading.md](components/loading.md) |
+| 화면 안 안내 · 빈 화면 · 툴팁 | `alert` `empty` `tooltip` | [components/feedback.md](components/feedback.md) |
+| 진행 막대 · 단계 표시 · 결과 화면 · 진행 내역 | `progress` `result` `timeline` | [components/progress.md](components/progress.md) |
+| 캐러셀 · 별점과 후기 · 알림 배지 · 지표 · 사진과 파일 첨부 | `carousel` `rating` `count-badge` `stat` `attachment` | [components/content.md](components/content.md) |
+| 목록 | `dropdown-menu` `pagination` `list-row` `accordion` `avatar` `chip` | [components/list.md](components/list.md) |
+| 표시 | `badge` `card` `table` | [components/badge.md](components/badge.md) · [card.md](components/card.md) · [table.md](components/table.md) |
+| 공통 | `cn` `scroll-row` (자동 설치) | `lib/ds.ts`, 옆으로 넘기는 탭 · 칩 줄 |
+
+- 노치 · 화면 키보드 처리는 컴포넌트가 한다. 프로젝트에서 할 일은 세 가지다.
+  - viewport에 `viewport-fit=cover, interactive-widget=resizes-content`를 넣는다.
+  - 직접 만든 아래 고정 바(메시지 입력창 등)에는 `data-ds-bottom-bar`를 붙이고 `bottom-[var(--ds-keyboard,0px)] pb-[calc(--spacing(4)+var(--ds-safe-bottom,0px))]`를 준다.
+  - 구글 로그인은 앱 안 브라우저에서 막히므로 외부 브라우저로 여는 안내를 둔다.
+- 무엇을 쓸지는 [rules.md](rules.md) 9절 표로 고른다. 목록에 없는 컴포넌트(휴대폰 하단 탭 막대 · 차트 등)는 아직 없다. 임의로 만들지 말고 알린다.
+- 복사해 간 컴포넌트는 프로젝트의 파일이다. 모양을 고쳐도 되지만 토큰 이름과 접근성 속성(`aria-*`, 포커스 표시)은 지킨다. 첫 줄 주석 `// @iduk-ds <이름> v<버전>`을 지우지 않는다(어떤 판을 가져왔는지 알려 준다).
+- 입력 항목을 만들면 빈 칸에 보이는 힌트(`placeholder`)를 함께 넣는다. 종류별 문구는 [components/form.md](components/form.md) 「입력 힌트」에 있고, 빠진 곳을 알려 주는 ESLint 규칙도 거기 있다.
+- 문구는 props · children에 넣는다.
+
+## 3. 만든 뒤 확인한다
+
+1. [review-checklist.md](review-checklist.md)를 위에서부터 확인한다. 어긋난 항목은 고치고, 고칠 수 없으면 이유와 함께 알린다.
+2. 법 규정과 닿는 화면(동의 · 해지 · 결제 · 알림)은 [compliance.md](compliance.md) 2절 표를 본다.
+
+## 4. 멈추고 묻는 경우
+
+- 규칙 문서에 없는 색 · 크기 · 상태 · 문구가 필요할 때.
+- 브랜드 색을 두 번째 버튼이나 배지에 쓰고 싶을 때(규칙 위반).
+- 해지 · 거절 · 취소 선택지의 위계를 낮추게 되는 설계일 때(다크 패턴).
+- `[확인 필요]`로 표시된 규칙에 기대야 할 때.

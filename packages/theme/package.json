@@ -1,0 +1,38 @@
+{
+  "name": "@iduk-ds/theme",
+  "version": "0.4.0",
+  "description": "입력 4개(primary, neutral, radius, font)와 선택 입력(palette, brandDark)으로 theme.css를 만드는 생성기와 기본 테마",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://iduk-ds.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iduk/iduk-ds.git",
+    "directory": "packages/theme"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ds-theme": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme.css": "./dist/theme.css"
+  },
+  "scripts": {
+    "build": "tsc && node dist/cli.js --out dist/theme.css"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
