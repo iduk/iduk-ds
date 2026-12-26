@@ -1,5 +1,9 @@
 # iduk/ds
 
+**브랜드 컬러 하나로, 국내 서비스 화면을 AI와 함께.**
+
+컬러를 넣으면 테마가 완성됩니다. 인증번호, 주소 검색, 간편 로그인처럼 국내 서비스에 필요한 컴포넌트를 골라 쓰고, AI 코딩 도구에는 가이드 주소 하나만 알려 주세요.
+
 iduk/ds 디자인 시스템. 테마는 npm 패키지로, 컴포넌트는 shadcn CLI로 복사해 간다.
 
 **[문서 사이트](https://iduk-ds.vercel.app)** · [컴포넌트](https://iduk-ds.vercel.app/components/) · [화면 예시](https://iduk-ds.vercel.app/examples/)
