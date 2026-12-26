@@ -9,8 +9,8 @@ import { useScrollEdge } from "@/lib/ds-scroll-edge"
 /*
  * 화면 아래 고정 영역(shadcn 에 없는 컴포넌트). 합계 + 보조 아이콘 버튼 + 주요 버튼 하나.
  * - 긴 화면을 내려도 총액과 다음 행동이 같이 보인다.
- * - 화면 틀은 className="flex min-h-dvh flex-col" 이고 이 줄이 마지막 자식이다. 이 틀이 있어야 내용이 짧은 화면에서도 버튼이 맨 아래에 놓인다(mt-auto).
- *   틀에 높이가 없으면 짧은 화면에서 버튼이 내용 바로 아래, 화면 중간에 뜬다. 틀이나 바깥 요소에 overflow-hidden · overflow-x-hidden 을 주면 긴 화면에서 붙지 않는다(가로 넘침은 overflow-x-clip 으로 막는다).
+ * - Layout은 className="flex min-h-dvh flex-col" 이고 이 줄이 마지막 자식이다. 이 Layout이 있어야 내용이 짧은 화면에서도 버튼이 맨 아래에 놓인다(mt-auto).
+ *   Layout에 높이가 없으면 짧은 화면에서 버튼이 내용 바로 아래, 화면 중간에 뜬다. Layout이나 바깥 요소에 overflow-hidden · overflow-x-hidden 을 주면 긴 화면에서 붙지 않는다(가로 넘침은 overflow-x-clip 으로 막는다).
  * - 주요 버튼은 하나이고 남은 폭을 채운다(Button size="xl" className="flex-1"). 보조는 variant="outline" size="icon-xl".
  * - 위쪽 선은 내용이 버튼 뒤로 지나갈 때만 보인다. 내용이 짧거나 끝까지 내리면 사라진다. 바로 앞 형제를 보고 판단하므로 본문 바로 다음에 둔다.
  * - 입력칸에 포커스가 갈 때 칸이 이 줄 뒤에 숨지 않게, 설치할 때 html 에 scroll-padding-bottom 을 함께 넣는다(registry.json 의 css).

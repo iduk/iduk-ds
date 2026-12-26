@@ -43,7 +43,7 @@ npx shadcn@latest add @iduk-ds/summary-button @iduk-ds/split-picker @iduk-ds/med
 ## ActionBar
 
 - 합계 줄에는 합계만 놓지 않는다. 수량이 있으면 이름 옆에 수량(`Badge`)을 같이 보여 준다. 수량 조절이 본문 쪽에 있어도 바를 눌러 볼 필요 없이 몇 개인지 보인다. 수량 조절(`Stepper`)을 바 안으로 옮겨도 된다. 이때는 `ActionBarSummary`(값이 바뀌면 읽어 주는 영역) 안에 넣지 않고, 직접 만든 줄에서 `ActionBarValue`에만 `aria-live="polite"`를 준다.
-- 화면 틀(`flex min-h-dvh flex-col`)의 마지막 자식으로 둔다. 이 틀이 없으면 내용이 짧은 화면에서 버튼이 중간에 뜬다([layout.md](layout.md) 「하단 버튼과 화면 끝」). 주요 버튼은 하나이고 보조 행동은 아이콘 버튼(`icon-xl`)으로 줄인다.
+- Layout(`flex min-h-dvh flex-col`)의 마지막 자식으로 둔다. 이 Layout이 없으면 내용이 짧은 화면에서 버튼이 중간에 뜬다([layout.md](layout.md) 「하단 버튼과 화면 끝」). 주요 버튼은 하나이고 보조 행동은 아이콘 버튼(`icon-xl`)으로 줄인다.
 - 버튼은 비활성으로 두지 않는다. 옵션을 안 골랐으면 누를 때 알리고 그 자리로 옮긴다.
 
 고르고, 합계를 보고, 다음으로 가는 화면은 이렇게 조립한다.

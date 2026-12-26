@@ -34,7 +34,7 @@
 - [ ] 아이콘에 `strokeWidth` · `stroke-*`를 따로 주지 않았고, 글자 옆 아이콘에는 색 클래스가 없다. 점은 `rounded-full bg-current`다. 아이콘 + 글자를 4배로 확대해 한글 · 영문 · 숫자가 모두 가운데에 있다. ([rules.md](rules.md) 8절)
 - [ ] 사용자가 계산하거나 다시 열어 볼 일이 없다: 옵션 옆 가격, 바로 바뀌는 합계, 「7일」 같은 계산한 값. ([components/choose.md](components/choose.md))
 - [ ] 같은 줄의 컨트롤 높이가 같다.
-- [ ] 푸터에 사업자 정보와 공정거래위원회 확인 링크가 있고, 넓은 화면에서 접혀 있지 않다. 「개인정보 처리방침」이 이 이름으로 있고 다른 링크와 구분된다. ([compliance.md](compliance.md) 3절) 푸터를 두지 않는 화면은 [components/layout.md](components/layout.md) 「푸터」를 따른다.
+- [ ] 푸터에 사업자 정보와 공정거래위원회 확인 링크가 있고, 넓은 화면에서 접혀 있지 않다. 「개인정보 처리방침」이 이 이름으로 있고 다른 링크와 구분된다. ([compliance.md](compliance.md) 3절) 푸터를 두지 않는 화면은 [components/layout.md](components/layout.md) 「Footer」를 따른다.
 
 ## 문구 · 규정
 

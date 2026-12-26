@@ -19,7 +19,7 @@
 
 ## 컴포넌트 (레지스트리 이름)
 
-- [layout](components/layout.md): `app-bar` `footer` `side-nav` `side-panel` `breadcrumb`, 화면 틀과 폭 기준
+- [layout](components/layout.md): `app-bar` `footer` `side-nav` `side-panel` `breadcrumb`, Layout과 폭 기준
 - [button](components/button.md): `button`, 국내식 위계 7종
 - [form](components/form.md): `label` `separator` `field` `input` `textarea` `input-group` `checkbox` `radio-group` `switch` `select` `popover` `calendar` `date-picker` `combobox` `search-field` `agreement` `slider` `segmented-control`
 - [korean-input](components/korean-input.md): `format-input` `split-input` `code-field` `address-field` `social-button`, 가입 · 본인 확인 입력과 간편 로그인 규정
