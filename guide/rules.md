@@ -12,6 +12,7 @@
 
 - 굵기는 역할로 쓴다: 제목 `font-title`(`text-title-*`가 함께 건다), 라벨 `font-label`(버튼 · 탭 · 배지 · 표 머리 · 필드 라벨), 본문 `font-body`(본문 · 입력값 · 설명). 숫자 굵기(`font-semibold`, `font-bold`)와 700은 쓰지 않는다. 값은 [foundations.md](foundations.md) 7절.
 - 크기는 `text-body-sm`(14px)이 컨트롤 기본이다. `text-caption`(12px)은 배지 · xs 버튼 · Combobox 칩이 쓴다. 입력칸 글자는 모바일 16px(`text-body`), md 이상 14px이다([components/form.md](components/form.md)).
+- 화면마다 가장 중요한 것 하나를 가장 크게 배치
 - 본문 설명은 `fg-tertiary`, 보조 정보는 `fg-secondary`다. 더 옅은 `fg-disabled`는 비활성에만 쓴다.
 
 ## 3. 크기 · 간격
@@ -19,7 +20,7 @@
 토큰 값은 [foundations.md](foundations.md) 8절. 쓰는 규칙만 적는다.
 
 - 같은 줄에 놓이는 컨트롤(Input · Select · Button)은 높이를 맞춘다. 높이 단계를 섞지 않는다.
-- 모바일 하단 고정 행동 버튼은 `xl`(48px), 모바일 단독 입력칸은 `h-control-xl`을 권장한다([components/form.md](components/form.md)).
+- 모바일 하단 고정 행동 버튼은 `xl`(52px), 모바일 단독 입력칸은 `h-control-xl`을 권장한다([components/form.md](components/form.md)).
 - 카드 안쪽은 `p-card`, 요소 간격은 `gap-stack`, 섹션 간격은 `gap-section`, 페이지 여백은 `px-page`(데스크톱 `px-page-lg`)다.
 - 모달은 안쪽 24px, 요소 간격 16px로 카드보다 넓다.
 
@@ -45,10 +46,10 @@
 | Hover | `surface-hover`(버튼 제외) | 그대로 | 그대로 |
 | Pressed | `surface-pressed` | 그대로 | 그대로 |
 | Focus | 그대로 | 그대로 | 6절 |
-| Selected | 체크박스 · 라디오 · 켜진 스위치는 `brand-primary` + `brand-on-primary`, 칩 · 날짜는 `selected` + `on-selected`, 선택 타일은 `selected` 2px 테두리, 목록 행은 `surface-muted`, 탭은 `fg` + `selected` 인디케이터([brand.md](brand.md) 4절) | `fg` | 그대로 |
+| Selected | 체크박스 · 라디오 · 켜진 스위치는 `brand-primary` + `brand-on-primary`, 칩 · 날짜는 `brand-primary` + `brand-on-primary`, 선택 타일은 메인색(`brand-selected`), 목록 행은 `surface-muted`, 탭은 `fg` + `brand-selected` 인디케이터([brand.md](brand.md) 4절) | `fg` | 그대로 |
 | Read-only | `surface-subtle` | `fg` | 그대로 |
 | Disabled | `surface-muted` | `fg-disabled` | `border`(또는 없음) |
-| Invalid | 그대로 | 오류 문구는 `danger-fg` | `border-danger-fg`, 아이콘 + 글자를 함께 둔다 |
+| Invalid | 그대로 | 오류 문구는 `danger-fg` | `border-danger-fg`(선택 칸은 `border-danger-border`), 아이콘 + 글자를 함께 둔다 |
 
 - **색만으로 상태를 알리지 않는다.** Selected는 체크 · 점 · 손잡이 위치 · 인디케이터, Invalid는 아이콘 + 문구가 함께 알린다.
 - Disabled 요소는 Tab으로 가지 않는다. 사용자가 이유를 알아야 하면 Disabled 대신 오류 문구로 알린다.
@@ -82,8 +83,8 @@
 
 - 상단선은 겹치지 않는다. 카드 안의 표는 위 선이 1px이다. 한 화면에 상단선이 다섯을 넘으면 묶음을 줄이거나 제목만 둔다.
 - 행 · 항목 사이는 `border` 1px이다. 진한 선을 쓰지 않는다.
-- **면 · 테두리 · 그림자 중 하나로만 구분한다.** 색 면이 있는 Alert는 테두리를 빼고, 모달은 그림자만 쓰며 제목 아래에도 선을 긋지 않는다. 작은 목록(Popover · Select · Menu)만 테두리와 그림자를 같이 쓴다. 어두운 화면에서는 그림자가 보이지 않기 때문이다.
-- 상자(테두리 + 둥근 모서리)는 **누르거나 입력하는 것**에 쓴다: Button · Input · Select · 선택 타일 · Card(`box`). 읽기만 하는 묶음에는 쓰지 않는다. 상자를 보면 누를 수 있다고 읽힌다.
+- **면 · 테두리 · 그림자 중 하나로 구분하는 것이 기본.** 선택 상태처럼 눈에 띄어야 하면 면과 테두리를 함께 사용 **가능**. 색 면이 있는 Alert는 테두리를 빼고, 모달은 그림자만 쓰며 제목 아래에도 선을 긋지 않는다. 작은 목록(Popover · Select · Menu)만 테두리와 그림자를 같이 쓴다. 어두운 화면에서는 그림자가 보이지 않기 때문이다.
+- 상자(테두리 + 둥근 모서리)는 **누르거나 입력하는 것**에 쓴다: Button · Input · Select · 선택 타일 · Card(`box`). 읽기만 하는 묶음에는 테두리를 두르지 않는다. 상자를 보면 누를 수 있다고 읽힌다. 요약이나 꼭 봐야 할 값(결제 금액, 만료일)은 옅은 면(`Card variant="muted"`)으로 묶는다.
 - 입력칸은 상자를 유지한다. 회색 면만 두면 비활성 · 읽기 전용 칸과 구분되지 않는다.
 
 **그림자**
@@ -113,7 +114,7 @@
 - **선 굵기 · 끝 모양**: 테마의 세 값(`--ds-icon-stroke` · `--ds-icon-cap` · `--ds-icon-join`)이 한 곳에서 정하고, 컴포넌트 안 아이콘과 직접 넣은 lucide 아이콘에 똑같이 걸린다. 아이콘마다 `strokeWidth` · `stroke-*`를 주지 않는다. 선 굵기는 라벨 글자의 세로획 굵기(Pretendard 라벨 500이면 0.104em)이고 아이콘 크기와 무관하다. 끝 모양은 `radius` 입력을 따른다(`none`은 각진 끝, 나머지는 둥근 끝). 바꾸려면 theme.css의 세 값을 고친다.
 - **틀 · 모서리**: 상태 아이콘의 틀(lucide에서는 원)은 `ds-icons`가 사각 틀로 들이고, 모서리 반경을 `--ds-icon-frame`이 정한다. `radius`가 `none`이면 직각, `sm` · `md` · `lg`면 둥근 사각, `full`이면 원이다. 달력 · 복사 · 이미지처럼 lucide 기본 모서리(`rx="2"`)를 가진 아이콘은 목록에 없어도 `--ds-icon-corner`가 같은 방식으로 정한다. 값은 아이콘 안 24칸 좌표라 `px`로 적는다(단위 규칙 대상이 아니다).
 - **굵은 표시**: 작은 상자 안 체크처럼 더 굵어야 하는 곳은 `data-icon-weight="bold"`를 준다(굵기의 1.25배).
-- **색**: 글자 옆 아이콘은 글자색을 따른다(`currentColor`, 색 클래스 없음). 혼자 놓인 아이콘만 `text-icon`(닫기 · 지우기처럼 누르는 것) 또는 `text-icon-subtle`(돋보기 · 펼침 화살표처럼 입력칸 · 목록 안 장식)을 쓴다. 상태 아이콘은 상태색(`text-success-fg` 등)을 쓰고 브랜드 색은 쓰지 않는다.
+- **색**: 글자 옆 아이콘은 글자색을 따른다(`currentColor`, 색 클래스 없음). 혼자 놓인 아이콘만 `text-icon`(닫기 · 지우기처럼 누르는 것) 또는 `text-icon-subtle`(돋보기 · 펼침 화살표처럼 입력칸 · 목록 안 장식)을 쓴다. 상태 아이콘은 상태색(`text-success-fg` 등)을 쓴다.
 - **모양**: 선 아이콘(outline)이 기본이다. 채운 아이콘은 쓰지 않는다. 선택 상태는 면 색으로 알린다. 별점의 별, 누른 찜 하트, 지표의 증감 세모만 채운다.
 - 점 · 동그라미는 아이콘이 아니라 `rounded-full bg-current` 요소로 만든다.
 
@@ -183,6 +184,7 @@
 |---|---|---|
 | 항목이 5개 이하이고 모두 보여야 한다 | `radio-group` | `select` |
 | 가격 · 혜택을 비교하며 고른다(5개 이하) | `radio-group`의 `RadioGroupCard` | 이름만 보이는 `select` |
+| 항목마다 설명이 붙는 선택(결제 · 알림 방식) | `RadioGroupCard layout="row"` + `RadioGroupCardTitle` · `Description` | 이름만 든 타일 |
 | 항목이 많거나 목록에서 고른다 | `select` | 검색이 필요한 긴 목록 |
 | 검색해서 고른다 · 여러 개를 고른다 | `combobox` | 항목이 3개 이하 |
 | 상위 · 하위가 있는 긴 목록(분류 · 지역) | `split-picker` | 끝없이 내리는 `select` |
@@ -240,7 +242,7 @@
 - 긴 글자 · 코드 · 주소는 줄바꿈한다(`break-words`, `white-space: pre-wrap`).
 - 표는 좁은 화면에서 가로로 스크롤시키지 않는 것이 기본이다. 열이 들어가지 않으면 열을 줄이거나 행을 세로로 쌓은 목록으로 바꾼다. 값을 나란히 비교해야 하는 표만 첫 열을 고정(`pin`)하고 스크롤한다. 칸은 줄바꿈이 없어서(긴 글 열만 `wrap`) 열이 찌그러지는 대신 안쪽 컨테이너(`overflow-x-auto`)가 넘침을 받는다.
 - 떠 있는 것(모달 · Popover · Select 목록 · Toast)은 화면 안에 들어온다. 모달은 `max-w-[calc(100%-2rem)]`, Toast는 좌우 16px 여백을 둔다.
-- 입력 글자는 터치 기기에서 16px이다(iOS 확대 방지). 넓은 화면의 14px은 `md:pointer-fine:`으로 마우스 기기에만 준다. 하단 고정 행동 버튼은 48px이다.
+- 입력 글자는 터치 기기에서 16px이다(iOS 확대 방지). 넓은 화면의 14px은 `md:pointer-fine:`으로 마우스 기기에만 준다. 하단 고정 행동 버튼은 52px이다.
 - **눌러지는 면은 보이는 크기와 따로 정한다.** 눌러지는 요소는 터치 화면에서 가로 · 세로 24px 이상이어야 하고, 체크박스 · 라디오 · 스위치 · 지우기(X)처럼 작게 보여야 하는 것은 `pointer-coarse:after:absolute pointer-coarse:after:-inset-3` 로 보이는 크기를 두고 눌러지는 면만 44px 안팎으로 넓힌다(요소에 `relative`). 이웃 요소와 겹치지 않는 간격인지 본다.
 - **올림 색은 마우스가 있는 기기에서만.** `hover:` 변형은 Tailwind 가 `@media (hover: hover)` 로 감싼다. `has-[a:hover]:` · `[&>a:hover]:` 같은 임의 선택자는 `[@media(hover:hover)]:` 를 앞에 붙인다. 안 그러면 터치 뒤에 올림 색이 남는다.
 - **지원 브라우저.** 테마는 색 토큰에 `light-dark()` 를 쓰지만 모르는 브라우저를 위해 같은 값을 `.light` · `.dark` 로 나눠 준 대체 블록이 있다(`@supports not`). 그래서 지원하는 가장 낮은 버전은 Tailwind v4 가 정한다: Chrome · 안드로이드 웹뷰 111, 삼성 인터넷 22, iOS Safari · iOS 웹뷰 16.4, Firefox 128 이상(출처: MDN browser-compat-data, 2026-12). 그 아래에서는 `@property` · `color-mix()` · `oklch()` 가 없어 보장하지 않는다. `field-sizing`(입력칸 자동 늘림)과 `text-wrap: balance` 는 있으면 쓰고 없으면 넘어가는 기능이다.

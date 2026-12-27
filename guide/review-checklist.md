@@ -7,8 +7,8 @@
 - [ ] 색이 시맨틱 토큰(`bg-surface`, `text-fg-secondary` …)이다. HEX · rgb · 단계(`ds-primary-500`)를 직접 쓰지 않았다. ([rules.md](rules.md) 1절)
 - [ ] 크기 · 간격 · 반경이 토큰이거나 rem이다. 임의 값(`w-[13px]`)이 없다. 테두리 · 포커스 링 · 그림자만 px다. ([foundations.md](foundations.md) 6절)
 - [ ] 글자 굵기는 `font-title` · `font-label` · `font-body`다. 숫자(`font-bold`)를 쓰지 않았다. ([rules.md](rules.md) 2절)
-- [ ] 브랜드 면은 영역당 주요 버튼 하나와 켜진 스위치, 선택한 체크박스 · 라디오, 진행 막대뿐이다. 간편 로그인 버튼은 회사별 규정 색이다. 칩 · 달력 · 선택 타일의 선택 상태는 `selected`다. ([brand.md](brand.md) 2 · 4절)
-- [ ] 입력색(`primary` · `palette`)의 명도 · 채도를 대비 때문에 바꾸지 않았다. 흰 바탕 위 글자를 입력색으로 쓰지 않았다.
+- [ ] 색 원칙을 지킨다. ([brand.md](brand.md) 1절)
+- [ ] 입력색(`primary` · `palette`)의 명도 · 채도를 대비 때문에 바꾸지 않았다. 흰 바탕 위 글자를 입력색으로 쓰지 않았다. 생성기가 낮추는 주요 버튼 면은 예외다.
 - [ ] 상태색(성공 · 경고 · 오류 · 안내)이 브랜드 입력의 영향을 받지 않는다.
 
 ## 접근성
@@ -34,7 +34,7 @@
 - [ ] 아이콘에 `strokeWidth` · `stroke-*`를 따로 주지 않았고, 글자 옆 아이콘에는 색 클래스가 없다. 점은 `rounded-full bg-current`다. 아이콘 + 글자를 4배로 확대해 한글 · 영문 · 숫자가 모두 가운데에 있다. ([rules.md](rules.md) 8절)
 - [ ] 사용자가 계산하거나 다시 열어 볼 일이 없다: 옵션 옆 가격, 바로 바뀌는 합계, 「7일」 같은 계산한 값. ([components/choose.md](components/choose.md))
 - [ ] 같은 줄의 컨트롤 높이가 같다.
-- [ ] 푸터에 사업자 정보와 공정거래위원회 확인 링크가 있고, 넓은 화면에서 접혀 있지 않다. 「개인정보 처리방침」이 이 이름으로 있고 다른 링크와 구분된다. ([compliance.md](compliance.md) 3절) 푸터를 두지 않는 화면은 [components/layout.md](components/layout.md) 「Footer」를 따른다.
+- [ ] 인트로 · 로그인 · 가입 · 결제 화면에는 푸터가 없다. 홈 푸터에 사업자 정보와 공정거래위원회 확인 링크가 있고, 넓은 화면에서 접혀 있지 않다. 「개인정보 처리방침」이 이 이름으로 있고 다른 링크와 구분된다. ([compliance.md](compliance.md) 3절) 푸터를 두지 않는 화면은 [components/layout.md](components/layout.md) 「Footer」를 따른다.
 
 ## 문구 · 규정
 

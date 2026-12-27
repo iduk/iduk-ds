@@ -1,4 +1,4 @@
-// @iduk-ds toast v0.6.0
+// @iduk-ds toast v0.6.1
 "use client"
 
 import * as React from "react"
@@ -104,6 +104,8 @@ function Toaster({ className, toastOptions, duration = 6000, ...props }: Toaster
       }}
       style={
         {
+          // 라이브러리가 시스템 글꼴을 거는 것을 테마 글꼴로 되돌린다
+          fontFamily: "var(--font-sans)",
           "--normal-bg": "var(--color-brand-dark)",
           "--normal-text": "var(--color-brand-on-dark)",
           "--normal-border": "color-mix(in oklab, var(--color-brand-on-dark) 14%, transparent)",

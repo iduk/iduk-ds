@@ -81,7 +81,7 @@ const SPACING: [string, string, string][] = [
   ['control-sm', '2rem', '컨트롤 높이 32px'],
   ['control-md', '2.25rem', '컨트롤 높이 36px (기본)'],
   ['control-lg', '2.5rem', '컨트롤 높이 40px'],
-  ['control-xl', '3rem', '컨트롤 높이 48px (모바일 하단 CTA)'],
+  ['control-xl', '3.25rem', '컨트롤 높이 52px (모바일 하단 CTA)'],
   ['control-pad-sm', '0.625rem', '컨트롤 좌우 여백 10px (xs · sm)'],
   ['control-pad-md', '0.75rem', '컨트롤 좌우 여백 12px (md)'],
   ['control-pad-lg', '1rem', '컨트롤 좌우 여백 16px (lg · xl)'],
@@ -95,8 +95,26 @@ const SPACING: [string, string, string][] = [
   ['page-lg', '1.5rem', '페이지 여백 24px (데스크톱)'],
 ];
 
-/** Primary 면 위 글자: 면이 밝으면 진한 회색, 어두우면 흰색. 대비 검사가 아니라 명도 기준 선택이다. */
-const ON_COLOR_L = 0.65;
+/**
+ * 흰 글자가 4.5:1 이 안 되는 입력색은, 명도를 이 값 안에서 낮춰 흰 글자를 올릴 수 있으면 그렇게 한다(초록 · 파랑 · 빨강 · 보라).
+ * 더 많이 낮춰야 하는 밝은 색(라임 · 노랑 · 주황)은 입력색 그대로 두고 진한 글자를 올린다. 2026-12-27.
+ */
+const MAX_FACE_DEEPEN = 0.1;
+/** 고른 선택 칸 옅은 면의 명도와 채도 상한 */
+const SELECT_TINT = { light: { l: 0.985, c: 0.017 }, dark: { l: 0.315, c: 0.04 } } as const;
+/** 낮춘 면의 hover · 눌림 명도 차 */
+const DEEPENED_STATE_L = 0.06;
+
+/** 흰 글자 4.5:1 이 되도록 명도만 낮춘 색. 이미 되거나, MAX_FACE_DEEPEN 보다 더 낮춰야 하면 없다 */
+function deepenForWhite(color: Oklch): Oklch | undefined {
+  if (contrastRatio(oklchToHex(color), '#ffffff') >= 4.5) return undefined;
+  for (let d = 0.002; d <= MAX_FACE_DEEPEN; d += 0.002) {
+    const next = clampToGamut({ ...color, l: color.l - d });
+    // CSS 에는 반올림한 값이 나가므로, 여유를 두고 고른다
+    if (contrastRatio(oklchToHex(next), '#ffffff') >= 4.55) return next;
+  }
+  return undefined;
+}
 
 export interface GenerateResult {
   css: string;
@@ -121,8 +139,8 @@ export function generate(config: DsConfig): GenerateResult {
     info: chromaticScale(STATUS_BASE.info).scale,
   };
 
-  /** Primary 면 위 글자: 그 화면의 면 명도로 흰 글자 · 진한 글자를 고른다 */
-  const darkText = (step: Step) => primary[step].l >= ON_COLOR_L;
+  /** 흰 글자가 안 되는 면에는 진한 글자를 올린다 */
+  const darkText = (step: Step) => contrastRatio(oklchToHex(primary[step]), '#ffffff') < 4.5;
   const stepOf = (list: Token[], name: string, mode: 'light' | 'dark') => (list.find((t) => t.name === name)![mode] as { step: Step }).step;
   // 진한 글자를 올린 면은 hover · 눌림도 대비 4.5:1 을 지켜야 한다. 진해지며 떨어지면 옅어지는 쪽으로 옮긴다.
   const n950 = oklchToHex(scales.neutral[950]);
@@ -132,21 +150,24 @@ export function generate(config: DsConfig): GenerateResult {
   const inkCss = inkOklch ? formatOklch(inkOklch) : 'var(--ds-neutral-950)';
   const toneOf = (l: number) => clampToGamut({ l, c: nc.chroma, h: nc.hue });
   const darkBgHex = oklchToHex(toneOf(DARK_TONE.bg));
+  // 면이 입력색 단계인 화면에서만 낮춘다. 어두운 화면이 다른 단계를 쓰면 그 단계 그대로다
+  const deepened = (list: Token[], mode: 'light' | 'dark'): Oklch | undefined =>
+    stepOf(list, 'ds-brand-primary', mode) === anchor ? deepenForWhite(primary[anchor]) : undefined;
   const keeps = (list: Token[]) =>
     (['light', 'dark'] as const).every((mode) => {
       const face = stepOf(list, 'ds-brand-primary', mode);
-      if (!darkText(face)) return true;
+      if (deepened(list, mode) || !darkText(face)) return true;
       return ['ds-brand-primary-hover', 'ds-brand-primary-pressed'].every(
         (name) => contrastRatio(oklchToHex(primary[stepOf(list, name, mode)]), inkHex) >= 4.5,
       );
     });
   const tokens = keeps(tokensFor(anchor, 1)) ? tokensFor(anchor, 1) : tokensFor(anchor, -1);
   const onPrimary = (mode: 'light' | 'dark') =>
-    darkText(stepOf(tokens, 'ds-brand-primary', mode))
+    !deepened(tokens, mode) && darkText(stepOf(tokens, 'ds-brand-primary', mode))
       ? contrastRatio(oklchToHex(primary[stepOf(tokens, 'ds-brand-primary', mode)]), inkHex) >= 4.5 ? inkCss : 'var(--ds-neutral-950)'
       : 'oklch(100% 0 0)';
   /**
-   * 그래프 · 점 · 진행 막대 색 = 입력색 그대로. 비텍스트 요소는 대비 때문에 입력색의 명도 · 채도를 보정하지 않는다.
+   * 그래프 · 점 색 = 입력색 그대로. 비텍스트 요소는 대비 때문에 입력색의 명도 · 채도를 보정하지 않는다.
    * 색만으로 정보를 전하지 않도록 수치 · 라벨 · 모양을 함께 준다(guide/brand.md 4절).
    */
   const graphic = (_mode: 'light' | 'dark'): string => `var(--ds-primary-${anchor})`;
@@ -169,7 +190,31 @@ export function generate(config: DsConfig): GenerateResult {
     const step = order.find((st) => grounds.every((g) => contrastRatio(oklchToHex(scales.neutral[st]), g) >= 3)) ?? (mode === 'light' ? 600 : 400);
     return `var(--ds-neutral-${step})`;
   };
+  /**
+   * 고른 선택 칸의 테두리. 주요 버튼 면이 바탕과 3:1 을 넘으면 그 색 그대로다.
+   * 안 넘는 밝은 색은 밝은 화면에서 brandDark, brandDark 가 없으면 3:1 을 넘는 첫 진한 단계를 쓴다(어두운 화면은 첫 밝은 단계).
+   */
+  const selectLine = (mode: 'light' | 'dark'): string => {
+    const ground = mode === 'light' ? '#ffffff' : oklchToHex(toneOf(DARK_TONE.surface));
+    const passes = (color: Oklch) => contrastRatio(oklchToHex(color), ground) >= 3;
+    const face = tokens.find((t) => t.name === 'ds-brand-primary')!;
+    const lowered = deepened(tokens, mode);
+    if (lowered && passes(lowered)) return formatOklch(clampToGamut(lowered));
+    const step = stepOf(tokens, face.name, mode);
+    if (!lowered && passes(primary[step])) return `var(--ds-primary-${step})`;
+    if (mode === 'light' && config.brandDark) return inkCss;
+    const rest = mode === 'light' ? STEPS.slice(STEPS.indexOf(step)) : STEPS.slice(0, STEPS.indexOf(step) + 1).reverse();
+    const next = rest.find((st) => passes(primary[st]));
+    return next ? `var(--ds-primary-${next})` : mode === 'light' ? inkCss : 'var(--ds-neutral-50)';
+  };
+  /** 고른 선택 칸의 옅은 면. 색조는 입력색, 명도는 설명 글자가 읽히는 값으로 고정한다 */
+  const selectTint = (mode: 'light' | 'dark'): string => {
+    const { l, c } = SELECT_TINT[mode];
+    return formatOklch(clampToGamut({ l, c: Math.min(primaryBase.c, c), h: primaryBase.h }));
+  };
   const resolve = (ref: Ref, mode: 'light' | 'dark'): string => {
+    if (ref === 'select-line') return selectLine(mode);
+    if (ref === 'select-tint') return selectTint(mode);
     if (ref === 'graphic') return graphic(mode);
     if (ref === 'control') return control(mode);
     if (ref === 'mark') return mark(mode);
@@ -192,6 +237,13 @@ export function generate(config: DsConfig): GenerateResult {
     return `var(--ds-${ref.scale}-${ref.step})`;
   };
 
+  /** Semantic 값 한 줄. 낮춘 면은 단계가 아니라 계산한 값을 쓴다 */
+  const FACE_STATE: Record<string, number> = { 'ds-brand-primary': 0, 'ds-brand-primary-hover': 1, 'ds-brand-primary-pressed': 2 };
+  const value = (t: Token, mode: 'light' | 'dark') => {
+    const face = t.name in FACE_STATE ? deepened(tokens, mode) : undefined;
+    return face ? formatOklch(clampToGamut({ ...face, l: face.l - DEEPENED_STATE_L * FACE_STATE[t.name] })) : resolve(t[mode], mode);
+  };
+
   // shadcn 이름은 :root 에서 한 번 계산되어 내려가므로, 화면마다 값이 다른 대체 블록 안에서 다시 이어 준다
   const aliasLines = Object.entries(SHADCN_ALIAS).map(([alias, target]) => `    --${alias}: var(--${target});`);
   const palette = paletteCss(Object.entries(config.palette ?? {}).map(([name, hex]) => paletteColor(name, hex, inkOklch)));
@@ -204,6 +256,7 @@ export function generate(config: DsConfig): GenerateResult {
     ...(config.brandDark ? [` * brandDark: ${config.brandDark.toUpperCase()} (본문 글자 · 밝은 면 위 글자 · 진한 강조 면)`] : []),
     ...(config.palette ? [` * palette: ${Object.entries(config.palette).map(([n, h]) => `${n} ${h.toUpperCase()}`).join(' · ')}`] : []),
     ` * primary 입력색 위치: ${anchor} 단계 (주요 버튼 면${anchor <= 200 ? ' · 밝은 브랜드색: 브랜드 테두리 버튼을 쓰지 않는다' : ''})`,
+    ...(deepened(tokens, 'light') ? [' * 주요 버튼 면: 흰 글자를 올리려고 입력색보다 명도를 조금 낮췄다(진행 막대 · 선택 표시도 같은 면, 그래프 · 점은 입력색)'] : []),
     ` * 굵기: ${profile ? `${profile.name} 프로필` : `프로필 없음(${firstFamily(config.font)}), 기본값`} · 제목 ${weight.title} · 라벨 ${weight.label} · 본문 ${weight.body}`,
     ' */',
     '',
@@ -219,7 +272,7 @@ export function generate(config: DsConfig): GenerateResult {
   }
   out.push('', '  /* Semantic */');
   for (const t of tokens) {
-    out.push(`  --${t.name}: light-dark(${resolve(t.light, 'light')}, ${resolve(t.dark, 'dark')});`);
+    out.push(`  --${t.name}: light-dark(${value(t, 'light')}, ${value(t, 'dark')});`);
   }
   if (palette.root.length) out.push('', '  /* 팔레트: 칩 · 태그 · 타일 면과 그 위 글자. 버튼에 쓰지 않는다. 두 화면 같은 값 */', ...palette.root);
   out.push('', '  /* shadcn/ui 이름 */');
@@ -255,12 +308,12 @@ export function generate(config: DsConfig): GenerateResult {
     '@supports not (color: light-dark(white, black)) {',
     '  :root,',
     '  .light {',
-    ...tokens.map((t) => `    --${t.name}: ${resolve(t.light, 'light')};`),
+    ...tokens.map((t) => `    --${t.name}: ${value(t, 'light')};`),
     ...aliasLines,
     '  }',
     '',
     '  .dark {',
-    ...tokens.map((t) => `    --${t.name}: ${resolve(t.dark, 'dark')};`),
+    ...tokens.map((t) => `    --${t.name}: ${value(t, 'dark')};`),
     ...aliasLines,
     '  }',
     '}',

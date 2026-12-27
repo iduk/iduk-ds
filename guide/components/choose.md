@@ -22,8 +22,8 @@ npx shadcn@latest add @iduk-ds/summary-button @iduk-ds/split-picker @iduk-ds/med
 
 ## 선택 상태
 
-- 선택한 타일 · 행은 `selected`(진한색) 2px 테두리다. 두꺼워진 만큼 안쪽으로 그려 고를 때 자리가 움직이지 않는다.
-- **브랜드 색은 쓰지 않는다.** 화면에서 브랜드 색 면은 주요 버튼 하나라 선택한 뒤 누를 곳이 바로 보인다.
+- 선택한 타일 · 행: 표시는 컴포넌트가 그림. 체크 아이콘을 따로 넣지 않음
+- 설명이 붙는 선택: `RadioGroupCardContent` 안에 `RadioGroupCardTitle` · `RadioGroupCardDescription`
 - 유료 옵션을 미리 골라 두지 않는다([compliance.md](../compliance.md) 2절).
 
 ## 가격
@@ -50,9 +50,9 @@ npx shadcn@latest add @iduk-ds/summary-button @iduk-ds/split-picker @iduk-ds/med
 
 ```tsx
 const PLANS = [
-  { id: "1m", name: "1개월", price: "12,000원" },
-  { id: "6m", name: "6개월", price: "60,000원", note: "월 10,000원" },
-  { id: "12m", name: "12개월", price: "99,000원", note: "월 8,250원" },
+  { id: "1m", name: "1개월", price: "12,000원", note: "한 달만 써 보기" },
+  { id: "6m", name: "6개월", price: "60,000원", rate: "16%", note: "월 10,000원", badge: "추천" },
+  { id: "12m", name: "12개월", price: "99,000원", rate: "31%", note: "월 8,250원" },
 ]
 
 function PlanScreen() {
@@ -73,11 +73,21 @@ function PlanScreen() {
         <RadioGroup ref={group} value={id} onValueChange={(v) => { setId(v); setError(false) }} aria-label="이용권">
           {PLANS.map((p) => (
             <RadioGroupCard key={p.id} value={p.id} layout="row" aria-invalid={error || undefined}>
-              <span>{p.name}</span>
+              <RadioGroupCardContent>
+                <RadioGroupCardTitle>
+                  {p.name}
+                  {p.badge && <RadioGroupCardBadge>{p.badge}</RadioGroupCardBadge>}
+                </RadioGroupCardTitle>
+                <RadioGroupCardDescription>{p.note}</RadioGroupCardDescription>
+              </RadioGroupCardContent>
               <Price asChild>
                 <span>
-                  <PriceValue>{p.price}</PriceValue>
-                  {p.note && <PriceNote>{p.note}</PriceNote>}
+                  <PriceRow asChild>
+                    <span>
+                      {p.rate && <PriceRate>{p.rate}</PriceRate>}
+                      <PriceValue>{p.price}</PriceValue>
+                    </span>
+                  </PriceRow>
                 </span>
               </Price>
             </RadioGroupCard>

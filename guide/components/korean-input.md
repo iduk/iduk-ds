@@ -23,11 +23,11 @@ npx shadcn@latest add @iduk-ds/format-input @iduk-ds/split-input @iduk-ds/code-f
 
 ## 높이
 
-`format-input` · `split-input` · `code-field` · `address-field`는 `size`로 칸과 버튼의 높이를 함께 바꾼다. 휴대폰 화면에서는 `size="xl"`(48px)을 쓰고, 같은 폼의 `Input`에는 `className="h-control-xl"`을 줘 높이를 맞춘다.
+`format-input` · `split-input` · `code-field` · `address-field`는 `size`로 칸과 버튼의 높이를 함께 바꾼다. 휴대폰 화면에서는 `size="xl"`(52px)을 쓰고, 같은 폼의 `Input`에는 `className="h-control-xl"`을 줘 높이를 맞춘다.
 
 ## 힌트
 
-`format-input` · `code-field` · `split-input`의 칸은 `placeholder`가 필수다. 인증번호는 「숫자 6자리」, 카드 번호는 칸마다 「0000」이다. `address-field`는 `labels`를 힌트로도 쓰고, 상세 주소는 `placeholders={{ detail: "상세 주소(예: 101동 202호)" }}`로 예시를 함께 보인다. 다른 칸의 기준은 [form.md](form.md) 「입력 힌트」에 있다.
+`format-input` · `code-field` · `split-input`의 칸은 `placeholder`가 필수다. 인증번호는 「숫자 6자리」, 카드 번호는 칸마다 「0000」이다. `address-field`는 `labels`를 힌트로도 쓰고, 상세 주소는 `placeholders={{ detail: "예: 101동 202호" }}`로 예시를 보인다. 검색 모양은 칸 이름을 화면에 보인다. 다른 칸의 기준은 [form.md](form.md) 「입력 힌트」에 있다.
 
 ## 숫자 형식 입력
 
@@ -185,7 +185,7 @@ function AddressInput() {
           setOpen(true)
         }}
         labels={{ postcode: "우편번호", address: "기본 주소", detail: "상세 주소" }}
-        placeholders={{ detail: "상세 주소(예: 101동 202호)" }}
+        placeholders={{ detail: "예: 101동 202호" }}
         searchLabel="주소 검색"
         changeLabel="변경"
       />
@@ -216,14 +216,14 @@ function AddressInput() {
 | 회사 | 모서리 | 색 | 문구 | 심볼과 그 밖 |
 |---|---|---|---|---|
 | 카카오 | 12px 고정 | 배경 `#FEE500`, 심볼 `#000`, 글자 `#000` 85% | 「카카오 로그인」, 줄이면 「로그인」 | 심볼을 빼거나 바꾸지 않는다. 글자 자간 · 크기를 바꾸지 않는다. 글자 높이는 버튼 높이의 1/3 이하. 다른 로그인 버튼을 강조하지 않는다 |
-| 애플 | 우리 `button`과 같다 | 검정, 흰색, 테두리 있는 흰색. 로고와 글자는 같은 색 | Sign in with Apple, Sign up with Apple, Continue with Apple | 로고는 애플이 주는 파일만. 최소 140 × 30. 다른 로그인 버튼보다 작지 않게 |
+| 애플 | 우리 `button`과 같다 | 검정, 흰색, 테두리 있는 흰색. 로고와 글자는 같은 색 | 한국어 「Apple로 로그인」 등 Apple이 옮긴 문구. 원문은 Sign in · Sign up · Continue with Apple | 로고는 애플이 주는 파일만. 최소 140 × 30. 다른 로그인 버튼보다 작지 않게 |
 | 구글 | 우리 `button`과 같다(직사각형 · 알약 허용) | 흰색(테두리 `#747775`), `#F2F2F2`, `#131314`(테두리 `#8E918F`) | 「Google 계정으로 로그인」 · 가입 · 계속. 「Google」만 쓰지 않는다 | G 로고는 표준 색. 직접 만든 아이콘 금지. 글꼴 Roboto Medium 14/20. 다른 로그인 버튼과 같은 크기 |
 
 - **심볼 파일은 각 회사에서 받아 `icon`에 넣는다.** 직접 그리지 않는다.
-- 애플 버튼 문구는 위 영어 세 가지를 쓴다.
+- 애플 버튼 문구는 위 세 가지만 쓰고, 한국어 화면은 Apple이 옮긴 문구를 쓴다(「Apple로 로그인」).
 - 구글 글꼴은 Roboto를 화면에서 불러야 규정대로 보인다. 부르지 않으면 시스템 글꼴로 나온다.
 - 여러 개를 놓을 때는 `SocialButtonGroup`으로 같은 폭 · 높이로 쌓는다. 묶음 안에서는 버튼마다 준 `size`를 쓰지 않는다.
-- 글자 크기는 높이를 따른다: 40px 버튼은 14px, 48px 버튼은 16px. 카카오의 1/3 규정과 구글의 40px 버튼 · 14px 글자를 함께 지키는 값이다.
+- 글자 크기는 높이를 따른다: 40px 버튼은 14px, 52px 버튼은 16px. 카카오의 1/3 규정과 구글의 40px 버튼 · 14px 글자를 함께 지키는 값이다.
 - 애플 버튼은 140px보다 좁아지지 않는다. 버튼을 좁은 칸에 나란히 넣지 않는다.
 - 애플의 기본 `tone="auto"`는 밝은 화면에서 검정, 어두운 화면에서 흰색이다. `light-dark()`를 모르는 브라우저(Safari 17.4 이하 등)에서는 검정으로만 나온다.
 

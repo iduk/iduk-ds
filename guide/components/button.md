@@ -24,7 +24,7 @@ variant 이름은 shadcn과 같다. shadcn 블록 · 예제를 그대로 붙여�
 | `ghost` | Ghost | 글자만 | 「나중에」 · 「건너뛰기」 |
 | `destructive` | Destructive | 위험 채움 | 삭제 · 해지 확인 |
 | `link` | Link | 브랜드 글자, 호버 밑줄 | 문장 속 이동 |
-| `brand-outline` | Brand Outline(선택) | 브랜드 글자 + 브랜드 테두리 | 브랜드를 한 번 더 드러낼 때. 밝은 입력색에는 쓰지 않는다 |
+| `brand-outline` | Brand Outline(선택) | 브랜드 글자 + 브랜드 테두리 | 브랜드를 한 번 더 드러낼 때. 밝은 입력색에서는 테두리가 탁해짐 |
 
 - 영역당 주요 버튼은 1개다.
 - 결정 모달의 취소 · 거절은 Secondary 이상으로 두고, 사업자에게 유리한 선택일 때는 두 행동을 같은 위계로 둔다. 해지 · 거절을 Ghost로 약화하지 않는다([compliance.md](../compliance.md) 2절).
@@ -50,7 +50,7 @@ variant 이름은 shadcn과 같다. shadcn 블록 · 예제를 그대로 붙여�
 - 호버 · 눌림: Primary는 브랜드 단계가, 회색 버튼은 `surface-hover` · `surface-pressed`가 맡는다.
 - 비활성: 모든 위계가 `surface-muted` 면 + `fg-disabled` 글자로 같다(Ghost · Link는 면 없음). `asChild`로 링크를 감쌀 때는 `aria-disabled="true"`로 같은 모양이 된다.
 - 로딩: `loading`을 주면 누른 자리에서 스피너로 바뀌고 폭이 변하지 않으며 누를 수 없다. 비활성(회색)과 다른 상태이고 `aria-busy`로 알린다. 자세한 것은 [loading.md](loading.md).
-- 폼 제출 버튼은 입력 폭 전체의 큰 버튼(`xl` 48px)으로 두고 **비활성으로 두지 않는다**([form.md](form.md) 「제출」).
+- 폼 제출 버튼은 입력 폭 전체의 큰 버튼(`xl` 52px)으로 두고 **비활성으로 두지 않는다**([form.md](form.md) 「제출」).
 - 포커스 링은 [rules.md](../rules.md) 6절을 따른다.
 
 ## 폼 안의 버튼

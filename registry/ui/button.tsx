@@ -1,4 +1,4 @@
-// @iduk-ds button v0.2.2
+// @iduk-ds button v0.3.0
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
@@ -11,6 +11,7 @@ import { Spinner } from "@/components/ui/spinner"
  * variant 이름은 shadcn 과 같게 둔다. shadcn 블록 · 예제를 그대로 붙여도 같은 위계가 된다.
  *   default 주요 · outline 보조(회색 테두리) · secondary 옅은 보조(회색 면) · ghost 글자만 · destructive 위험 · link 링크
  *   brand-outline 브랜드 테두리(선택). 밝은 브랜드색(앵커 200 이하)에는 쓰지 않는다
+ * 큰 주요 버튼(기본 variant + size="xl")은 제목 굵기다. 화면에서 가장 중요한 행동 하나가 또렷하게 보이게 한다. 높이는 --spacing-control-xl(52px).
  * 문구는 받지 않는다(children). 아이콘만 있는 버튼은 aria-label 을 반드시 준다.
  * loading: 누른 자리에서 글자를 가리고 스피너로 바꾼다(폭이 변하지 않는다). 로딩 중에는 눌러도 아무 일도 일어나지 않는다
  *   (중복 제출 방지: click · Enter · Space 모두 막는다). 비활성(회색)으로 바꾸지 않고 면 색은 그대로 둔다. aria-busy 로 알린다.
@@ -68,6 +69,7 @@ const buttonVariants = cva(
     compoundVariants: [
       // 링크는 높이 · 여백을 갖지 않는다
       { variant: "link", class: "relative h-auto px-0 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5" },
+      { variant: "default", size: "xl", class: "font-title" },
     ],
     defaultVariants: {
       variant: "default",

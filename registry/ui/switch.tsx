@@ -1,4 +1,4 @@
-// @iduk-ds switch v0.4.0
+// @iduk-ds switch v0.4.1
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,7 @@ import { cn } from "@/lib/ds"
 
 /*
  * 켜짐 = 주요 버튼과 같은 색(brand-primary 트랙 + brand-on-primary 손잡이). 꺼짐 = 옅은 회색 트랙(border-strong) + 흰 손잡이.
- * 선택한 체크박스 · 라디오도 같은 색이다. 칩 · 달력처럼 면이 넓은 선택은 진한색(selected)이다(guide/brand.md 4절).
+ * 선택한 체크박스 · 라디오도 같은 색이다. 칩 · 달력의 선택도 같은 색이다(guide/brand.md 4절).
  * 켜짐 · 꺼짐은 손잡이 위치로도 구분된다(색만으로 알리지 않는다).
  */
 function Switch({

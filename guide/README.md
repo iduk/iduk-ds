@@ -33,7 +33,7 @@
 | 생성기 | `@iduk-ds/theme`이 `theme.css`를 만드는 일 | Generator |
 | 시맨틱 토큰 | 용도로 이름 붙인 토큰(`bg-surface`) | Semantic Token |
 | 위계 | 버튼의 강조 수준. Primary · Secondary · Tertiary · Ghost | Hierarchy, Emphasis |
-| 선택 상태 | 고른 상태. 면은 `selected`(체크박스 · 라디오는 `brand-primary`) | 고른 상태, 고른 면 |
+| 선택 상태 | 고른 상태. 면은 `selected`, 체크박스 · 라디오는 `brand-primary`, 선택 칸은 `brand-selected` | 고른 상태, 고른 면 |
 | 인디케이터 | 탭 아래 선택 표시 | 표시줄 |
 | 힌트 | 입력칸이 비었을 때 보이는 안내 글(`placeholder`) | 플레이스홀더 |
 | 포커스 링 | 키보드 포커스 표시 | 초점, 외곽선 |

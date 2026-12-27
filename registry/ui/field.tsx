@@ -1,4 +1,4 @@
-// @iduk-ds field v0.3.0
+// @iduk-ds field v0.4.0
 "use client"
 
 import { useMemo } from "react"
@@ -117,7 +117,8 @@ function FieldLabel({
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-1 group-data-[disabled=true]/field:text-fg-disabled",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-border [&>*]:data-[slot=field]:p-4",
-        "has-data-[state=checked]:border-border-control has-data-[state=checked]:bg-surface-subtle",
+        "has-data-[state=checked]:border-brand-selected has-data-[state=checked]:bg-brand-selected-bg",
+        "has-data-[state=checked]:has-disabled:border-border-strong has-data-[state=checked]:has-disabled:bg-surface-subtle",
         className
       )}
       {...props}

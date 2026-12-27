@@ -1,4 +1,4 @@
-// @iduk-ds tabs v0.3.0
+// @iduk-ds tabs v0.4.0
 "use client"
 
 import * as React from "react"
@@ -10,7 +10,7 @@ import { useScrollRow } from "@/components/ui/scroll-row"
 
 /*
  * 탭. 구조는 shadcn tabs 와 같다. variant 두 가지.
- *   line    밑줄 탭(기본). 선택 인디케이터 = 진한색(selected). 선택은 인디케이터 + 글자 색(fg)으로 알린다
+ *   line    밑줄 탭(기본). 선택 인디케이터 = 메인색(brand-selected, 바탕에서 안 보이는 색은 진한 단계). 선택은 인디케이터 + 글자 색(fg)으로 알린다
  *           건수는 TabsCount. 화면 위에 고정하려면 TabsList 에 sticky top-0 bg-surface 를 준다
  *           가로 탭이 줄 폭보다 길면 잘리지 않고 옆으로 넘긴다(scroll-row). 더 있는 쪽 끝이 흐려지고, 고른 탭이 가려지면 보이는 자리로 옮긴다.
  *           밑줄은 흐려지지 않는다(마스크가 맨 아래 2px 을 비운다). 세로 탭은 넘기지 않는다
@@ -64,7 +64,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
         // line: 넘기는 줄 안에서 줄어들지 않고, 키보드 표시는 안쪽에 그린다(바깥은 줄 경계에서 잘린다)
         "group-data-[variant=line]/tabs-list:h-control-md group-data-[variant=line]/tabs-list:shrink-0 group-data-[variant=line]/tabs-list:px-control-pad-md group-data-[variant=line]/tabs-list:focus-visible:-outline-offset-2",
         "group-data-[variant=line]/tabs-list:after:absolute group-data-[variant=line]/tabs-list:after:inset-x-0 group-data-[variant=line]/tabs-list:after:-bottom-px group-data-[variant=line]/tabs-list:after:h-0.5 group-data-[variant=line]/tabs-list:after:bg-transparent",
-        "group-data-[variant=line]/tabs-list:data-[state=active]:text-fg group-data-[variant=line]/tabs-list:data-[state=active]:after:bg-selected",
+        "group-data-[variant=line]/tabs-list:data-[state=active]:text-fg group-data-[variant=line]/tabs-list:data-[state=active]:after:bg-brand-selected",
         // segment: 선택은 흰 면
         "group-data-[variant=segment]/tabs-list:h-[calc(100%-1px)] group-data-[variant=segment]/tabs-list:flex-1 group-data-[variant=segment]/tabs-list:rounded-md group-data-[variant=segment]/tabs-list:px-control-pad-md",
         "group-data-[variant=segment]/tabs-list:data-[state=active]:bg-surface group-data-[variant=segment]/tabs-list:data-[state=active]:text-fg group-data-[variant=segment]/tabs-list:data-[state=active]:shadow-sm",

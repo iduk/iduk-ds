@@ -20,12 +20,11 @@ npx shadcn@latest add @iduk-ds/progress @iduk-ds/result @iduk-ds/timeline
 ## Progress · ProgressSteps
 
 - `label`이나 `aria-label` 중 하나는 꼭 준다. 타입이 둘 다 없는 경우를 막는다.
-- 숫자를 함께 보인다. `showValue={false}`는 막대 옆에 다른 숫자가 이미 있거나, 단계 막대를 상단 바 바로 아래에 붙일 때만 쓴다. 감춰도 스크린 리더는 읽는다.
-- 가입처럼 한 화면에서 하나씩 묻는 흐름은 상단 바 바로 아래에 막대만 둔다(`<ProgressSteps aria-label="가입 단계" showValue={false} … />`). 지금 할 일은 본문의 큰 제목이 말한다. 한 화면에 여러 항목이 있는 결제 폼은 `label`과 숫자를 함께 보인다.
+- 숫자를 함께 보임
+- 가입처럼 하나씩 묻는 흐름은 상단 바 바로 아래에 막대를 둠. 지금 할 일은 본문의 큰 제목이 안내
 - 채워진 부분은 주요 버튼과 같은 색이다. 면은 `brand-primary`, 바탕은 `border-strong`(꺼진 스위치와 같은 회색)이다([brand.md](../brand.md) 4절).
 - **테두리를 두르지 않는다.** 라임처럼 밝은 입력색은 회색 바탕과 밝기 차이가 작으므로(1.29:1) 색이 다른 것에 기대고, 숫자나 단계 제목을 함께 둔다.
 - 범위를 벗어난 값은 `min`이나 `max`로 맞춰 보인다.
-- 단계 표시는 6단계 안쪽에서 쓴다. 더 많으면 칸이 너무 작아지므로 `Progress`에 `valueText="3 / 12"`처럼 쓴다.
 - 얼마나 남았는지 모르는 대기는 `spinner`로 알린다.
 
 ```tsx
@@ -66,5 +65,5 @@ npx shadcn@latest add @iduk-ds/progress @iduk-ds/result @iduk-ds/timeline
 - 단계 상태는 `done`(진한 원 + 체크) · `current`(진한 테두리 원 + 속 점) · `upcoming`(빈 원)이다. 모양이 달라 색을 못 보아도 구분된다.
 - `statusLabel`(「완료」 · 「진행 중」 · 「예정」)을 꼭 준다. 모양은 스크린 리더가 읽지 않기 때문이다.
 - `current`는 한 곳만 둔다. `aria-current="step"`이 붙는다.
-- 진행 중 표시는 브랜드 색이 아니라 진한 `selected`다.
+- 진행 중 표시는 진한 `selected`다.
 - 목록 이름은 `Timeline`의 `aria-label`로 준다.

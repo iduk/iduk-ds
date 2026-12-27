@@ -239,7 +239,7 @@ export function ListScreen({ className }: { className?: string }) {
               </Select>
             </div>
             <div className="flex flex-col gap-3 @2xl:flex-row @2xl:items-center">
-              {/* 좁은 화면: 칩은 줄바꿈하지 않고 옆으로 넘긴다. 상태는 줄 끝의 ▾ 칩이고 누르면 아래에서 시트가 올라온다. 고르면 칩이 진해지고 값이 보인다(넓은 화면은 검색창 옆 Select) */}
+              {/* 좁은 화면: 칩은 줄바꿈하지 않고 옆으로 넘긴다. 상태는 줄 끝의 ▾ 칩이고 누르면 아래에서 시트가 올라온다. 고르면 칩에 메인색이 들어오고 값이 보인다(넓은 화면은 검색창 옆 Select) */}
               <ChipRow role="group" aria-label="역할과 상태" className="-mx-4 px-4 @2xl:-mx-1 @2xl:px-1">
                 {(["전체", "관리자", "멤버"] as const).map((r) => <Chip key={r} selected={role === r} onClick={() => change(() => setRole(r))}>{r}</Chip>)}
                 <BottomSheet>

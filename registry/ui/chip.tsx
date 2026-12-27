@@ -1,4 +1,4 @@
-// @iduk-ds chip v0.3.0
+// @iduk-ds chip v0.4.0
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,7 @@ import { ScrollRow } from "@/components/ui/scroll-row"
 
 /*
  * 칩. 필터 · 빠른 선택 · 입력한 값 한 덩어리를 알약 모양으로 보여 준다(Badge 는 누르지 않는 표시이고, 칩은 누르는 것).
- * - 기본 = 옅은 회색 면(surface-muted) + fg, 선택 = 진한 면(fg) + 반전 글자(fg-inverse). 브랜드 색을 칠하지 않는다(브랜드는 주요 버튼 하나).
+ * - 기본 = 옅은 회색 면(surface-muted) + fg, 선택 = 메인색 면(brand-primary) + brand-on-primary 글자.
  * - 선택 여부는 selected(aria-pressed). onRemove 를 주면 오른쪽에 지우기(×)가 붙는다(removeLabel 이 접근 가능한 이름).
  * - 높이 32px(sm 28px), 글자 14px · font-label. 문구를 갖지 않는다.
  * - 칩이 한 줄에 다 안 들어가면 ChipRow 로 감싼다. 줄바꿈하지 않고 옆으로 넘긴다(scroll-row). 칩은 줄어들지 않는다.
@@ -23,7 +23,7 @@ type ChipProps = Omit<React.ComponentProps<"button">, "onClick"> & {
   removeLabel?: string
 }
 
-const FACE = "bg-surface-muted text-fg hover:bg-surface-hover active:bg-surface-pressed aria-pressed:bg-selected aria-pressed:text-on-selected aria-pressed:hover:bg-selected aria-pressed:active:bg-selected"
+const FACE = "bg-surface-muted text-fg hover:bg-surface-hover active:bg-surface-pressed aria-pressed:bg-brand-primary aria-pressed:text-brand-on-primary aria-pressed:hover:bg-brand-primary aria-pressed:active:bg-brand-primary"
 
 function Chip({ className, selected, size = "md", onRemove, removeLabel, children, ...props }: ChipProps) {
   const height = size === "sm" ? "h-7 text-caption" : "h-8 text-body-sm"
@@ -32,7 +32,7 @@ function Chip({ className, selected, size = "md", onRemove, removeLabel, childre
       <span
         data-slot="chip"
         data-selected={selected || undefined}
-        className={cn("inline-flex shrink-0 items-center rounded-full font-label whitespace-nowrap", height, selected ? "bg-selected text-on-selected" : "bg-surface-muted text-fg", className)}
+        className={cn("inline-flex shrink-0 items-center rounded-full font-label whitespace-nowrap", height, selected ? "bg-brand-primary text-brand-on-primary" : "bg-surface-muted text-fg", className)}
       >
         <span className="inline-flex items-center gap-1 pl-3 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1.15em]">{children}</span>
         <button

@@ -50,12 +50,12 @@ npx shadcn@latest add @iduk-ds/date-picker @iduk-ds/combobox
 | 칸 | 힌트 | 예 |
 |---|---|---|
 | 형식 · 자릿수 · 조건이 정해진 칸 | 그 조건 | 휴대폰 번호 「숫자만 입력해 주세요」, 생년월일 「예: 19900101」, 사업자등록번호 「숫자 10자리」, 인증번호 「숫자 6자리」, 카드 번호는 칸마다 「0000」, 이메일 「예: name@example.com」 |
-| 무엇을 적을지 떠올려야 하는 칸 | 예시나 적을 내용 | 부서 「예: 디자인팀」, 상세 주소 「상세 주소(예: 101동 202호)」, 여러 줄은 「불편했던 점을 적어 주세요」 |
+| 무엇을 적을지 떠올려야 하는 칸 | 예시나 적을 내용 | 부서 「예: 디자인팀」, 상세 주소 「예: 101동 202호」, 여러 줄은 「불편했던 점을 적어 주세요」 |
 | 검색 | 무엇으로 찾는지 | 「이름, 이메일로 검색」 |
 | 목록 · 달력에서 고르는 칸 | 「~ 선택」 | 「알림 방법 선택」, 「날짜 선택」, 「기간 선택」. 입력해서 찾는 `combobox`는 「팀 검색」, 여러 개를 고르면 「팀 추가」 |
 | 그 밖의 칸 | 「~을(를) 입력해 주세요」 | 「이름을 입력해 주세요」, 「비밀번호를 입력해 주세요」, 「금액을 입력해 주세요」. 화면 제목이 같은 말을 하면 「예: 홍길동」 |
 
-- **적힌 값처럼 보이지 않게 한다.** 예시 앞에는 「예: 」를 붙인다. 상세 주소처럼 칸 이름이 화면에 따로 보이지 않으면 이름을 앞에 쓰고 예시를 괄호에 넣는다. 자릿수만 보이는 0(「0000」)은 붙이지 않는다. 색은 `fg-tertiary`이고, 회색 면을 쓰는 `search-field`만 대비를 맞추려고 `fg-secondary`다. 따로 바꾸지 않는다.
+- **적힌 값처럼 보이지 않게 한다.** 예시 앞에는 「예: 」를 붙인다. 칸 이름이 화면에 따로 보이지 않으면 이름을 앞에 쓰고 예시를 괄호에 넣는다. 자릿수만 보이는 0(「0000」)은 붙이지 않는다. 색은 `fg-tertiary`이고, 회색 면을 쓰는 `search-field`만 대비를 맞추려고 `fg-secondary`다. 따로 바꾸지 않는다.
 - **입력하면 힌트가 사라진다.** 비밀번호 규칙이나 글자 수처럼 적는 동안에도 봐야 하는 조건은 칸 아래 `FieldDescription`에 적고, 칸 안에는 할 일이나 예시를 적는다. 같은 말을 칸 안과 아래에 되풀이하지 않는다. 라벨 대신 힌트만 두지 않는다.
 - 처음부터 값이 들어 있어도 사용자가 지울 수 있는 칸에는 힌트를 넣는다.
 - 너비 320px 화면에서 잘리지 않게 쓴다. 옆에 버튼이나 단위가 있어 좁은 칸은 「숫자만 입력」, 「쿠폰 번호 입력」, 「6자리」처럼 줄인다. 긴 설명은 칸 아래에 적는다.
@@ -107,7 +107,7 @@ export default [
 | Read-only | `bg-surface-subtle` |
 | Disabled | `bg-surface-muted` · `border-border` · 글자 `fg-disabled` |
 
-- 높이는 `h-control-md`(36px). 다른 높이는 `className="h-control-lg"`처럼 준다. 모바일 단독 입력칸은 `h-control-xl`(48px)을 권장한다.
+- 높이는 `h-control-md`(36px). 다른 높이는 `className="h-control-lg"`처럼 준다. 모바일 단독 입력칸은 `h-control-xl`(52px)을 권장한다.
 - Select 트리거 · DatePicker 트리거 · Combobox 입력도 같은 규칙을 쓴다.
 - 테두리는 입력칸의 유일한 경계라 3:1이 필요하다(WCAG 1.4.11). 포커스를 `ring` 색(기본 테두리와 같은 회색 500)으로 두면 두께만 달라져 구분이 약해서, 포커스는 `fg`로 진하게 바꾼다.
 
@@ -122,7 +122,7 @@ export default [
 | Switch | 트랙 `border-strong` + 흰 손잡이(`brand-on-dark`) | 트랙 `brand-primary` + 손잡이 `brand-on-primary` | 투명도 40% |
 
 - 체크박스 · 라디오의 `border-control`은 배경 · 면과 3:1이다. 꺼짐 상태는 테두리가 컨트롤의 유일한 모양이라 3:1이 필요하다.
-- 선택한 체크박스 · 라디오 면: 입력색 그대로라 밝은 입력색에서는 배경 대비 3:1 미만. 선택 상태는 면 위의 체크 · 점(4.5:1 이상)으로 전달.
+- 선택한 체크박스 · 라디오 면: 밝은 입력색에서는 배경 대비 3:1 미만. 선택 상태는 면 위의 체크 · 점(4.5:1 이상)으로 전달.
 - 꺼진 스위치의 트랙은 3:1의 예외로 옅게 둔다(밝은 화면 약 1.5:1). 진한 회색은 켜진 것보다 눈에 띈다. 켜짐과 꺼짐은 손잡이 위치와 옆 라벨이 함께 전한다.
 - 선택한 체크박스 · 라디오와 켜진 스위치는 주요 버튼과 배경색 · 그 위의 색이 같다([brand.md](../brand.md) 4절). 상태는 체크 · 점 · 손잡이 위치가 함께 전달한다.
 - 가격 · 혜택을 비교하며 고르면 점 라디오 대신 `RadioGroupCard`를 쓴다([choose.md](choose.md)).
@@ -130,7 +130,7 @@ export default [
 
 ## Select · Combobox
 
-- 옵션 목록은 `bg-surface` · `border-border`, 하이라이트 `surface-hover`, 선택 표시는 회색 체크(`fg`)다. 브랜드 색을 쓰지 않는다.
+- 옵션 목록은 `bg-surface` · `border-border`, 하이라이트 `surface-hover`, 선택 표시는 회색 체크(`fg`)다.
 - 이름만으로 고르기 어려우면 `SelectItem`에 `description`(설명)과 `trailing`(가격 · 남은 수량)을 준다. 닫힌 칸에는 이름만 남는다.
 - 항목이 많거나 입력해서 찾아야 하면 Combobox, 10개 안팎이면 Select를 쓴다. 여러 개 선택은 `ComboboxChips`.
 - 검색 결과 없음 문구는 `ComboboxEmpty` children으로 준다.
@@ -144,7 +144,7 @@ export default [
 
 - 기본 locale은 한국어(일요일 시작, 「2026년 12월 20일」). 다른 언어는 `locale`, 다른 표기는 `formatDate`로 준다.
 - 날짜를 고르면 달력을 닫는다.
-- 선택한 날은 `selected` + `on-selected`, 오늘 · 기간 중간은 `surface-muted`다.
+- 선택한 날은 `brand-primary` + `brand-on-primary`, 오늘 · 기간 중간은 `surface-muted`다.
 - `highlightSunday`는 일요일을, `holidays`는 받은 날짜를 `date-holiday` 색으로 칠한다. 공휴일 목록은 해마다 달라 프로젝트가 넣는다.
 
 기간은 `DateRangePicker`를 쓴다.
@@ -178,7 +178,7 @@ function Terms() {
   return (
     <Agreement values={["terms", "marketing"]} value={agreed} onValueChange={setAgreed} aria-label="약관 동의">
       <AgreementAll>전체 동의</AgreementAll>
-      <AgreementItem value="terms" tag="(필수)" action={<Button type="button" variant="link" size="sm" aria-label="이용약관 보기">보기</Button>}>
+      <AgreementItem value="terms" tag="(필수)" required action={<Button type="button" variant="link" size="sm" aria-label="이용약관 보기">보기</Button>}>
         이용약관 동의
       </AgreementItem>
       <AgreementItem value="marketing" tag="(선택)" action={<Button type="button" variant="link" size="sm" aria-label="광고성 정보 수신 동의 보기">보기</Button>}>

@@ -18,7 +18,7 @@ npx shadcn@latest add @iduk-ds/list-row @iduk-ds/accordion @iduk-ds/avatar @iduk
 
 ## Pagination
 
-- 쪽 번호는 링크(`a`)다. 주소가 바뀌어 뒤로 가기 · 공유가 된다. 현재 쪽은 `aria-current="page"`와 회색 면으로 알린다. **브랜드 색을 칠하지 않는다.**
+- 쪽 번호는 링크(`a`)다. 주소가 바뀌어 뒤로 가기 · 공유가 된다. 현재 쪽은 `aria-current="page"`와 회색 면으로 알린다.
 - 이전 · 다음은 아이콘이라 `aria-label`이 필수다(문구를 갖지 않는다). 첫 쪽의 「이전」은 `aria-disabled="true"`와 `tabIndex={-1}`로 비활성 모양을 낸다.
 - 쪽이 많으면 `PaginationEllipsis`로 줄인다. 크기는 버튼 `icon`(36px)과 같다.
 - 무한 스크롤 목록은 쪽 나누기를 쓰지 않는다. 업무 화면(건수 · 되돌아가기가 중요한 곳)은 쪽 나누기를 쓴다.
@@ -40,7 +40,7 @@ npx shadcn@latest add @iduk-ds/list-row @iduk-ds/accordion @iduk-ds/avatar @iduk
 
 ## Chip
 
-- 누르는 필터와 지울 수 있는 조건이다. 누르지 않는 표시는 `badge`다. 선택한 칩은 `selected` 면으로 반전한다.
+- 누르는 필터와 지울 수 있는 조건이다. 누르지 않는 표시는 `badge`다. 선택한 칩은 메인색 면(`brand-primary`)으로 바뀐다.
 - 칩이 한 줄에 다 안 들어가면 `ChipRow`로 감싼다. 화면 가장자리까지 넘기려면 화면 여백만큼 `-mx-4 px-4`를 준다. 걸린 조건을 모두 보여야 하는 곳은 넘기지 않고 `flex-wrap`으로 쌓는다.
 - `onRemove`를 주면 지우기 버튼이 생긴다. `removeLabel`에 조건 이름을 넣는다(「12개월 조건 지우기」).
 

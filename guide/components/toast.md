@@ -24,7 +24,7 @@ toast.success("저장했어요", { id: "save", description: "변경 내용을 �
 
 - 면은 상태와 관계없이 **`brand-dark` 하나**다(입력 `brandDark`, 없으면 Neutral 950). 제목은 `brand-on-dark`, 설명은 그 80%, 그림자는 `shadow-md`다. 화면 안에 남는 Alert는 상태색 면, 떴다 사라지는 Toast는 진한 면으로 역할을 나눈다.
 - 상태는 **아이콘 모양 · 아이콘 색**(`success-fg` 등)이 함께 알린다. 색만으로 알리지 않는다. 상태가 필요 없는 알림은 `toast("…")`로 아이콘 없이 쓴다.
-- 행동 버튼(`action`)은 `brand-on-dark` 15% 면이다. Primary 색을 쓰지 않는다.
+- 행동 버튼(`action`)은 `brand-on-dark` 15% 면이다.
 - 아이콘과 닫기 버튼은 **제목 첫 줄** 가운데에 맞춘다. 설명이 있거나 제목이 두 줄이어도 내려가지 않는다. 아이콘과 글자 간격은 8px이다.
 - 면이 늘 진하므로 Toast 안은 `color-scheme: dark`로 둔다. 밝은 화면에서도 아이콘은 어두운 화면용 밝은 상태색이다. `theme`를 따로 맞추지 않는다. 어두운 화면에서는 얇은 테두리(`brand-on-dark` 14%)가 배경과 나눈다.
 - 닫기 버튼은 `closeButton`을 줄 때만 안쪽 오른쪽에 둔다. 버튼 이름은 `toastOptions={{ closeButtonAriaLabel }}`로 준다. `Toaster`에 바로 주면 적용되지 않고, 이름을 주지 않으면 영어 기본값 「Close toast」로 읽힌다.

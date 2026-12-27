@@ -305,12 +305,13 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "라디오 그룹",
-      "description": "선택 = brand-primary 면 + brand-on-primary 점, 선택 안 함 = border-control 테두리(3:1). 선택 타일 · 선택 행(RadioGroupCard)을 포함한다. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "선택 = brand-primary 면 + brand-on-primary 점, 선택 안 함 = border-control 테두리(3:1). 선택 표시와 설명 자리가 있는 선택 타일 · 선택 행(RadioGroupCard)을 포함한다. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [
         "radix-ui"
       ],
       "registryDependencies": [
-        "@iduk-ds/cn"
+        "@iduk-ds/cn",
+        "@iduk-ds/icons"
       ],
       "files": [
         {
@@ -378,7 +379,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "달력",
-      "description": "react-day-picker 달력(shadcn calendar). 선택한 날은 진한 면(selected), 일요일 · 공휴일은 date-holiday 색. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "react-day-picker 달력(shadcn calendar). 선택한 날은 메인색 면(brand-primary), 일요일 · 공휴일은 date-holiday 색. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [
         "react-day-picker@^9"
       ],
@@ -575,7 +576,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "카드",
-      "description": "제목 · 설명 · 내용 · 푸터를 묶는 카드(shadcn card). 위쪽 진한 선(line)과 누르는 상자(box). @iduk-ds/theme 토큰이 필요하다.",
+      "description": "제목 · 설명 · 내용 · 푸터를 묶는 카드(shadcn card). 위쪽 진한 선(line), 누르는 상자(box), 읽는 요약의 옅은 면(muted). @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [],
       "registryDependencies": [
         "@iduk-ds/cn"
@@ -819,7 +820,7 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "칩",
-      "description": "필터 · 빠른 선택 · 입력한 값을 알약 모양으로 보여 준다. 선택은 진한 면으로 반전한다. 한 줄에 안 들어가면 ChipRow 로 옆으로 넘긴다. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "필터 · 빠른 선택 · 입력한 값을 알약 모양으로 보여 준다. 선택한 칩은 메인색 면이다. 한 줄에 안 들어가면 ChipRow 로 옆으로 넘긴다. @iduk-ds/theme 토큰이 필요하다.",
       "registryDependencies": [
         "@iduk-ds/cn",
         "@iduk-ds/icons",
@@ -1200,6 +1201,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@iduk-ds/cn",
+        "@iduk-ds/label",
         "@iduk-ds/icons",
         "@iduk-ds/input",
         "@iduk-ds/button"

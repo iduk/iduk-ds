@@ -17,7 +17,7 @@ npx shadcn@latest add @iduk-ds/badge
 | `success` · `warning` · `danger` · `info` | `*-bg` + `*-fg` | 상태. Brand 입력의 영향을 받지 않는다 |
 | `palette` | `palette` prop에 등록한 보조색 | 칩 · 태그 · 타일의 색 구분 |
 
-- **Brand Variant는 없다.** 브랜드 색은 주요 버튼 하나에 쓴다([brand.md](../brand.md) 2절). 색으로 구분이 필요하면 `palette`를 쓴다.
+- Brand Variant는 없음. 색으로 구분이 필요하면 `palette` 사용
 - **색만으로 뜻을 전하지 않는다.** 상태 Badge에는 「성공」 같은 글자나 아이콘을 함께 둔다. 글자 12px(`text-caption`) · `font-label`.
 - `palette`: 선택 입력 `palette`에 등록한 이름을 `palette="orange"`로 준다. 기본은 연한 면(`subtle`, 글자 `-subtle-fg`), `solid`는 입력색 그대로(글자 `-fg`. `brandDark`가 있으면 그 색). 등록하지 않은 이름은 칠해지지 않는다.
 

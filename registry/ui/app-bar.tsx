@@ -1,4 +1,4 @@
-// @iduk-ds app-bar v0.3.0
+// @iduk-ds app-bar v0.3.1
 "use client"
 
 import * as React from "react"
@@ -86,7 +86,7 @@ function AppBarActions({ className, ...props }: React.ComponentProps<"div">) {
 /* 로고 · 서비스 이름처럼 눌러서 처음 화면으로 가는 글자나 그림. 눌리는 면 안쪽 여백을 가져 아이콘 버튼과 왼쪽 선이 맞는다 */
 function AppBarBrand({ className, asChild = false, ...props }: React.ComponentProps<"a"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "a"
-  return <Comp data-slot="app-bar-brand" className={cn("inline-flex h-control-xl items-center gap-2 rounded-control px-3 text-title-3 whitespace-nowrap text-fg", className)} {...props} />
+  return <Comp data-slot="app-bar-brand" className={cn("inline-flex h-12 items-center gap-2 rounded-control px-3 text-title-3 whitespace-nowrap text-fg", className)} {...props} />
 }
 
 type AppBarActionProps = Omit<React.ComponentProps<typeof Button>, "aria-label" | "size" | "variant"> & {
@@ -96,7 +96,7 @@ type AppBarActionProps = Omit<React.ComponentProps<typeof Button>, "aria-label" 
 
 /* 아이콘 버튼. 눌리는 면 3rem(48px). 링크는 asChild 로 a 를 넘긴다. 글자 버튼(완료 · 저장)은 Button variant="ghost" size="sm"을 직접 쓴다 */
 function AppBarAction({ label, className, asChild, ...props }: AppBarActionProps) {
-  return <Button data-slot="app-bar-action" variant="ghost" size="icon-xl" asChild={asChild} type={asChild ? undefined : "button"} aria-label={label} className={cn("text-fg", className)} {...props} />
+  return <Button data-slot="app-bar-action" variant="ghost" size="icon-xl" asChild={asChild} type={asChild ? undefined : "button"} aria-label={label} className={cn("size-12 text-fg", className)} {...props} />
 }
 
 /* 뒤로 가기. 이름은 「뒤로」처럼 프로젝트에서 정한다 */

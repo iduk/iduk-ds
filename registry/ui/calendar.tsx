@@ -1,4 +1,4 @@
-// @iduk-ds calendar v0.4.1
+// @iduk-ds calendar v0.5.0
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,7 @@ import { cn } from "@/lib/ds"
 import { Button, buttonVariants } from "@/components/ui/button"
 
 /*
- * shadcn calendar(react-day-picker)와 같은 구조. 선택한 날은 진한 면(selected) + on-selected 글자,
+ * shadcn calendar(react-day-picker)와 같은 구조. 선택한 날은 메인색 면(brand-primary) + brand-on-primary 글자,
  * 오늘 · 범위 가운데는 surface-muted 면이다. 한국어 요일 · 월 이름은 locale 로 준다(date-picker.tsx 참고).
  * - 일요일과 holidays 로 준 날은 date-holiday 색이다(highlightSunday={false} 로 끈다). 선택한 날 · 선택할 수 없는 날은 그 색을 쓰지 않는다.
  * - 터치 화면(pointer: coarse)에서는 칸이 40px 라 달력 폭이 약 304px(19rem)이다. 더 좁은 곳에 두면 칸이 폭에 맞춰 줄어든다. 화면 폭 320px 에서는 37px다.
@@ -165,9 +165,9 @@ function CalendarDayButton({ className, day, modifiers, children, ...props }: Re
         "group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10",
         "data-[outside=true]:text-fg-tertiary",
         "data-[holiday=true]:text-date-holiday",
-        "data-[selected-single=true]:bg-selected data-[selected-single=true]:text-on-selected data-[selected-single=true]:hover:bg-selected/90",
-        "data-[range-start=true]:rounded-control data-[range-start=true]:bg-selected data-[range-start=true]:text-on-selected data-[range-start=true]:hover:bg-selected/90",
-        "data-[range-end=true]:rounded-control data-[range-end=true]:bg-selected data-[range-end=true]:text-on-selected data-[range-end=true]:hover:bg-selected/90",
+        "data-[selected-single=true]:bg-brand-primary data-[selected-single=true]:text-brand-on-primary data-[selected-single=true]:hover:bg-brand-primary-hover",
+        "data-[range-start=true]:rounded-control data-[range-start=true]:bg-brand-primary data-[range-start=true]:text-brand-on-primary data-[range-start=true]:hover:bg-brand-primary-hover",
+        "data-[range-end=true]:rounded-control data-[range-end=true]:bg-brand-primary data-[range-end=true]:text-brand-on-primary data-[range-end=true]:hover:bg-brand-primary-hover",
         "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-surface-muted data-[range-middle=true]:text-fg",
         "[&>span]:text-[0.625rem] [&>span]:leading-none",
         defaultClassNames.day,

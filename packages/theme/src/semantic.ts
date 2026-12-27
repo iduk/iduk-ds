@@ -39,7 +39,7 @@ export const STATUS_TONE: Record<Status, Record<'fg' | 'bg' | 'border', { light:
 };
 
 /** 단계 참조. 'white' · 'black' 은 고정 값 */
-export type Ref = { scale: ScaleName; step: Step; alpha?: number } | 'white' | 'black' | 'on-primary' | 'graphic' | 'control' | 'ink' | 'mark' | { brandText: Step } | { tone: number } | { solid: ScaleName; by: number } | { status: Status; part: 'fg' | 'bg' | 'border' };
+export type Ref = { scale: ScaleName; step: Step; alpha?: number } | 'white' | 'black' | 'on-primary' | 'graphic' | 'control' | 'ink' | 'mark' | 'select-line' | 'select-tint' | { brandText: Step } | { tone: number } | { solid: ScaleName; by: number } | { status: Status; part: 'fg' | 'bg' | 'border' };
 
 export interface Token {
   /** CSS 변수 이름(-- 제외)이자 Tailwind 색 이름 */
@@ -90,7 +90,7 @@ export const COMMON: Token[] = [
   { name: 'ds-ring', light: n(500), dark: n(400), role: '포커스 링. 브랜드와 무관하다' },
   // 선택 컨트롤 테두리: 테두리가 컨트롤의 유일한 모양이라 바탕 · 면과 3:1 을 넘는 가장 옅은 회색 단계를 생성기가 고른다
   { name: 'ds-border-control', light: 'control', dark: 'control', role: '입력칸 · Checkbox · Radio 테두리와 꺼진 Switch 트랙. 바탕 · 면 대비 3:1' },
-  // 고른 상태(Checkbox · Radio · Switch · 달력 · 선택 타일 · 탭 표시줄 · 슬라이더)의 면은 진한색이다. 브랜드 면은 주요 버튼에 남긴다
+  // 진한 선택 면(슬라이더 · 분할 선택 · 진행 내역 등). 체크박스 · 라디오 · 스위치 · 칩 · 달력은 brand-primary, 선택 칸 · 탭은 brand-selected 를 쓴다
   { name: 'ds-selected', light: 'ink', dark: n(50), role: '고른 상태의 면 · 테두리 · 표시줄' },
   { name: 'ds-on-selected', light: 'white', dark: 'ink', role: '고른 상태 면 위 글자 · 아이콘' },
   // 진한 면 위에서 고름을 알리는 작은 표시(체크 · 점 · 손잡이)만 브랜드 색이다. 입력색이 면에 묻히면 생성기가 on-selected 를 고른다
@@ -122,7 +122,7 @@ export const LIGHT_ANCHOR_MAX: Step = 200;
 export const DARK_FACE_MAX: Step = 600;
 
 /**
- * 브랜드 Semantic 14개. 브랜드 면은 주요 버튼 · 켜진 스위치 · 진행 막대에만 쓴다.
+ * 브랜드 Semantic 16개. 브랜드 면은 주요 버튼, 켜진 스위치, 진행 막대, 고른 체크박스 · 라디오 · 칩 · 날짜에 쓴다.
  * 보조 · 절제 · 글자만 버튼은 브랜드 토큰이 아니라 공통 회색 토큰을 쓴다(guide/brand.md 2절).
  * - Primary 버튼 면 = 입력색이 놓인 단계(anchor). hover · 눌림은 한 단계씩, 밝은 브랜드색(anchor 200 이하)은 두 단계씩.
  *   어두운 화면은 anchor 가 600 이하면 같은 면, 더 진하면 400 → 300 → 200.
@@ -151,7 +151,10 @@ export function brandTokens(anchor: Step, dir: 1 | -1 = 1): Token[] {
     { name: 'ds-brand-border-state', light: p(400), dark: p(500), role: '브랜드 테두리 버튼 보더 hover · 눌림' },
     { name: 'ds-brand-hover-bg', light: p(50), dark: p(900), role: '브랜드 테두리 버튼 hover 면' },
     { name: 'ds-brand-pressed-bg', light: p(100), dark: p(800), role: '브랜드 테두리 버튼 눌림 면' },
-    { name: 'ds-brand-graphic', light: 'graphic', dark: 'graphic', role: '그래프 · 점 · 진행 막대. 입력색 그대로(비텍스트 요소는 대비 보정을 하지 않는다)' },
+    // 고른 선택 칸(선택 타일 · 행, FieldLabel 선택 카드)과 탭. 테두리는 메인색, 면은 메인색이 살짝 비치는 옅은 색이다
+    { name: 'ds-brand-selected', light: 'select-line', dark: 'select-line', role: '고른 선택 칸의 테두리와 탭 인디케이터. 주요 버튼 면 색, 바탕과 3:1 이 안 되면 brandDark 또는 같은 색의 다른 단계' },
+    { name: 'ds-brand-selected-bg', light: 'select-tint', dark: 'select-tint', role: '고른 선택 칸의 옅은 면. 설명 글자(fg-tertiary)가 4.5:1 을 넘는 명도로 고정' },
+    { name: 'ds-brand-graphic', light: 'graphic', dark: 'graphic', role: '그래프 · 점. 입력색 그대로(비텍스트 요소는 대비 보정을 하지 않는다)' },
     { name: 'ds-brand-dark', light: 'ink', dark: 'ink', role: '진한 강조 면(헤더 · 배너 · 다크 카드). brandDark, 없으면 neutral 950' },
     { name: 'ds-brand-on-dark', light: 'white', dark: 'white', role: '진한 강조 면 위 글자' },
   ];

@@ -1,4 +1,4 @@
-// @iduk-ds social-button v0.1.1
+// @iduk-ds social-button v0.1.3
 "use client"
 
 import * as React from "react"
@@ -8,19 +8,19 @@ import { Button } from "@/components/ui/button"
 
 /*
  * 간편 로그인 버튼. 색 · 심볼 · 모양 · 문구는 서비스 회사의 규정을 따른다. 입력 primary · radius · font 가 바꾸지 않는다.
- * 규정이 우리에게 맡긴 것(높이, 글자 크기, 여백, 놓는 위치)만 button 과 같다. 높이는 lg(40px)와 xl(48px) 둘이다.
+ * 규정이 우리에게 맡긴 것(높이, 글자 크기, 여백, 놓는 위치)만 button 과 같다. 높이는 lg(40px)와 xl(52px) 둘이다.
  * 글자는 lg 14px, xl 16px 이다. 카카오는 글자 높이가 버튼 높이의 1/3 이하여야 하고, 구글은 40px 버튼에 14px 이다. 36px 이하 크기는 두지 않는다.
  *
  * 쓰는 법
  *   <SocialButtonGroup>
  *     <SocialButton provider="kakao" icon={<공식 심볼 />}>카카오 로그인</SocialButton>
- *     <SocialButton provider="apple" icon={<공식 심볼 />}>Sign in with Apple</SocialButton>
+ *     <SocialButton provider="apple" icon={<공식 심볼 />}>Apple로 로그인</SocialButton>
  *     <SocialButton provider="google" icon={<공식 심볼 />}>Google 계정으로 로그인</SocialButton>
  *   </SocialButtonGroup>
  * - 심볼(icon)은 필수다. 회사가 주는 공식 파일을 넣는다. 직접 그리지 않는다.
  *   심볼 없이 쓰는 것은 카카오 · 구글 규정이 허용하지 않는다.
  * - 문구(children)는 회사가 정한 것을 그대로 쓴다. 이 컴포넌트가 문구를 정하지 않는다.
- *     카카오: 「카카오 로그인」(줄이면 「로그인」)  /  애플: Sign in with Apple · Sign up with Apple · Continue with Apple 셋뿐
+ *     카카오: 「카카오 로그인」(줄이면 「로그인」)  /  애플: Sign in · Sign up · Continue with Apple 셋뿐. 한국어 화면은 Apple 이 옮긴 문구(「Apple로 로그인」 등)
  *     구글: Google 계정으로 로그인 · 가입 · 계속(앱 언어에 맞춰 옮겨도 된다. 「Google」만 쓰지 않는다)
  * - tone: 애플은 auto(기본. 밝은 화면에서는 검정, 어두운 화면에서는 흰색) · black · white · outline(테두리 있는 흰색, 밝은 바탕).
  *   구글은 light(기본) · neutral · dark. 화면 색과 다른 면 위에 놓을 때만 정해 준다. 카카오는 하나뿐이다.

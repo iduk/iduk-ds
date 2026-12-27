@@ -1,6 +1,6 @@
 {
   "name": "@iduk-ds/theme",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "브랜드 컬러 하나로 완성하는 Tailwind CSS v4, shadcn/ui 테마. 국내 서비스 화면을 AI와 함께 만드세요.",
   "type": "module",
   "license": "MIT",

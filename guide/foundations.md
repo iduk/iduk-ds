@@ -10,10 +10,10 @@
 | `neutral` | `'auto'` 또는 `{ hue, chroma }` | 회색 단계를 만든다. `'auto'`는 `primary`의 색조를 따르고 채도를 낮게 둔다 |
 | `radius` | `none` `sm` `md` `lg` `full` | 기준 반경. `sm` 4px(기본) · `md` 8px · `lg` 12px. `full`이면 버튼 · 입력칸만 알약 모양이 된다 |
 | `font` | CSS `font-family` 값 | 본문 글꼴. 기본은 Pretendard |
-| `palette`(선택) | `{ 이름: HEX }` | 칩 · 태그 · 타일 면. 입력색 그대로, 버튼에는 쓰지 않는다([brand.md](brand.md) 6절) |
+| `palette`(선택) | `{ 이름: HEX }` | 칩 · 태그 · 타일 면. 입력색 그대로([brand.md](brand.md) 6절) |
 | `brandDark`(선택) | HEX | 진한 브랜드 색. 밝은 화면의 `fg`, 밝은 `primary` · `palette` 면 위 글자, 진한 강조 면(`brand-dark`)에 쓴다. 없으면 Neutral 950 |
 
-입력색(`primary` · `palette`)은 대비 때문에 보정하지 않고 그 위의 글자색을 골라 맞춘다([brand.md](brand.md) 1절).
+입력색(`primary` · `palette`)은 대비 때문에 보정하지 않고 그 위의 글자색을 골라 맞춘다. 주요 버튼 면만 예외다([brand.md](brand.md) 3절).
 
 ```bash
 npx @iduk-ds/theme --primary "#0068B7" --out src/theme.css
@@ -76,7 +76,8 @@ npx @iduk-ds/theme --config ds.config.json --out src/theme.css
 
 | 유틸리티 | 역할 |
 |---|---|
-| `selected` · `on-selected` | 선택 상태의 면 · 테두리 · 인디케이터와 그 위 글자. 밝은 화면은 `fg`와 같은 진한색, 어두운 화면은 밝은색으로 뒤집힌다. 브랜드와 무관하다 |
+| `brand-selected` · `brand-selected-bg` | 고른 선택 칸의 테두리와 옅은 면, 탭 인디케이터. 메인색을 따른다 |
+| `selected` · `on-selected` | 슬라이더 · 분할 선택 · 진행 내역 등의 선택 면 · 인디케이터와 그 위 글자. 밝은 화면은 `fg`와 같은 진한색, 어두운 화면은 밝은색으로 뒤집힌다. 브랜드와 무관하다 |
 | `selected-mark` | 진한 `selected` 면 위의 작은 표시(Timeline 완료 단계의 체크). 입력색 그대로이고 면과 4.5:1이 안 되면 `on-selected`와 같음(라임은 밝은 화면에서 라임, 어두운 화면에서 진한색). 쓰는 범위는 [brand.md](brand.md) 4절 |
 | `price-discount` | 할인율 글자. 오류색과 역할이 달라 이름을 나눈다 |
 | `date-holiday` | 달력의 일요일 · 공휴일 글자 |
@@ -214,7 +215,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 | 유틸리티 | 값 | px | 용도 |
 |---|---|---|---|
-| `h-control-xs` · `-sm` · `-md` · `-lg` · `-xl` | 1.75 · 2 · 2.25 · 2.5 · 3rem | 28 · 32 · **36** · 40 · 48 | 버튼 · 입력칸 · Select 높이. 기본 md |
+| `h-control-xs` · `-sm` · `-md` · `-lg` · `-xl` | 1.75 · 2 · 2.25 · 2.5 · 3.25rem | 28 · 32 · **36** · 40 · 52 | 버튼 · 입력칸 · Select 높이. 기본 md |
 | `px-control-pad-sm` · `-md` · `-lg` | 0.625 · 0.75 · 1rem | 10 · 12 · 16 | 컨트롤 좌우 여백(xs · sm / md / lg · xl) |
 | `h-row` · `h-row-head` | 2.5 · 2.25rem | 40 · 36 | 표 본문 행 · 머리 행 |
 | `px-cell` | 0.75rem | 12 | 표 셀 좌우 여백 |
@@ -224,7 +225,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 - 컨트롤 글자는 xs~md가 `text-body-sm`(14px), lg · xl이 `text-body`(16px)다. 기준 16px는 바꾸지 않는다.
 - 컨트롤 md 36px는 shadcn 최신 기본 크기와 같다.
-- 터치 영역은 WCAG 2.2 최소(24×24px)를 모든 단계가 넘는다. 모바일 주요 버튼은 `h-control-xl`(48px)을 쓴다.
+- 터치 영역은 WCAG 2.2 최소(24×24px)를 모든 단계가 넘는다. 모바일 주요 버튼은 `h-control-xl`(52px)을 쓴다.
 - 컨트롤 · 간격의 쓰임새는 [rules.md](rules.md) 3절.
 
 ## 9. 상태색 덮어쓰기

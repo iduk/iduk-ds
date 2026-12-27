@@ -1,4 +1,4 @@
-// @iduk-ds address-field v0.1.2
+// @iduk-ds address-field v0.3.0
 "use client"
 
 import * as React from "react"
@@ -7,6 +7,7 @@ import { cn } from "@/lib/ds"
 import { SearchIcon } from "@/lib/ds-icons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 /*
  * 주소 입력. 주소는 치는 값이 아니라 검색해서 고르는 값이다.
@@ -60,7 +61,7 @@ type AddressFieldProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onC
   disabled?: boolean
   /** 주소를 고르지 않으면 폼을 제출하지 못하게 한다 */
   required?: boolean
-  /** 칸과 검색 버튼의 높이. 휴대폰에서는 xl(48px) */
+  /** 칸과 검색 버튼의 높이. 휴대폰에서는 xl(52px) */
   size?: keyof typeof SIZE
   "aria-invalid"?: boolean | "true" | "false"
   "aria-describedby"?: string
@@ -99,6 +100,7 @@ function AddressField({
   const current = value ?? inner
   const searchButton = React.useRef<HTMLButtonElement>(null)
   const textId = React.useId()
+  const ownDetailId = React.useId()
   // 칸을 눌러 열어도 닫은 뒤에는 검색 버튼으로 포커스를 돌려주게 버튼을 넘긴다
   const search = () => {
     if (searchButton.current) onSearch(searchButton.current)
@@ -172,16 +174,23 @@ function AddressField({
       )
     return (
       <div className={cn("flex w-full flex-col gap-3", className)} {...root}>
-        <div className="flex items-start justify-between gap-3">
+        {/* 고른 주소는 옅은 면으로 묶는다. 아래 상세 주소 칸과 한 덩어리로 읽힌다 */}
+        <div data-slot="address-field-summary" className="flex items-center justify-between gap-3 rounded-lg bg-surface-subtle px-3.5 py-3">
           <p id={textId} data-slot="address-field-selected" className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-body break-words text-fg">{current.address}</span>
+            <span className="text-body font-label break-words text-fg">{current.address}</span>
             <span className="text-caption text-fg-tertiary tabular-nums">{labels.postcode} {current.postcode}</span>
           </p>
           <Button ref={searchButton} type="button" variant="outline" size="sm" disabled={disabled} aria-describedby={textId} className="shrink-0" onClick={search}>
             {changeLabel}
           </Button>
         </div>
-        {detail(id)}
+        {/* 고른 뒤에 생기는 칸이라 이름을 화면에도 보인다. 힌트만 두면 쓰기 시작한 뒤 무슨 칸인지 사라진다 */}
+        <div className="flex flex-col gap-2">
+          <Label htmlFor={id ?? ownDetailId} className={cn(disabled && "text-fg-disabled")}>
+            {labels.detail}
+          </Label>
+          {detail(id ?? ownDetailId)}
+        </div>
         {name && (
           <>
             <input type="hidden" name={`${name}-postcode`} value={current.postcode} disabled={disabled} />

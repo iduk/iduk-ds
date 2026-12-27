@@ -28,7 +28,7 @@ npx shadcn@latest add @iduk-ds/stat @iduk-ds/attachment
 ## Rating
 
 - 목록 · 카드는 별 하나와 숫자(`layout="single"`), 후기 한 건은 별 다섯 개, 후기 화면 위쪽은 `RatingSummary`다.
-- 별 색은 `fg`다. 브랜드 색을 쓰지 않는다. 노란 별이 필요하면 테마의 `palette`에 등록하고 그 이름을 `palette`에 넣는다. `RatingSummary`에 주면 막대까지 따라간다.
+- 별 색은 `fg`다. 노란 별이 필요하면 테마의 `palette`에 등록하고 그 이름을 `palette`에 넣는다. `RatingSummary`에 주면 막대까지 따라간다.
 - 후기가 0개면 평균을 보이지 않는다. 「아직 후기가 없어요」처럼 글로 알린다.
 - 숫자를 함께 둔다. 숫자를 감추면(`showValue={false}`) `label`에라도 점수를 쓴다.
 - `RatingInput`은 1점 단위다. 점수를 미리 골라 두지 않는다. 고른 점수의 뜻을 아래에 글로 보여 준다(「좋아요」).
