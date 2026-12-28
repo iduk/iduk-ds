@@ -4,6 +4,16 @@
   "homepage": "https://iduk-ds.vercel.app",
   "items": [
     {
+      "name": "theme",
+      "type": "registry:item",
+      "title": "먼저 읽기: 테마와 가이드",
+      "description": "다른 항목을 설치하기 전에 먼저 확인. 테마: `pnpm add @iduk-ds/theme`, `npx ds-theme --primary '#브랜드색' --out src/theme.css`, 앱 CSS에서 tailwindcss 다음에 theme.css 불러오기. 설치 방법과 가이드: https://iduk-ds.vercel.app/guide/start.md",
+      "dependencies": [
+        "@iduk-ds/theme"
+      ],
+      "docs": "다른 항목을 설치하기 전에 먼저 확인. 테마: `pnpm add @iduk-ds/theme`, `npx ds-theme --primary '#브랜드색' --out src/theme.css`, 앱 CSS에서 tailwindcss 다음에 theme.css 불러오기. 설치 방법과 가이드: https://iduk-ds.vercel.app/guide/start.md"
+    },
+    {
       "name": "cn",
       "type": "registry:lib",
       "title": "cn (ds 토큰 인식)",
