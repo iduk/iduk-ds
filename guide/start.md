@@ -9,39 +9,58 @@
 
 문서 전체 색인은 [llms.txt](llms.txt).
 
-## 1. 테마
+## 1. 필수 설치
 
-프로젝트마다 바꾸는 값은 `primary` · `neutral` · `radius` · `font`와 선택 `palette` · `brandDark` 뿐이다. 새 입력을 늘리지 않는다.
+- 대상: React 19, Tailwind CSS v4, Node.js 22 이상의 프로젝트
+- 실행: 프로젝트마다 한 번
 
 ```bash
-pnpm add @iduk-ds/theme
-npx ds-theme --primary '#0068B7' --out src/theme.css      # 값은 프로젝트의 브랜드 값
+npx shadcn@latest init iduk/iduk-ds/setup     # components.json 이 없는 프로젝트
+npx shadcn@latest add iduk/iduk-ds/setup      # shadcn/ui 를 이미 쓰는 프로젝트
 ```
 
-```css
-@import "tailwindcss";
-@import "./theme.css";
-```
+- 설치 항목: 테마 패키지(`@iduk-ds/theme`) · `tw-animate-css`, 앱 CSS의 불러오기 줄과 shadcn 색 이름 연결, 가이드 폴더 `iduk-ds/`
+- `@iduk-ds` 레지스트리 등록: `init`은 자동, `add`는 「2. 컴포넌트」의 설정을 직접 추가
+- shadcn/ui를 이미 쓰던 프로젝트: 앱 CSS의 `--radius` 줄과 `@theme inline` 블록 삭제 필수(남아 있으면 테마의 반경 · 글꼴 대신 적용, 색 값은 설치가 교체)
+- 기본 글꼴 파일: 프로젝트에서 연결([foundations.md](foundations.md) 「기본 글꼴 연결」)
 
-- `npx shadcn@latest init`이 앱 CSS에 넣은 `:root` · `.dark`의 색 · `--radius` 값과 `@theme inline` 블록은 지운다. `theme.css`가 같은 이름(`--background` · `--primary` · `--border` · `--ring` · `--radius` 등)을 정하는데, 뒤에 남아 있으면 그 값이 이긴다.
-- 기본 글꼴 파일은 프로젝트가 연결한다([foundations.md](foundations.md) 「기본 글꼴 연결」).
+### 테마 값
+
+- 바꾸는 값: `primary` · `neutral` · `radius` · `font`, 선택 `palette` · `brandDark`(새 입력 추가 불가)
 - 입력색의 명도 · 채도를 대비를 맞추려고 보정하지 않는다. 대비는 그 위의 글자색을 골라 맞춘다(`brandDark`).
 - 생성기가 `알림:`을 내면 [brand.md](brand.md) 5절과 비교해 사용자에게 알린다.
 
+### AI 도구
+
+- 추가할 곳: `CLAUDE.md` 같은 프로젝트 지침 파일
+- 설치는 이 파일을 만들거나 고치지 않음
+
+```text
+화면을 만들 때는 iduk-ds/start.md를 먼저 읽고 따라 주세요.
+```
+
 ## 2. 컴포넌트
 
-React 19, Tailwind CSS v4, Node.js 22 이상에서 shadcn/ui를 초기화한 프로젝트가 대상이다. `components.json`이 없으면 `npx shadcn@latest init`으로 먼저 만든다.
+- 순서: 필수 설치 뒤에 전체 또는 골라 받기
+- 방식: shadcn CLI로 소스 복사(자체 CLI 없음)
 
-열림 · 닫힘 움직임은 shadcn 기본 설정의 `tw-animate-css`를 쓴다. 앱 CSS에 없으면 `pnpm add tw-animate-css` 뒤 `@import "tw-animate-css";`를 더한다.
+```bash
+# 전체
+npx shadcn@latest add iduk/iduk-ds/all
 
-`components.json`에 레지스트리를 등록하고 shadcn CLI로 복사한다. 자체 CLI는 없다.
+# 골라서 (예: 상단 바, 입력 화면, 하단 버튼)
+npx shadcn@latest add \
+  iduk/iduk-ds/app-bar \
+  iduk/iduk-ds/field \
+  iduk/iduk-ds/input \
+  iduk/iduk-ds/action-bar \
+  iduk/iduk-ds/button
+```
+
+- 레지스트리 이름(`@iduk-ds/button`)으로 받기 가능. `components.json`에 아래 설정 필요
 
 ```json
 { "registries": { "@iduk-ds": "https://iduk-ds.vercel.app/r/{name}.json" } }
-```
-
-```bash
-npx shadcn@latest add @iduk-ds/button @iduk-ds/field @iduk-ds/input
 ```
 
 | 목적 | 레지스트리 이름 | 문서 |

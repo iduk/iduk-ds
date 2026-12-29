@@ -1,0 +1,1656 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "iduk-ds",
+  "homepage": "https://iduk-ds.vercel.app",
+  "items": [
+    {
+      "name": "setup",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "필수 설치",
+      "description": "테마 패키지, shadcn 이름에 맞춘 색, AI 도구가 읽는 가이드(iduk-ds/). 컴포넌트를 받기 전에 한 번 설치한다.",
+      "config": {
+        "registries": {
+          "@iduk-ds": "https://iduk-ds.vercel.app/r/{name}.json"
+        }
+      },
+      "dependencies": [
+        "@iduk-ds/theme",
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "guide/README.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/README.md"
+        },
+        {
+          "path": "guide/brand.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/brand.md"
+        },
+        {
+          "path": "guide/compliance.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/compliance.md"
+        },
+        {
+          "path": "guide/components/badge.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/badge.md"
+        },
+        {
+          "path": "guide/components/bottom-sheet.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/bottom-sheet.md"
+        },
+        {
+          "path": "guide/components/button.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/button.md"
+        },
+        {
+          "path": "guide/components/card.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/card.md"
+        },
+        {
+          "path": "guide/components/choose.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/choose.md"
+        },
+        {
+          "path": "guide/components/content.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/content.md"
+        },
+        {
+          "path": "guide/components/dialog.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/dialog.md"
+        },
+        {
+          "path": "guide/components/feedback.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/feedback.md"
+        },
+        {
+          "path": "guide/components/form.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/form.md"
+        },
+        {
+          "path": "guide/components/korean-input.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/korean-input.md"
+        },
+        {
+          "path": "guide/components/layout.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/layout.md"
+        },
+        {
+          "path": "guide/components/list.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/list.md"
+        },
+        {
+          "path": "guide/components/loading.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/loading.md"
+        },
+        {
+          "path": "guide/components/progress.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/progress.md"
+        },
+        {
+          "path": "guide/components/table.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/table.md"
+        },
+        {
+          "path": "guide/components/tabs.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/tabs.md"
+        },
+        {
+          "path": "guide/components/toast.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/components/toast.md"
+        },
+        {
+          "path": "guide/foundations.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/foundations.md"
+        },
+        {
+          "path": "guide/llms.txt",
+          "type": "registry:file",
+          "target": "~/iduk-ds/llms.txt"
+        },
+        {
+          "path": "guide/review-checklist.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/review-checklist.md"
+        },
+        {
+          "path": "guide/rules.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/rules.md"
+        },
+        {
+          "path": "guide/start.md",
+          "type": "registry:file",
+          "target": "~/iduk-ds/start.md"
+        }
+      ],
+      "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"@iduk-ds/theme/theme.css\"": {},
+        ":root": {
+          "--background": "var(--ds-bg)",
+          "--foreground": "var(--ds-fg)",
+          "--card": "var(--ds-surface)",
+          "--card-foreground": "var(--ds-fg)",
+          "--popover": "var(--ds-surface)",
+          "--popover-foreground": "var(--ds-fg)",
+          "--primary": "var(--ds-brand-primary)",
+          "--primary-foreground": "var(--ds-brand-on-primary)",
+          "--secondary": "var(--ds-surface-muted)",
+          "--secondary-foreground": "var(--ds-fg)",
+          "--muted": "var(--ds-surface-muted)",
+          "--muted-foreground": "var(--ds-fg-tertiary)",
+          "--accent": "var(--ds-surface-muted)",
+          "--accent-foreground": "var(--ds-fg)",
+          "--destructive": "var(--ds-danger-solid)",
+          "--border": "var(--ds-border)",
+          "--input": "var(--ds-border-control)",
+          "--ring": "var(--ds-ring)",
+          "--chart-1": "var(--ds-brand-graphic)",
+          "--chart-2": "var(--ds-chart-2)",
+          "--chart-3": "var(--ds-chart-3)",
+          "--chart-4": "var(--ds-chart-4)",
+          "--chart-5": "var(--ds-chart-5)",
+          "--sidebar": "var(--ds-surface-subtle)",
+          "--sidebar-foreground": "var(--ds-fg)",
+          "--sidebar-primary": "var(--ds-brand-primary)",
+          "--sidebar-primary-foreground": "var(--ds-brand-on-primary)",
+          "--sidebar-accent": "var(--ds-surface-muted)",
+          "--sidebar-accent-foreground": "var(--ds-fg)",
+          "--sidebar-border": "var(--ds-border)",
+          "--sidebar-ring": "var(--ds-ring)"
+        },
+        ".dark": {
+          "--background": "var(--ds-bg)",
+          "--foreground": "var(--ds-fg)",
+          "--card": "var(--ds-surface)",
+          "--card-foreground": "var(--ds-fg)",
+          "--popover": "var(--ds-surface)",
+          "--popover-foreground": "var(--ds-fg)",
+          "--primary": "var(--ds-brand-primary)",
+          "--primary-foreground": "var(--ds-brand-on-primary)",
+          "--secondary": "var(--ds-surface-muted)",
+          "--secondary-foreground": "var(--ds-fg)",
+          "--muted": "var(--ds-surface-muted)",
+          "--muted-foreground": "var(--ds-fg-tertiary)",
+          "--accent": "var(--ds-surface-muted)",
+          "--accent-foreground": "var(--ds-fg)",
+          "--destructive": "var(--ds-danger-solid)",
+          "--border": "var(--ds-border)",
+          "--input": "var(--ds-border-control)",
+          "--ring": "var(--ds-ring)",
+          "--chart-1": "var(--ds-brand-graphic)",
+          "--chart-2": "var(--ds-chart-2)",
+          "--chart-3": "var(--ds-chart-3)",
+          "--chart-4": "var(--ds-chart-4)",
+          "--chart-5": "var(--ds-chart-5)",
+          "--sidebar": "var(--ds-surface-subtle)",
+          "--sidebar-foreground": "var(--ds-fg)",
+          "--sidebar-primary": "var(--ds-brand-primary)",
+          "--sidebar-primary-foreground": "var(--ds-brand-on-primary)",
+          "--sidebar-accent": "var(--ds-surface-muted)",
+          "--sidebar-accent-foreground": "var(--ds-fg)",
+          "--sidebar-border": "var(--ds-border)",
+          "--sidebar-ring": "var(--ds-ring)"
+        }
+      },
+      "docs": "AI 코딩 도구에는 `iduk-ds/start.md` 를 먼저 읽고 따르라고 알려 주세요."
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "컴포넌트 전체",
+      "description": "모든 컴포넌트를 한 번에 설치한다. 필수 설치(setup) 뒤에 쓴다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/accordion",
+        "iduk/iduk-ds/action-bar",
+        "iduk/iduk-ds/address-field",
+        "iduk/iduk-ds/agreement",
+        "iduk/iduk-ds/alert",
+        "iduk/iduk-ds/alert-dialog",
+        "iduk/iduk-ds/app-bar",
+        "iduk/iduk-ds/attachment",
+        "iduk/iduk-ds/avatar",
+        "iduk/iduk-ds/badge",
+        "iduk/iduk-ds/bottom-sheet",
+        "iduk/iduk-ds/breadcrumb",
+        "iduk/iduk-ds/button",
+        "iduk/iduk-ds/calendar",
+        "iduk/iduk-ds/card",
+        "iduk/iduk-ds/carousel",
+        "iduk/iduk-ds/checkbox",
+        "iduk/iduk-ds/chip",
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/code-field",
+        "iduk/iduk-ds/combobox",
+        "iduk/iduk-ds/count-badge",
+        "iduk/iduk-ds/date-picker",
+        "iduk/iduk-ds/dialog",
+        "iduk/iduk-ds/dropdown-menu",
+        "iduk/iduk-ds/empty",
+        "iduk/iduk-ds/field",
+        "iduk/iduk-ds/footer",
+        "iduk/iduk-ds/format-input",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/input",
+        "iduk/iduk-ds/input-group",
+        "iduk/iduk-ds/label",
+        "iduk/iduk-ds/list-row",
+        "iduk/iduk-ds/media-card",
+        "iduk/iduk-ds/pagination",
+        "iduk/iduk-ds/popover",
+        "iduk/iduk-ds/price",
+        "iduk/iduk-ds/progress",
+        "iduk/iduk-ds/radio-group",
+        "iduk/iduk-ds/rating",
+        "iduk/iduk-ds/result",
+        "iduk/iduk-ds/scroll-edge",
+        "iduk/iduk-ds/scroll-row",
+        "iduk/iduk-ds/search-field",
+        "iduk/iduk-ds/segmented-control",
+        "iduk/iduk-ds/select",
+        "iduk/iduk-ds/separator",
+        "iduk/iduk-ds/side-nav",
+        "iduk/iduk-ds/side-panel",
+        "iduk/iduk-ds/skeleton",
+        "iduk/iduk-ds/slider",
+        "iduk/iduk-ds/social-button",
+        "iduk/iduk-ds/spinner",
+        "iduk/iduk-ds/split-input",
+        "iduk/iduk-ds/split-picker",
+        "iduk/iduk-ds/stat",
+        "iduk/iduk-ds/stepper",
+        "iduk/iduk-ds/summary-button",
+        "iduk/iduk-ds/switch",
+        "iduk/iduk-ds/table",
+        "iduk/iduk-ds/tabs",
+        "iduk/iduk-ds/textarea",
+        "iduk/iduk-ds/timeline",
+        "iduk/iduk-ds/toast",
+        "iduk/iduk-ds/tooltip"
+      ]
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn (ds 토큰 인식)",
+      "description": "@iduk-ds/theme 의 글자 크기 · 굵기 · 간격 · 반경 이름을 아는 cn. lib/utils.ts 를 건드리지 않고 lib/ds.ts 로 들어간다.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/ds.ts",
+          "type": "registry:lib",
+          "target": "@lib/ds.ts"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          "*": {
+            "-webkit-tap-highlight-color": "transparent"
+          },
+          ":focus-visible": {
+            "outline": "2px solid var(--ds-ring)",
+            "outline-offset": "2px"
+          },
+          "[data-press-focus]:not([aria-invalid=\"true\"])": {
+            "outline-style": "none !important"
+          },
+          "@keyframes ds-enter": {
+            "from": {
+              "opacity": "var(--tw-enter-opacity, 1)",
+              "transform": "translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0) scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1)) rotate(var(--tw-enter-rotate, 0deg))",
+              "filter": "blur(var(--tw-enter-blur))"
+            }
+          },
+          "@keyframes ds-exit": {
+            "to": {
+              "opacity": "var(--tw-exit-opacity, 1)",
+              "transform": "translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0) scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1)) rotate(var(--tw-exit-rotate, 0deg))",
+              "filter": "blur(var(--tw-exit-blur))"
+            }
+          },
+          ":root": {
+            "--ds-safe-top": "var(--safe-area-inset-top, env(safe-area-inset-top, 0px))",
+            "--ds-safe-right": "var(--safe-area-inset-right, env(safe-area-inset-right, 0px))",
+            "--ds-safe-bottom": "var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))",
+            "--ds-safe-left": "var(--safe-area-inset-left, env(safe-area-inset-left, 0px))",
+            "--ds-keyboard": "0px"
+          },
+          ":root[data-ds-short]": {
+            "scroll-padding-top": "0px",
+            "scroll-padding-bottom": "var(--ds-keyboard, 0px)"
+          },
+          ":root[data-ds-keyboard]": {
+            "--ds-safe-bottom": "0px"
+          },
+          "body": {
+            "padding-left": "var(--ds-safe-left)",
+            "padding-right": "var(--ds-safe-right)"
+          },
+          "button, [role=\"button\"], [role=\"tab\"], a[href], label, summary": {
+            "touch-action": "manipulation"
+          },
+          "[role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [data-radix-select-viewport]": {
+            "overscroll-behavior": "contain"
+          },
+          ":where([data-slot=\"dialog-content\"], [data-slot=\"alert-dialog-content\"], [data-slot=\"bottom-sheet-content\"], [data-slot=\"side-panel-content\"]) [data-slot=\"action-bar\"]": {
+            "--ds-safe-bottom": "0px",
+            "--ds-keyboard": "0px"
+          },
+          "input::-webkit-date-and-time-value": {
+            "text-align": "start",
+            "min-height": "1lh"
+          }
+        },
+        "@utility animate-in": {
+          "animation-name": "ds-enter"
+        },
+        "@utility animate-out": {
+          "animation-name": "ds-exit"
+        },
+        "@media (forced-colors: active)": {
+          "[data-slot=\"switch\"]": {
+            "border-color": "CanvasText"
+          },
+          "[data-slot=\"switch\"][data-state=\"checked\"]": {
+            "forced-color-adjust": "none",
+            "background-color": "Highlight",
+            "border-color": "Highlight"
+          },
+          "[data-slot=\"switch-thumb\"]": {
+            "forced-color-adjust": "none",
+            "background-color": "CanvasText"
+          },
+          "[data-slot=\"switch\"][data-state=\"checked\"] > [data-slot=\"switch-thumb\"]": {
+            "background-color": "HighlightText"
+          },
+          "[data-slot=\"radio-group-item\"][data-state=\"checked\"]": {
+            "border-color": "Highlight"
+          },
+          "[data-slot=\"radio-group-indicator\"] > span": {
+            "forced-color-adjust": "none",
+            "background-color": "Highlight"
+          },
+          "[data-slot=\"progress-fill\"], [data-slot=\"slider-range\"]": {
+            "forced-color-adjust": "none",
+            "background-color": "Highlight"
+          },
+          "[data-slot=\"progress-track\"], [data-slot=\"slider-track\"]": {
+            "outline": "1px solid CanvasText"
+          },
+          "[data-slot=\"tabs-list\"][data-variant=\"line\"] [data-slot=\"tabs-trigger\"][data-state=\"active\"]::after": {
+            "forced-color-adjust": "none",
+            "background-color": "Highlight"
+          },
+          "[data-slot=\"tabs-list\"]:not([data-variant=\"line\"]) [data-slot=\"tabs-trigger\"][data-state=\"active\"], [data-slot=\"segmented-control-item\"][data-state=\"on\"], [data-slot=\"chip\"][aria-pressed=\"true\"], [data-slot=\"chip\"][data-selected], [data-slot=\"calendar\"] button[data-selected-single=\"true\"], [data-slot=\"calendar\"] button[data-range-start=\"true\"], [data-slot=\"calendar\"] button[data-range-end=\"true\"], [data-slot=\"side-nav-item\"] > [aria-current=\"page\"], [data-slot=\"pagination-link\"][aria-current=\"page\"]": {
+            "forced-color-adjust": "none",
+            "background-color": "Highlight",
+            "color": "HighlightText"
+          }
+        }
+      }
+    },
+    {
+      "name": "icons",
+      "type": "registry:lib",
+      "title": "아이콘 (ds 틀)",
+      "description": "컴포넌트가 쓰는 아이콘 22개. lucide 도형 그대로이고 상태 아이콘의 틀만 radius 를 따른다. lucide-react 를 따로 설치하지 않는다. @iduk-ds/theme 의 아이콘 규칙이 굵기 · 끝 모양 · 틀 모서리를 정한다.",
+      "files": [
+        {
+          "path": "registry/lib/ds-icons.tsx",
+          "type": "registry:lib",
+          "target": "@lib/ds-icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-edge",
+      "type": "registry:lib",
+      "title": "고정된 줄의 경계선",
+      "description": "상단 바 · 하단 버튼 영역 뒤로 내용이 지나갈 때만 경계선을 보이게 하는 훅. 필요한 컴포넌트를 설치하면 함께 설치된다.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/ds-scroll-edge.ts",
+          "type": "registry:lib",
+          "target": "@lib/ds-scroll-edge.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "버튼",
+      "description": "국내식 위계 버튼. 브랜드 색은 주요 버튼에만 쓰고 보조 · 절제 · 글자만 버튼은 회색이다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "라벨",
+      "description": "폼 라벨. 비활성은 fg-disabled 글자색. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "구분선",
+      "description": "border 색 1px 구분선. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "입력",
+      "description": "한 줄 입력. 글자는 모바일 16px · md 이상 14px(iOS 확대 방지). 포커스 ring 색 2px 테두리, 오류 danger-fg 테두리. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "여러 줄 입력",
+      "description": "입력과 같은 글자 · 테두리 · 상태 규칙. 높이는 내용에 맞춰 늘어난다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/input"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "필드",
+      "description": "라벨 · 설명 · 오류를 묶는 틀(shadcn field). 필수 * 표시(required)와 선택 표시(FieldOptional), 아이콘이 붙은 오류 문구. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/label",
+        "iduk/iduk-ds/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "입력 그룹",
+      "description": "입력 앞뒤에 아이콘 · 글자 · 버튼을 붙인다(shadcn input-group). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/button",
+        "iduk/iduk-ds/input",
+        "iduk/iduk-ds/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "체크박스",
+      "description": "선택 = brand-primary 면 + brand-on-primary 체크, 선택 안 함 = border-control 테두리(3:1). 기본값 해제. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "라디오 그룹",
+      "description": "선택 = brand-primary 면 + brand-on-primary 점, 선택 안 함 = border-control 테두리(3:1). 선택 표시와 설명 자리가 있는 선택 타일 · 선택 행(RadioGroupCard)을 포함한다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "스위치",
+      "description": "켜짐 = 주요 버튼과 같은 브랜드 트랙 + brand-on-primary 손잡이, 꺼짐 = 옅은 회색 트랙 + 흰 손잡이. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "셀렉트",
+      "description": "목록에서 하나를 고른다(shadcn select). 트리거는 입력과 같은 규칙, 선택 표시는 회색 체크. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "팝오버",
+      "description": "트리거 옆에 뜨는 면(shadcn popover). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "달력",
+      "description": "react-day-picker 달력(shadcn calendar). 선택한 날은 메인색 면(brand-primary), 일요일 · 공휴일은 date-holiday 색. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "react-day-picker@^9"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "날짜 선택",
+      "description": "Popover + Calendar + 입력 모양 트리거. 기본 한국어, 고르면 닫힌다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "react-day-picker@^9"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button",
+        "iduk/iduk-ds/calendar",
+        "iduk/iduk-ds/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "콤보박스",
+      "description": "검색해서 고르는 선택(shadcn combobox, Base UI). 여러 개 선택은 Chips. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button",
+        "iduk/iduk-ds/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "모달",
+      "description": "화면 위에 뜨는 모달(shadcn dialog). 문구는 받지 않고, 닫기 버튼은 closeLabel 을 줄 때만 나온다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/scroll-edge",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "하단 시트",
+      "description": "화면 아래에서 올라오는 모달. 정렬 · 상태 고르기(바로 적용)와 상세 필터(확인 뒤 적용)에 쓴다. 끌어서 닫고 화면 키보드 위로 올라온다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/scroll-edge",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "확인 모달",
+      "description": "선택을 요구하는 모달(shadcn alert-dialog). 진행하는 행동은 주요 버튼, 취소는 outline 으로 시작한다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "토스트",
+      "description": "알림을 구석에 잠깐 띄운다(shadcn sonner 기반). 상태는 아이콘 색과 모양으로 알린다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-row",
+      "type": "registry:ui",
+      "title": "옆으로 넘기는 줄",
+      "description": "탭 · 칩이 줄보다 길 때 잘리지 않고 옆으로 넘기는 줄. 더 있는 쪽 끝이 흐려지고 고른 것을 보이는 자리로 옮긴다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scroll-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "탭",
+      "description": "같은 자리에서 내용을 바꾼다(shadcn tabs). 밑줄(line)과 알약(segment) 두 가지. 밑줄 탭은 줄보다 길면 옆으로 넘긴다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/scroll-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "배지",
+      "description": "칩 · 태그 · 상태 표시(shadcn badge). 브랜드 면은 없고 회색 · 상태색 · 보조색(palette)을 쓴다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "카드",
+      "description": "제목 · 설명 · 내용 · 푸터를 묶는 카드(shadcn card). 위쪽 진한 선(line), 누르는 상자(box), 읽는 요약의 옅은 면(muted). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "표",
+      "description": "컴팩트 행 높이의 표(shadcn table). 머리 36px · 행 40px, 선택 · hover 면, 머리 칸 정렬. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "스피너",
+      "description": "글자 크기를 따라가는 회전 표시. 문구를 갖지 않고 label 을 주면 상태로 알린다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "스켈레톤",
+      "description": "내용이 들어올 자리를 회색 면으로 먼저 잡는다. 스크린 리더에는 숨긴다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "툴팁",
+      "description": "마우스를 올리거나 포커스가 닿으면 짧은 이름 · 보충 설명을 띄운다. 꼭 읽어야 하는 내용은 두지 않는다(shadcn tooltip). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "알림 상자",
+      "description": "화면 안에 계속 남는 안내. 회색 · 안내 · 성공 · 주의 · 오류. 상태색은 브랜드 입력의 영향을 받지 않는다(shadcn alert). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "빈 화면",
+      "description": "검색 0건 · 목록 없음 · 권한 없음 화면. 다음 행동 자리를 둔다(shadcn empty). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "메뉴",
+      "description": "행 동작 모음 · 필터 · 정렬 고르기(shadcn dropdown-menu). 위험한 동작은 오류 글자색과 아이콘을 함께 둔다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "페이지 나누기",
+      "description": "목록 아래에서 쪽을 옮긴다. 쪽 번호는 링크이고 현재 쪽은 aria-current 와 회색 면으로 알린다(shadcn pagination). @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "아코디언",
+      "description": "한 줄 머리를 눌러 내용을 펼친다. 마우스 올림은 면 색이 바뀌고 밑줄은 쓰지 않는다(shadcn accordion). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "검색창",
+      "description": "옅은 회색 면의 검색 입력. 돋보기와 지우기 버튼을 포함한다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/search-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "슬라이더",
+      "description": "값 하나 또는 범위를 고른다. 채워진 막대는 진한색(selected)이다(shadcn slider). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "세그먼트 컨트롤",
+      "description": "같은 자리에서 값 하나를 고른다. 항목 2~6개, 항상 하나가 선택된다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "아바타",
+      "description": "사람은 원, 회사 · 서비스는 둥근 사각형. 겹쳐 놓는 그룹과 넘치는 수를 포함한다(shadcn avatar). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "칩",
+      "description": "필터 · 빠른 선택 · 입력한 값을 알약 모양으로 보여 준다. 선택한 칩은 메인색 면이다. 한 줄에 안 들어가면 ChipRow 로 옆으로 넘긴다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/scroll-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "목록 행",
+      "description": "왼쪽 요소 · 본문 · 오른쪽 요소 3칸으로 나뉜 한 줄. 눌리는 행은 면 색만 바뀐다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/list-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "수량 조절",
+      "description": "빼기 · 숫자 · 더하기. 직접 입력할 수 있고 최소 · 최대에서 그 방향만 잠근다. @iduk-ds/theme 토큰이 필요하다.",
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "price",
+      "type": "registry:ui",
+      "title": "가격 표시",
+      "description": "할인율 · 정가, 최종가, 조건의 순서와 굵기를 고정한다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/price.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "하단 버튼 영역",
+      "description": "화면 아래에 붙는 합계와 보조 버튼, 주요 버튼 하나. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/scroll-edge"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/action-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          ":where(html:has([data-slot=\"action-bar\"]))": {
+            "scroll-padding-bottom": "calc(7.75rem + var(--ds-safe-bottom, 0px) + var(--ds-keyboard, 0px))"
+          }
+        }
+      }
+    },
+    {
+      "name": "summary-button",
+      "type": "registry:ui",
+      "title": "조건 요약 버튼",
+      "description": "지금 값을 보여 주고 누르면 선택 창을 여는 버튼. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/summary-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-picker",
+      "type": "registry:ui",
+      "title": "두 칸 선택",
+      "description": "왼쪽 상위 목록, 오른쪽 하위 목록. 분류처럼 긴 목록에 쓴다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/split-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agreement",
+      "type": "registry:ui",
+      "title": "약관 동의",
+      "description": "전체 동의와 항목 묶음. 처음은 모두 해제, 필수 · 선택 표시 자리. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agreement.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "media-card",
+      "type": "registry:ui",
+      "title": "목록 카드",
+      "description": "그림 · 분류 · 이름 · 정보 · 가격을 정해진 순서로 놓는 카드. 가로형(목록)과 세로형(격자, 옆으로 넘기는 줄). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/media-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-bar",
+      "type": "registry:ui",
+      "title": "상단 바",
+      "description": "화면 맨 위 한 줄. 뒤로 가기 · 제목 · 오른쪽 행동, PC 헤더의 로고와 메뉴까지 같은 컴포넌트로 만든다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/scroll-edge",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/app-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          ":where(html:has([data-slot=\"app-bar\"]))": {
+            "scroll-padding-top": "calc(4rem + var(--ds-safe-top, 0px))"
+          }
+        }
+      }
+    },
+    {
+      "name": "footer",
+      "type": "registry:ui",
+      "title": "푸터",
+      "description": "화면 맨 아래. 고객센터 · 약관 링크 · 사업자 정보 · 고지 글. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "side-nav",
+      "type": "registry:ui",
+      "title": "사이드 메뉴",
+      "description": "업무 화면 왼쪽 세로 메뉴. 그룹 · 현재 화면 표시 · 접는 그룹 · 알림 수. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/side-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "side-panel",
+      "type": "registry:ui",
+      "title": "옆 패널",
+      "description": "화면 옆에서 들어오는 모달. 상세 · 편집 · 좁은 틀의 메뉴를 연다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/scroll-edge",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/side-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "브레드크럼",
+      "description": "지금 화면의 위치를 위에서부터 이어 보여 주는 경로. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "진행 막대",
+      "description": "진행 막대(Progress)와 단계 표시(ProgressSteps). 막대 길이와 숫자를 함께 보이고 role=progressbar 로 전한다. 채워진 부분은 브랜드 색. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "result",
+      "type": "registry:ui",
+      "title": "결과 화면",
+      "description": "처리 결과 화면(완료 · 실패 · 주의 · 안내). 상태 아이콘, 제목, 설명, 처리 내용, 다음 행동. 상태색은 브랜드 입력의 영향을 받지 않는다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/result.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "진행 내역",
+      "description": "처리 단계를 세로나 가로로 보이는 진행 내역. 완료 · 진행 중 · 예정을 모양으로 구분한다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "format-input",
+      "type": "registry:ui",
+      "title": "숫자 형식 입력",
+      "description": "생년월일 · 휴대폰 번호 · 사업자등록번호를 한 칸에 숫자만 쳐서 입력한다. 점과 하이픈은 자동으로 들어간다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/input"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/format-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-input",
+      "type": "registry:ui",
+      "title": "분할 입력",
+      "description": "카드 번호처럼 칸이 나뉜 숫자를 한 항목으로 입력한다. 자동 이동 · 붙여넣기 나눠 담기 · 가림. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/input"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/split-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-field",
+      "type": "registry:ui",
+      "title": "인증번호 입력",
+      "description": "인증번호 칸 + 남은 시간 + 재전송 버튼. 시간은 role=timer 라 초마다 읽히지 않는다. useCountdown 포함. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/button",
+        "iduk/iduk-ds/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "address-field",
+      "type": "registry:ui",
+      "title": "주소 입력",
+      "description": "주소 검색 한 줄로 시작해, 고른 뒤 주소와 상세 주소 칸을 보인다. 칸을 모두 펼친 모양도 있다. 검색 창은 프로젝트에서 연결한다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/label",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/input",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "social-button",
+      "type": "registry:ui",
+      "title": "간편 로그인 버튼",
+      "description": "간편 로그인 버튼. 색 · 심볼 · 모양 · 문구는 카카오 · 애플 · 구글 규정을 따른다. 심볼은 공식 파일을 받는다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/social-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-social-kakao": "var(--social-kakao)",
+          "color-social-kakao-fg": "var(--social-kakao-fg)",
+          "color-social-kakao-symbol": "var(--social-kakao-symbol)",
+          "radius-social-kakao": "0.75rem",
+          "color-social-apple": "var(--social-apple)",
+          "color-social-apple-fg": "var(--social-apple-fg)",
+          "color-social-apple-auto": "var(--social-apple-auto)",
+          "color-social-apple-auto-fg": "var(--social-apple-auto-fg)",
+          "color-social-apple-white": "var(--social-apple-white)",
+          "color-social-apple-white-fg": "var(--social-apple-white-fg)",
+          "color-social-google-light": "var(--social-google-light)",
+          "color-social-google-light-fg": "var(--social-google-light-fg)",
+          "color-social-google-light-border": "var(--social-google-light-border)",
+          "color-social-google-neutral": "var(--social-google-neutral)",
+          "color-social-google-neutral-fg": "var(--social-google-neutral-fg)",
+          "color-social-google-dark": "var(--social-google-dark)",
+          "color-social-google-dark-fg": "var(--social-google-dark-fg)",
+          "color-social-google-dark-border": "var(--social-google-dark-border)",
+          "font-social-google": "Roboto, var(--ds-font-sans)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":root": {
+            "--social-kakao": "#FEE500",
+            "--social-kakao-fg": "rgb(0 0 0 / 0.85)",
+            "--social-kakao-symbol": "#000000",
+            "--social-apple": "#000000",
+            "--social-apple-fg": "#FFFFFF",
+            "--social-apple-auto": "light-dark(#000000, #FFFFFF)",
+            "--social-apple-auto-fg": "light-dark(#FFFFFF, #000000)",
+            "--social-apple-white": "#FFFFFF",
+            "--social-apple-white-fg": "#000000",
+            "--social-google-light": "#FFFFFF",
+            "--social-google-light-fg": "#1F1F1F",
+            "--social-google-light-border": "#747775",
+            "--social-google-neutral": "#F2F2F2",
+            "--social-google-neutral-fg": "#1F1F1F",
+            "--social-google-dark": "#131314",
+            "--social-google-dark-fg": "#E3E3E3",
+            "--social-google-dark-border": "#8E918F"
+          }
+        }
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "캐러셀",
+      "description": "배너 · 사진 · 카드를 옆으로 넘긴다. 이름은 shadcn carousel 과 같고 브라우저 스크롤(scroll-snap)로 움직인다. 「1 / 5」 표시, 점, 앞뒤 버튼. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "별점",
+      "description": "별점 보여 주기(Rating), 고르기(RatingInput), 평균과 점수별 비율(RatingSummary). @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "count-badge",
+      "type": "registry:ui",
+      "title": "알림 배지",
+      "description": "아이콘 모서리나 목록 줄 끝의 점과 숫자. 99를 넘으면 99+. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/count-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "지표",
+      "description": "이름, 큰 값, 달라진 정도. 세로선으로 나누거나 카드에 담는다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "사진 · 파일 첨부",
+      "description": "첨부 버튼과 첨부한 사진 · 파일 목록. 올리는 중 · 실패 · 지우기, 형식 · 크기 · 개수 확인. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "iduk/iduk-ds/cn",
+        "iduk/iduk-ds/icons",
+        "iduk/iduk-ds/button",
+        "iduk/iduk-ds/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -86,7 +86,7 @@ export default [
           ":not(:has(> JSXAttribute[name.name='readOnly'][value=null]))",
           ":not(:has(> JSXSpreadAttribute[argument.name=/[pP]rops$/]))",
         ].join(""),
-        message: "빈 칸에 보일 힌트를 placeholder로 넣으세요. 문구 기준: iduk/ds guide/components/form.md 「입력 힌트」",
+        message: "빈 칸에 보일 힌트를 placeholder로 넣으세요. 문구 기준: iduk-ds guide/components/form.md 「입력 힌트」",
       }],
     },
   },
@@ -202,7 +202,7 @@ function Terms() {
 
 ## 제출(검증 · 중복 제출 · 첫 오류 포커스)
 
-검증 시점은 서비스마다 다르다. iduk/ds는 다음으로 정한다.
+검증 시점은 서비스마다 다르다. iduk-ds는 다음으로 정한다.
 
 1. **제출 버튼은 비활성으로 두지 않는다.** 왜 안 눌리는지 알 수 없다. 처음 제출할 때 검증한다. 다 채우기 전에는 버튼을 회색으로 두는 앱도 있지만, 여기서는 켜 두고 누르면 무엇이 빠졌는지 반드시 보여 준다.
 2. 제출하면 **첫 오류 칸으로 포커스를 옮긴다.** 오류가 난 칸은 `aria-invalid="true"`와 `Field data-invalid`, 오류 문구는 `FieldError`(`role="alert"`)로 알린다. 문구가 하단 버튼(`action-bar`)에 가려지면 `scrollIntoView({ block: "nearest" })`로 문구까지 화면 안에 올린다.

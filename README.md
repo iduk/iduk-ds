@@ -1,10 +1,10 @@
-# iduk/ds
+# iduk-ds
 
 **브랜드 컬러 하나로, 국내 서비스 화면을 AI와 함께.**
 
 컬러를 넣으면 테마가 완성됩니다. 인증번호, 주소 검색, 간편 로그인처럼 국내 서비스에 필요한 컴포넌트를 골라 쓰고, AI 코딩 도구에는 가이드 주소 하나만 알려 주세요.
 
-iduk/ds는 디자인 시스템입니다. 테마는 npm 패키지로 설치하고, 컴포넌트는 shadcn CLI로 소스 코드를 프로젝트에 추가해 사용합니다.
+iduk-ds는 디자인 시스템입니다. 테마는 npm 패키지로 설치하고, 컴포넌트는 shadcn CLI로 소스 코드를 프로젝트에 추가해 사용합니다.
 
 **[문서 사이트](https://iduk-ds.vercel.app)** · [컴포넌트](https://iduk-ds.vercel.app/components/) · [화면 예시](https://iduk-ds.vercel.app/examples/)
 
@@ -12,14 +12,14 @@ iduk/ds는 디자인 시스템입니다. 테마는 npm 패키지로 설치하고
 
 ![넓은 화면의 멤버 관리 예시](images/wide.png)
 
-AI 코딩 도구로 화면을 만들 때는 먼저 `https://iduk-ds.vercel.app/llms.txt`를 읽고 그 내용을 따르도록 요청하세요.
+설치하지 않고 AI 코딩 도구에 규칙만 알려 줄 때는 `https://iduk-ds.vercel.app/llms.txt`를 읽고 따르도록 요청하세요.
 
 ## 구성
 
 | 경로 | 내용 | 제공 방식 |
 |---|---|---|
 | `packages/theme` | 설정값 4개와 선택값 2개로 `theme.css`를 만드는 테마 생성기 (`@iduk-ds/theme`) | npm |
-| `registry` | 컴포넌트 소스 코드 | shadcn CLI |
+| `registry` | 컴포넌트 소스 코드 | shadcn CLI(GitHub 주소 또는 `@iduk-ds` 레지스트리) |
 | `guide` | 적용 방법, 사용 규칙, 컴포넌트 규격, `llms.txt` | GitHub 저장소 |
 | `examples` | 컴포넌트를 조합한 화면 예시 | GitHub 저장소 |
 
@@ -36,25 +36,40 @@ AI 코딩 도구로 화면을 만들 때는 먼저 `https://iduk-ds.vercel.app/l
 
 ## 사용법
 
-```bash
-# 테마: 브랜드 컬러로 theme.css 생성
-pnpm add @iduk-ds/theme
-npx ds-theme --primary '#0068B7' --out src/theme.css
-```
+React 19, Tailwind CSS v4, Node.js 22 이상의 프로젝트에서 GitHub 저장소 `iduk/iduk-ds`로 바로 설치합니다.
 
-```css
-@import "tailwindcss";
-@import "./theme.css";
-```
-
-컴포넌트는 `components.json`에 레지스트리를 등록한 뒤 shadcn CLI로 추가합니다.
-
-```json
-{ "registries": { "@iduk-ds": "https://iduk-ds.vercel.app/r/{name}.json" } }
-```
+### 1. 필수 설치
 
 ```bash
-npx shadcn@latest add @iduk-ds/button
+npx shadcn@latest init iduk/iduk-ds/setup   # components.json이 없는 프로젝트
+npx shadcn@latest add iduk/iduk-ds/setup    # shadcn/ui를 이미 쓰는 프로젝트
+```
+
+테마 패키지, shadcn 색 연결, AI 도구가 읽는 가이드 폴더(`iduk-ds/`)를 설치합니다. shadcn/ui를 이미 쓰던 프로젝트는 앱 CSS의 `--radius` 줄과 `@theme inline` 블록을 지워 주세요.
+
+### 2. 컴포넌트
+
+```bash
+# 전체
+npx shadcn@latest add iduk/iduk-ds/all
+
+# 골라서 (예: 상단 바, 입력 화면, 하단 버튼)
+npx shadcn@latest add \
+  iduk/iduk-ds/app-bar \
+  iduk/iduk-ds/field \
+  iduk/iduk-ds/input \
+  iduk/iduk-ds/action-bar \
+  iduk/iduk-ds/button
+```
+
+`npx shadcn@latest add @iduk-ds/button`처럼 레지스트리 이름으로도 받을 수 있습니다. `init`으로 설치했다면 이미 등록되어 있고, `add`로 설치했다면 `npx shadcn@latest registry add '@iduk-ds=https://iduk-ds.vercel.app/r/{name}.json'`을 한 번 실행합니다.
+
+### 3. AI와 함께 사용하기
+
+`CLAUDE.md` 같은 프로젝트 지침 파일에 아래 내용을 추가합니다.
+
+```text
+화면을 만들 때는 iduk-ds/start.md를 먼저 읽고 따라 주세요.
 ```
 
 자세한 적용 순서는 [guide/start.md](guide/start.md)에서 확인할 수 있습니다.
@@ -68,7 +83,7 @@ npx shadcn@latest add @iduk-ds/button
 
 [MIT](LICENSE) © 2026 iduk. 테마, 컴포넌트, 가이드는 상업적 용도로도 사용하고 수정할 수 있습니다. 복사한 코드에 포함된 저작권 고지는 유지해야 합니다.
 
-아래 항목은 iduk/ds의 저작물이 아니며, 각각의 이용 조건을 따릅니다.
+아래 항목은 iduk-ds의 저작물이 아니며, 각각의 이용 조건을 따릅니다.
 
 | 항목 | 이용 조건 | 사용 위치 |
 |---|---|---|

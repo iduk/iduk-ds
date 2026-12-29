@@ -232,4 +232,4 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 입력으로는 바꿀 수 없다. 프로젝트 CSS에서 `--ds-danger-fg` 같은 시맨틱 변수를 덮어쓴다. 브랜드 입력이 상태색을 바꾸지 않는다는 규칙은 그대로다.
 
-예: iduk/ds 예시 테마는 네 상태색의 채운 면(`-solid` · `-solid-hover` · `-solid-pressed` · `-on-solid`)만 덮어, 보조색 규칙([brand.md](brand.md) 6절)과 같은 톤(명도 0.72~0.84, 최대 채도, 어두운 글자)으로 맞춘다. 면 위 글자의 4.5:1은 직접 맞추고, 글자색은 `brandDark`가 아니라 각 색조의 어두운 색을 쓴다. 상태색은 브랜드 입력으로 바뀌지 않기 때문이다.
+예: iduk-ds 예시 테마는 네 상태색의 채운 면(`-solid` · `-solid-hover` · `-solid-pressed` · `-on-solid`)만 덮어, 보조색 규칙([brand.md](brand.md) 6절)과 같은 톤(명도 0.72~0.84, 최대 채도, 어두운 글자)으로 맞춘다. 면 위 글자의 4.5:1은 직접 맞추고, 글자색은 `brandDark`가 아니라 각 색조의 어두운 색을 쓴다. 상태색은 브랜드 입력으로 바뀌지 않기 때문이다.

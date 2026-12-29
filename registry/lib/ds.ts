@@ -1,7 +1,7 @@
 // @iduk-ds cn v0.6.0
 /*
  * 라이선스. components/ui 의 컴포넌트와 이 파일은 MIT 라이선스다. shadcn/ui 의 코드를 바탕으로 고친 것을 포함한다.
- * iduk/ds 가 만들고 고친 부분: Copyright (c) 2026 iduk. 조건은 아래 본문과 같다.
+ * iduk-ds 가 만들고 고친 부분: Copyright (c) 2026 iduk. 조건은 아래 본문과 같다.
  * 아래 고지는 shadcn/ui 의 것이고, 이 코드를 담은 모든 복사본에 둔다(원문: github.com/shadcn-ui/ui 의 LICENSE.md).
  * 모든 컴포넌트가 이 파일을 함께 설치하므로 여기 한 번만 적는다. 아이콘의 고지는 lib/ds-icons.tsx 에 있다.
  *
