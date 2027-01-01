@@ -1,4 +1,4 @@
-// @iduk-ds button v0.3.0
+// @iduk-ds button v0.3.1
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
@@ -12,11 +12,14 @@ import { Spinner } from "@/components/ui/spinner"
  *   default 주요 · outline 보조(회색 테두리) · secondary 옅은 보조(회색 면) · ghost 글자만 · destructive 위험 · link 링크
  *   brand-outline 브랜드 테두리(선택). 밝은 브랜드색(앵커 200 이하)에는 쓰지 않는다
  * 큰 주요 버튼(기본 variant + size="xl")은 제목 굵기다. 화면에서 가장 중요한 행동 하나가 또렷하게 보이게 한다. 높이는 --spacing-control-xl(52px).
+ * 글자가 폭보다 길면 lg · xl 은 두 줄로 바뀌고 버튼이 그만큼 높아진다(주요 버튼은 16자까지 한 줄). 나란히 놓인 버튼은 높이를 맞춘다.
  * 문구는 받지 않는다(children). 아이콘만 있는 버튼은 aria-label 을 반드시 준다.
  * loading: 누른 자리에서 글자를 가리고 스피너로 바꾼다(폭이 변하지 않는다). 로딩 중에는 눌러도 아무 일도 일어나지 않는다
  *   (중복 제출 방지: click · Enter · Space 모두 막는다). 비활성(회색)으로 바꾸지 않고 면 색은 그대로 둔다. aria-busy 로 알린다.
  *   asChild 와 함께 쓰면 스피너는 그리지 않고 aria-busy · 클릭 막기만 적용한다.
  */
+/* 긴 글자: 잘리거나 밖으로 나가지 않고 줄을 바꾼다. 하단 버튼 줄(-actions · -footer)에서는 옆 버튼과 높이를 맞춘다 */
+const WRAP = "h-fit max-w-full py-1.5 text-center text-balance wrap-break-word whitespace-normal [:is([data-slot$=-actions],[data-slot$=-footer])>&]:h-auto [:is([data-slot$=-actions],[data-slot$=-footer])>&]:self-stretch has-[+[data-slot=button]]:h-auto [[data-slot=button]+&]:h-auto"
 const ICON = "[&_svg:not([class*='size-'])]:size-[1em]"
 
 const buttonVariants = cva(
@@ -55,9 +58,9 @@ const buttonVariants = cva(
         sm: "h-control-sm px-control-pad-sm text-body-sm",
         default: "h-control-md px-control-pad-md text-body-sm",
         // 16px 글자는 행간 24px 이면 위아래 여백이 홀수로 갈려 글자가 1px 가까이 올라간다. 한 줄이라 23px 로 맞춘다
-        lg: "h-control-lg px-control-pad-lg text-body leading-[1.4375]",
+        lg: `min-h-control-lg px-control-pad-lg text-body leading-[1.4375] ${WRAP}`,
         // 모바일 하단 고정 행동 버튼
-        xl: "h-control-xl px-control-pad-lg text-body leading-[1.4375]",
+        xl: `min-h-control-xl px-control-pad-lg text-body leading-[1.4375] ${WRAP}`,
         // 아이콘 버튼: 아이콘 = 글자 크기(1em) → 12 · 14 · 16 · 16px, 버튼 높이의 40~44%
         "icon-xs": `size-control-xs text-caption ${ICON}`,
         "icon-sm": `size-control-sm text-body-sm ${ICON}`,
@@ -78,6 +81,16 @@ const buttonVariants = cva(
   }
 )
 
+/* 화면에 보이는 글자 수. 안쪽 요소의 글자까지 센다 */
+function lengthOf(node: React.ReactNode): number {
+  let length = 0
+  React.Children.forEach(node, (child) => {
+    if (typeof child === "string" || typeof child === "number") length += String(child).length
+    else if (React.isValidElement<{ children?: React.ReactNode }>(child)) length += lengthOf(child.props.children)
+  })
+  return length
+}
+
 function Button({
   className,
   variant = "default",
@@ -94,6 +107,8 @@ function Button({
     loading?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"
+  // 「1,188,000원 결제하기」 길이까지의 주요 버튼은 한 줄로 둔다. 반씩 나눈 줄에서는 옆 버튼이 그만큼 좁아진다
+  const oneLine = variant === "default" && (size === "lg" || size === "xl") && lengthOf(children) <= 16
 
   return (
     <Comp
@@ -103,7 +118,9 @@ function Button({
       data-loading={loading ? "true" : undefined}
       aria-busy={loading || undefined}
       className={cn(
-        buttonVariants({ variant, size, className }),
+        buttonVariants({ variant, size }),
+        oneLine && "whitespace-nowrap",
+        className,
         loading && "relative pointer-events-none"
       )}
       onClick={(event) => {

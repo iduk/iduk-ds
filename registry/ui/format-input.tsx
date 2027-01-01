@@ -1,4 +1,4 @@
-// @iduk-ds format-input v0.2.0
+// @iduk-ds format-input v0.3.0
 "use client"
 
 import * as React from "react"
@@ -11,6 +11,12 @@ import { inputBase } from "@/components/ui/input"
  *
  * 쓰는 법
  * - format 의 0 이 숫자 자리고 나머지 글자는 구분 글자다: "0000.00.00", "000-0000-0000", "000-00-00000".
+ * - 금액은 format="#,###" 이다. 치는 동안 세 자리마다 쉼표가 들어간다. 자릿수는 maxDigits(기본 12)까지고 앞에 친 0 은 지운다.
+ *   단위는 InputGroup 안에 넣고 InputGroupAddon 으로 붙인다.
+ *     <InputGroup>
+ *       <FormatInput id="amount" format="#,###" placeholder="금액을 입력해 주세요" className="text-right" onValueChange={...} />
+ *       <InputGroupAddon align="inline-end">원</InputGroupAddon>
+ *     </InputGroup>
  * - 항목 이름 · 안내 · 오류 문구는 Field 가 맡는다. 이 컴포넌트는 칸만 그린다.
  *     <Field>
  *       <FieldLabel htmlFor="birth">생년월일</FieldLabel>
@@ -41,8 +47,10 @@ type FormatInputProps = Omit<
 > & {
   /** 빈 칸에 보이는 힌트. 자릿수나 예시를 적는다(예: 숫자만 입력해 주세요, 예: 19900101) */
   placeholder: string
-  /** 보이는 모양. 0 은 숫자 자리, 나머지는 구분 글자. 1~9 는 넣지 않는다(입력한 숫자와 구분되지 않는다). 예: "0000.00.00" */
+  /** 보이는 모양. 금액은 "#,###". 그 밖에는 0 은 숫자 자리, 나머지는 구분 글자. 1~9 는 넣지 않는다(입력한 숫자와 구분되지 않는다). 예: "0000.00.00" */
   format: string
+  /** format="#,###" 일 때 칠 수 있는 자릿수. 기본 12(천억 단위) */
+  maxDigits?: number
   /** 구분 글자를 뺀 숫자(제어). 예: "19900101" */
   value?: string
   defaultValue?: string
@@ -51,6 +59,8 @@ type FormatInputProps = Omit<
   onComplete?: (value: string) => void
   size?: keyof typeof SIZE
 }
+
+const AMOUNT = "#,###"
 
 const digitsOf = (text: string) => text.replace(/\D/g, "")
 
@@ -62,6 +72,7 @@ const patternOf = (format: string) => format.replace(/0+|[.*+?^${}()|[\]\\/]/g, 
 
 /** 숫자를 format 모양으로 바꾼다. 구분 글자는 뒤에 숫자가 있을 때만 넣는다. formatDigits("199001", "0000.00.00") → "1990.01" */
 function formatDigits(digits: string, format: string) {
+  if (format === AMOUNT) return digits.replace(/\B(?=(\d{3})+$)/g, ",")
   let out = ""
   let used = 0
   for (const char of format) {
@@ -84,6 +95,7 @@ function caretAfter(text: string, count: number) {
 
 function FormatInput({
   format,
+  maxDigits = 12,
   value,
   defaultValue = "",
   onValueChange,
@@ -95,9 +107,11 @@ function FormatInput({
   className,
   ...props
 }: FormatInputProps) {
-  const total = format.split("0").length - 1
-  const phone = total === 11 || /\btel\b/.test(props.autoComplete ?? "")
-  const read = (raw: string) => digitsOf(phone ? localPhone(raw) : raw)
+  const amount = format === AMOUNT
+  const total = amount ? maxDigits : format.split("0").length - 1
+  const phone = (!amount && total === 11) || /\btel\b/.test(props.autoComplete ?? "")
+  // 금액은 앞의 0 을 지운다("0120" → "120"). 하나만 친 0 은 남긴다
+  const read = (raw: string) => (amount ? digitsOf(raw).replace(/^0+(?=\d)/, "") : digitsOf(phone ? localPhone(raw) : raw))
   const [inner, setInner] = React.useState(defaultValue)
   const current = read(value ?? inner).slice(0, total)
   const text = formatDigits(current, format)
@@ -106,8 +120,13 @@ function FormatInput({
     const el = event.currentTarget
     const inputType = (event.nativeEvent as InputEvent).inputType ?? ""
     const typed = el.value.slice(0, el.selectionStart ?? el.value.length)
-    let next = read(el.value)
-    let caret = read(typed).length
+    // 붙여넣은 금액의 소수점 아래는 버린다(12,900.00 → 12,900). 하나씩 치는 점은 그냥 무시한다
+    // 자동 완성은 insertText 로 한꺼번에 들어오기도 해 길이도 함께 본다
+    const typing = /^(insert(Composition)?Text$|delete)/.test(inputType)
+    const pasted = amount && (!typing || el.value.length - text.length > 1) ? el.value.replace(/\.\d*(?=\D*$)/, "") : el.value
+    let next = read(pasted)
+    // 금액은 앞쪽 0 이 지워질 수 있어 커서 뒤에 남은 숫자로 자리를 센다
+    let caret = amount ? Math.max(0, next.length - digitsOf(pasted.slice(typed.length)).length) : read(typed).length
 
     if (next === current && el.value.length < text.length && inputType.startsWith("delete")) {
       // 구분 글자만 지워졌다. 지우려던 쪽의 숫자를 지운다
@@ -131,7 +150,7 @@ function FormatInput({
     if (next === current) return
     if (value === undefined) setInner(next)
     onValueChange?.(next)
-    if (next.length === total) onComplete?.(next)
+    if (!amount && next.length === total) onComplete?.(next)
   }
 
   return (
@@ -140,7 +159,7 @@ function FormatInput({
         data-slot="format-input"
         inputMode="numeric"
         autoComplete="off"
-        pattern={patternOf(format)}
+        pattern={amount ? undefined : patternOf(format)}
         {...props}
         type="text"
         form={form}

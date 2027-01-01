@@ -38,6 +38,7 @@ npx shadcn@latest add @iduk-ds/summary-button @iduk-ds/split-picker @iduk-ds/med
 - 세로형의 순서는 그림, 분류, 이름(두 줄까지), 정가, 할인율과 가격, 별점(후기 수)이다. 별점은 가격 아래에 둔다. 테두리로 감싸지 않는다.
 - 세로형의 가격은 `PriceValue className="text-body"`로 한 단계 줄여 할인율과 한 줄에 놓는다(`Price align="start"`).
 - 그림 위에는 두 자리만 쓴다. 왼쪽 위 `MediaCardBadge`(할인 · 순위), 오른쪽 아래 `MediaCardAction`(찜 · 담기). 버튼은 카드 이동과 따로 눌린다. 링크 안에 버튼을 넣지 않는다.
+- 마감 · 품절은 `MediaCardUnavailable`을 그림 위에 둔다.
 - 칸 수는 휴대폰 2칸, 넓은 화면 4칸이 기본이다. 옆으로 넘기는 줄은 두 장 반이 보이게 폭을 잡는다.
 
 ## ActionBar
@@ -110,6 +111,7 @@ function PlanScreen() {
 ## Stepper
 
 - 최소 · 최대에 닿으면 그 방향만 잠근다. 직접 입력한 값이 범위를 넘으면 칸을 벗어날 때 맞춘다. 비우고 나가면 앞의 값으로 돌아간다.
+- 담은 목록에서는 `onRemove` · `removeLabel`을 준다. 최소에서 빼기가 휴지통으로 바뀐다.
 - 숫자 칸은 자릿수를 따라 넓어진다. 네 자리 이상도 잘리지 않고, `max`를 주면 그 자릿수만큼 미리 잡아 값이 바뀌어도 폭이 흔들리지 않는다.
 - 이름(`decrementLabel` · `incrementLabel` · `inputLabel`)은 필수다. 컴포넌트가 문구를 갖지 않는다.
 

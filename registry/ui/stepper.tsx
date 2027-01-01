@@ -1,8 +1,8 @@
-// @iduk-ds stepper v0.3.2
+// @iduk-ds stepper v0.4.0
 "use client"
 
 import * as React from "react"
-import { MinusIcon, PlusIcon } from "@/lib/ds-icons"
+import { MinusIcon, PlusIcon, TrashIcon } from "@/lib/ds-icons"
 
 import { cn } from "@/lib/ds"
 
@@ -14,6 +14,8 @@ import { cn } from "@/lib/ds"
  * - 높이와 모서리는 Button · Input 과 같다(`h-control-*`, `rounded-control`). 한 줄에 나란히 놓아도 어긋나지 않는다.
  * - 터치 화면에서는 버튼의 누르는 자리를 세로 44px 안팎으로 넓힌다(숫자 칸 쪽은 그대로, 보이는 크기도 그대로).
  * - 최소 · 최대에 닿으면 그 방향 버튼만 잠근다. 위 · 아래 화살표 키로도 바뀐다.
+ * - 담은 목록처럼 수량을 줄이다 빼는 곳에는 onRemove 와 removeLabel 을 준다. 최소에 닿으면 빼기가 휴지통으로 바뀌어 그 자리에서 뺀다.
+ *   빼기를 빠르게 이어 누르다 지워지지 않게, 최소에 닿고 0.5초 동안은 휴지통을 눌러도 지우지 않는다.
  * - 문구를 갖지 않는다. decrementLabel · incrementLabel · inputLabel(접근 가능한 이름)을 준다.
  */
 type StepperProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> & {
@@ -29,7 +31,10 @@ type StepperProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange
   decrementLabel: string
   incrementLabel: string
   inputLabel: string
-}
+} & (
+    | { /** 최소에서 한 번 더 누르면 부른다. 주면 빼기가 휴지통으로 바뀐다 */ onRemove: () => void; /** 휴지통 버튼의 접근 가능한 이름(「정기 이용권 빼기」) */ removeLabel: string }
+    | { onRemove?: undefined; removeLabel?: undefined }
+  )
 
 function Stepper({
   value,
@@ -44,12 +49,16 @@ function Stepper({
   decrementLabel,
   incrementLabel,
   inputLabel,
+  onRemove,
+  removeLabel,
   className,
   ...props
 }: StepperProps) {
   const [inner, setInner] = React.useState(defaultValue ?? min)
   const [draft, setDraft] = React.useState<string | null>(null)
   const current = value ?? inner
+  const removable = onRemove !== undefined && current <= min
+  const loweredAt = React.useRef(-Infinity)
 
   const commit = (next: number) => {
     const clamped = Math.min(max, Math.max(min, Number.isFinite(next) ? Math.trunc(next) : current))
@@ -94,7 +103,7 @@ function Stepper({
       data-slot="stepper"
       data-size={size}
       className={cn(
-        "inline-flex items-center rounded-control border border-border-strong bg-surface",
+        "inline-flex w-fit items-center rounded-control border border-border-strong bg-surface",
         size === "sm" ? "h-control-sm" : "h-control-md",
         "has-[input:focus-visible]:border-fg has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-fg",
         disabled && "border-border bg-surface-muted",
@@ -102,8 +111,23 @@ function Stepper({
       )}
       {...props}
     >
-      <button type="button" className={button("start")} aria-label={decrementLabel} disabled={disabled || current <= min} onClick={() => commit(current - step)}>
-        <MinusIcon aria-hidden className="size-4" />
+      <button
+        type="button"
+        className={button("start")}
+        aria-label={removable ? removeLabel : decrementLabel}
+        disabled={disabled || (current <= min && !removable)}
+        // Enter 를 누르고 있으면 click 이 이어진다. 휴지통까지 눌리지 않게 막는다
+        onKeyDown={(event) => {
+          if (event.repeat && removable) event.preventDefault()
+        }}
+        onClick={(event) => {
+          const passed = event.timeStamp - loweredAt.current > 500
+          loweredAt.current = event.timeStamp
+          if (!removable) commit(current - step)
+          else if (passed) onRemove()
+        }}
+      >
+        {removable ? <TrashIcon aria-hidden className="size-4" /> : <MinusIcon aria-hidden className="size-4" />}
       </button>
       <input
         type="text"

@@ -107,9 +107,9 @@
 
 **아이콘**
 
-도형은 lucide 하나다. 컴포넌트가 쓰는 아이콘 22개는 레지스트리의 `icons` 항목(`lib/ds-icons.tsx`)으로 들어오고, 화면에서도 이 파일을 먼저 쓴다. 이 목록에 없는 아이콘은 `lucide-react`에서 그대로 골라 넣는다. 같은 격자라 함께 놓아도 어긋나지 않는다.
+도형은 lucide 하나다. 컴포넌트가 쓰는 아이콘 24개는 레지스트리의 `icons` 항목(`lib/ds-icons.tsx`)으로 들어오고, 화면에서도 이 파일을 먼저 쓴다. 이 목록에 없는 아이콘은 `lucide-react`에서 그대로 골라 넣는다. 같은 격자라 함께 놓아도 어긋나지 않는다.
 
-- **어디서 가져오나**: 목록에 있는 이름(`CheckIcon` · `XIcon` · 화살표 · `InfoIcon` · `CircleAlertIcon` · `CircleCheckIcon` · `TriangleAlertIcon` · `OctagonXIcon` · `SearchIcon` · `PlusIcon` · `MinusIcon` · `CalendarIcon` · `MoreHorizontalIcon` · `StarIcon` · `FileIcon` · `RotateCwIcon`)은 `@/lib/ds-icons`에서 가져온다. 안내 · 오류 · 성공 아이콘을 `lucide-react`에서 가져오면 한 화면에 원 모양 틀과 사각 틀이 섞인다.
+- **어디서 가져오나**: 목록에 있는 이름(`CheckIcon` · `XIcon` · 화살표 · `InfoIcon` · `CircleAlertIcon` · `CircleCheckIcon` · `TriangleAlertIcon` · `OctagonXIcon` · `SearchIcon` · `PlusIcon` · `MinusIcon` · `CalendarIcon` · `MoreHorizontalIcon` · `StarIcon` · `FileIcon` · `ImageIcon` · `TrashIcon` · `RotateCwIcon`)은 `@/lib/ds-icons`에서 가져온다. 안내 · 오류 · 성공 아이콘을 `lucide-react`에서 가져오면 한 화면에 원 모양 틀과 사각 틀이 섞인다.
 - **크기**: 글자 크기를 따른다(em). `size-[1em]` · `size-[1.15em]`로 두고 임의 px를 쓰지 않는다.
 - **선 굵기 · 끝 모양**: 테마의 세 값(`--ds-icon-stroke` · `--ds-icon-cap` · `--ds-icon-join`)이 한 곳에서 정하고, 컴포넌트 안 아이콘과 직접 넣은 lucide 아이콘에 똑같이 걸린다. 아이콘마다 `strokeWidth` · `stroke-*`를 주지 않는다. 선 굵기는 라벨 글자의 세로획 굵기(Pretendard 라벨 500이면 0.104em)이고 아이콘 크기와 무관하다. 끝 모양은 `radius` 입력을 따른다(`none`은 각진 끝, 나머지는 둥근 끝). 바꾸려면 theme.css의 세 값을 고친다.
 - **틀 · 모서리**: 상태 아이콘의 틀(lucide에서는 원)은 `ds-icons`가 사각 틀로 들이고, 모서리 반경을 `--ds-icon-frame`이 정한다. `radius`가 `none`이면 직각, `sm` · `md` · `lg`면 둥근 사각, `full`이면 원이다. 달력 · 복사 · 이미지처럼 lucide 기본 모서리(`rx="2"`)를 가진 아이콘은 목록에 없어도 `--ds-icon-corner`가 같은 방식으로 정한다. 값은 아이콘 안 24칸 좌표라 `px`로 적는다(단위 규칙 대상이 아니다).

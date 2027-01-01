@@ -1,4 +1,4 @@
-// @iduk-ds scroll-row v0.1.0
+// @iduk-ds scroll-row v0.1.1
 "use client"
 
 import * as React from "react"
@@ -15,8 +15,8 @@ import { cn } from "@/lib/ds"
  * 탭은 TabsList(line)가, 칩은 ChipRow 가 이 훅을 쓴다. 따로 쓸 때는 ScrollRow 를 쓴다.
  * 문구를 갖지 않는다.
  */
-const ACTIVE = "[aria-selected=true],[aria-pressed=true],[data-state=active],[aria-current=true]"
-const ACTIVE_ATTRS = ["aria-selected", "aria-pressed", "data-state", "aria-current"]
+const ACTIVE = "[aria-selected=true],[aria-pressed=true],[data-state=active],[aria-current=true],[role=radio][aria-checked=true]"
+const ACTIVE_ATTRS = ["aria-selected", "aria-pressed", "data-state", "aria-current", "aria-checked"]
 
 /** 줄 요소의 ref 를 돌려준다. 끝 흐림(--fade-start · --fade-end)을 갱신하고 새로 선택된 것을 보이는 자리로 옮긴다. 받은 ref 도 함께 채운다 */
 function useScrollRow(forwarded?: React.Ref<HTMLDivElement>) {

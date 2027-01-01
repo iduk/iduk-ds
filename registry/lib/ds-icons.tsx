@@ -1,4 +1,4 @@
-// @iduk-ds icons v0.2.0
+// @iduk-ds icons v0.3.0
 // 자동으로 만든 파일이다.
 import * as React from "react"
 
@@ -152,6 +152,12 @@ export const FileIcon = createIcon(["file"], [
   ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5" }],
 ])
 
+export const ImageIcon = createIcon(["image"], [
+  ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2" }],
+  ["circle", { cx: "9", cy: "9", r: "2" }],
+  ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" }],
+])
+
 // 틀이 radius 를 따른다
 export const InfoIcon = createIcon(["info"], [
   ["rect", { x: "2", y: "2", width: "20", height: "20", rx: "3", "data-ds-frame": "" }],
@@ -192,6 +198,14 @@ export const SearchIcon = createIcon(["search"], [
 
 export const StarIcon = createIcon(["star"], [
   ["path", { d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" }],
+])
+
+export const TrashIcon = createIcon(["trash", "trash-2"], [
+  ["path", { d: "M10 11v6" }],
+  ["path", { d: "M14 11v6" }],
+  ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" }],
+  ["path", { d: "M3 6h18" }],
+  ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }],
 ])
 
 export const TriangleAlertIcon = createIcon(["triangle-exclamation-point", "alert-triangle", "triangle-alert"], [

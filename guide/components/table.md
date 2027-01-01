@@ -20,7 +20,7 @@ npx shadcn@latest add @iduk-ds/table
 
 - **경계**: 상자로 감싸지 않고 좌우를 연다. 머리 위 2px · 머리 아래 1px · 합계(`TableFooter`) 위 1px을 `fg`로 긋고 행 구분은 `border` 1px이다. 진한 선은 「여기서 표가 시작한다 · 여기까지 더했다」만 알린다. 행 사이에 진한 선을 쓰지 않는다.
 - 바깥 상단선과 겹치지 않게 카드 안에서는 머리 위 선이 1px이다.
-- 머리: `fg` + `font-label`, 면 없음. 머리를 화면에 고정하면(`sticky`) `bg-surface`를 준다. 푸터: `font-label`.
+- 머리: `fg` + `font-label`, 면 없음. 행이 많으면 `Table`에 `stickyHeader`를 줘 머리를 위에 남긴다. 푸터: `font-label`.
 - Hover `surface-hover`, 선택(`data-state="selected"`) `surface-muted`. 선택은 색만으로 알리지 않는다. 선택 열에 Checkbox를 둔다.
 - 표는 가로 스크롤 상자(`table-container`)로 감싼다. 칸은 기본이 줄바꿈 없음이라 열이 찌그러지지 않고, 모자란 폭은 스크롤이 받는다.
 - 표 설명은 `TableCaption`(설명과 같은 `fg-tertiary`). 스크린 리더가 표 이름으로 읽는다. 머리 칸은 `th`라서 열 · 행 머리로 읽힌다.

@@ -12,10 +12,20 @@
 - [기초](foundations.md): 입력, 단계 생성, 시맨틱 토큰, 밝은 · 어두운 화면, 단위, 글자, 밀도
 - [브랜드 색](brand.md): 버튼 위계, 브랜드 토큰, 적용 범위, 보조색(palette)
 - [규정 원장](compliance.md): 웹 접근성 · 다크 패턴 규정과 반영 위치
-- [홈 화면 예시](https://iduk-ds.vercel.app/examples/home.tsx): 요약, 바로 가기, 알림, 최근 내역. 불러오는 중 · 비어 있음 · 오류 구성의 기준으로 참고한다
-- [목록 관리 화면 예시](https://iduk-ds.vercel.app/examples/list.tsx): 검색, 필터, 여러 개 선택과 일괄 처리, 페이지 이동. 넓은 폭은 표, 좁은 폭은 목록
-- [AI 챗봇 화면 예시](https://iduk-ds.vercel.app/examples/chat.tsx): 추천 질문, 답변 멈추기와 다시 시도, 근거 링크, 이모지 반응, 상담원 연결
-- [설정 화면 예시](https://iduk-ds.vercel.app/examples/settings.tsx): 컴포넌트를 조합한 완성 화면. 화면을 만들 때 구성 · 문구 · 저장 방식의 기준으로 참고한다
+
+## 화면 (레지스트리 이름)
+
+만들 화면이 아래에 있으면 처음부터 짜지 말고 설치한 뒤 내용을 바꾼다: `npx shadcn@latest add iduk/iduk-ds/<이름>`. 데이터와 동작은 props로 넘기고, 견본 내용은 파일 위쪽에 모여 있다.
+
+- [`login-screen`](https://iduk-ds.vercel.app/examples/login.tsx): 이메일과 비밀번호, 로그인 유지, 찾기 · 가입 링크, 간편 로그인
+- [`home-screen`](https://iduk-ds.vercel.app/examples/home.tsx): 요약, 바로 가기, 알림, 최근 내역, 푸터. 불러오는 중 · 비어 있음 · 오류 상태
+- [`browse-screen`](https://iduk-ds.vercel.app/examples/browse.tsx): 검색, 분류 칩, 정렬, 카드 격자, 더 보기
+- [`detail-screen`](https://iduk-ds.vercel.app/examples/detail.tsx): 그림, 가격, 핵심 정보, 안내 · 후기 · 자주 묻는 질문 탭, 하단 버튼
+- [`apply-screen`](https://iduk-ds.vercel.app/examples/apply.tsx): 고르기, 신청자 정보, 약관 동의, 완료를 한 단계씩
+- [`checkout-screen`](https://iduk-ds.vercel.app/examples/checkout.tsx): 결제 내용, 결제 수단, 금액, 환불 기준, 동의, 완료와 실패
+- [`list-screen`](https://iduk-ds.vercel.app/examples/list.tsx): 검색, 필터, 여러 개 선택과 일괄 처리, 페이지 이동. 넓은 폭은 표, 좁은 폭은 목록
+- [`chat-screen`](https://iduk-ds.vercel.app/examples/chat.tsx): 추천 질문, 답변 멈추기와 다시 시도, 근거 링크, 이모지 반응, 상담원 연결
+- [`settings-screen`](https://iduk-ds.vercel.app/examples/settings.tsx): 프로필, 알림, 화면, 개인정보, 이용권. 바로 저장과 버튼 저장을 나눈 기준
 
 ## 컴포넌트 (레지스트리 이름)
 

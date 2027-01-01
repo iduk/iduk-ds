@@ -1,4 +1,4 @@
-// @iduk-ds select v0.3.1
+// @iduk-ds select v0.3.2
 "use client"
 
 import * as React from "react"
@@ -34,13 +34,14 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-2 rounded-control border border-border-control bg-surface px-control-pad-md py-2 text-fg whitespace-nowrap outline-none motion-safe:transition-colors",
+        "flex w-fit max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-border-control bg-surface px-control-pad-md py-2 text-fg whitespace-nowrap outline-none motion-safe:transition-colors",
         "text-body md:pointer-fine:text-body-sm",
         "focus-visible:not-data-press-focus:border-fg focus-visible:not-data-press-focus:ring-1 focus-visible:not-data-press-focus:ring-fg data-[state=open]:border-fg data-[state=open]:ring-1 data-[state=open]:ring-fg",
         "aria-invalid:border-danger-fg aria-invalid:focus-visible:ring-1 aria-invalid:focus-visible:ring-danger-fg",
         "disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-fg-disabled",
         "data-[placeholder]:text-fg-tertiary data-[size=default]:h-control-md data-[size=sm]:h-control-sm",
-        "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
+        // 고른 값이 길면 말줄임한다. 아이콘이 든 값은 아이콘과 글자를 나란히 놓는다
+        "*:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:has-[svg]:flex *:data-[slot=select-value]:has-[svg]:items-center *:data-[slot=select-value]:has-[svg]:gap-2",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-fg-tertiary",
         className
       )}

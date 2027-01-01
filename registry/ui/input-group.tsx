@@ -1,4 +1,4 @@
-// @iduk-ds input-group v0.1.1
+// @iduk-ds input-group v0.1.2
 "use client"
 
 import * as React from "react"
@@ -22,9 +22,11 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
         "has-[>[data-align=inline-end]]:[&>input]:pr-2",
         "has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3",
         "has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3",
-        "has-[[data-slot=input-group-control]:focus-visible]:border-fg has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-fg",
+        "has-[:is([data-slot=input-group-control],[data-slot=format-input]):focus-visible]:border-fg has-[:is([data-slot=input-group-control],[data-slot=format-input]):focus-visible]:ring-1 has-[:is([data-slot=input-group-control],[data-slot=format-input]):focus-visible]:ring-fg",
         "has-[[data-slot][aria-invalid=true]]:border-danger-fg has-[[data-slot][aria-invalid=true]]:ring-danger-fg",
-        "has-[[data-slot=input-group-control]:disabled]:border-border has-[[data-slot=input-group-control]:disabled]:bg-surface-muted",
+        "has-[:is([data-slot=input-group-control],[data-slot=format-input]):disabled]:border-border has-[:is([data-slot=input-group-control],[data-slot=format-input]):disabled]:bg-surface-muted",
+        // 숫자 형식 입력(format-input)을 그대로 안에 둘 수 있다. 칸의 테두리 · 면은 묶음이 그린다
+        "[&>[data-slot=format-input]]:h-full [&>[data-slot=format-input]]:flex-1 [&>[data-slot=format-input]]:rounded-none [&>[data-slot=format-input]]:border-0 [&>[data-slot=format-input]]:bg-transparent [&>[data-slot=format-input]]:ring-0!",
         className
       )}
       {...props}

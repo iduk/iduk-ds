@@ -30,7 +30,7 @@ npx shadcn@latest add @iduk-ds/tabs
 - Trigger 높이는 `control-md`(36px), 글자는 `font-label` + `text-body-sm`. 선택 안 함은 `fg-secondary`, 선택은 `fg`. 비활성은 `fg-disabled`.
 - **선택은 색만으로 알리지 않는다.** 인디케이터(모양)과 글자 색이 함께 바뀌고 `aria-selected`가 같이 바뀐다. 인디케이터는 메인색(`brand-selected`)이다.
 - 건수는 `TabsCount`로 라벨 옆에 둔다(「후기 24」). 들어가 보기 전에 볼 것이 있는지 안다.
-- 상세 화면처럼 길면 `TabsList`에 `sticky top-0 bg-bg`를 줘 위에 붙인다.
-- 가로 `line` 탭이 줄보다 길면 잘리지 않고 옆으로 넘어간다. 따로 줄 것은 없다. 더 있는 쪽 끝이 흐려지고, 고른 탭이 가려져 있으면 보이는 자리로 옮긴다. 스크롤 막대가 없어 PC에서는 트랙패드 · Shift+휠 · 방향키로 넘긴다. `segment`와 세로 탭은 넘기지 않는다.
+- 상세 화면처럼 길면 `Tabs`에 `followScroll`을 준다. 내용이 모두 이어지고 탭 줄이 위에 붙어, 내려 읽으면 탭이 따라 바뀐다. 한 번에 한 탭만 보이는 화면은 `TabsList`에 `sticky top-0 bg-bg`를 준다.
+- 가로 탭이 줄보다 길면 잘리지 않고 옆으로 넘어간다. 따로 줄 것은 없다. 더 있는 쪽 끝이 흐려지고, 고른 탭이 가려져 있으면 보이는 자리로 옮긴다. 스크롤 막대가 없어 PC에서는 트랙패드 · Shift+휠 · 방향키로 넘긴다. 세로 탭은 넘기지 않는다.
 - 방향키로 탭을 옮기고 Home · End로 처음 · 끝에 간다(Radix). `orientation="vertical"`도 된다.
 - 라벨은 한두 단어로, 탭 수는 5개 안팎으로 둔다. 넘길 수 있다고 탭을 늘리지 않는다.

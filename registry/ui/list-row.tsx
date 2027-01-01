@@ -1,4 +1,4 @@
-// @iduk-ds list-row v0.1.1
+// @iduk-ds list-row v0.1.2
 import * as React from "react"
 import { Slot } from "radix-ui"
 
@@ -9,6 +9,7 @@ import { cn } from "@/lib/ds"
  * - 높이는 최소 56px, 좌우 여백 16px. 행 사이는 옅은 구분선이고 마지막 행에는 없다. 카드로 감싸지 않아도 목록으로 읽힌다.
  * - 눌리는 행(asChild 로 a · button)은 마우스 올림 · 눌림에서 면 색(surface-hover · pressed)만 바뀐다. 크기는 바뀌지 않는다.
  * - ListRowContent 의 첫 줄은 제목(font-label), 둘째 줄은 설명(fg-tertiary). 오른쪽 값은 숫자 폭을 맞춘다(tabular-nums).
+ * - 오른쪽 값이 길면 줄의 3/5 까지만 차지하고 띄어쓰기에서 줄을 바꾼다. 이름이 값에 밀려 사라지지 않는다. 금액은 줄을 바꾸지 않는다.
  * - 로딩 중에는 Skeleton 을 같은 칸 구조로 놓는다. 문구를 갖지 않는다.
  */
 function List({ className, ...props }: React.ComponentProps<"ul">) {
@@ -52,7 +53,7 @@ function ListRowDescription({ className, ...props }: React.ComponentProps<"div">
 }
 
 function ListRowTrailing({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="list-row-trailing" className={cn("flex shrink-0 items-center gap-2 text-body-sm text-fg-secondary tabular-nums [&_svg:not([class*='size-'])]:size-5 [&_svg]:text-fg-tertiary", className)} {...props} />
+  return <div data-slot="list-row-trailing" className={cn("flex max-w-3/5 shrink-0 items-center justify-end gap-2 text-right text-body-sm text-fg-secondary tabular-nums has-[button,[role=button],input]:max-w-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 [&_svg]:text-fg-tertiary", className)} {...props} />
 }
 
 export { List, ListItem, ListRow, ListRowLeading, ListRowContent, ListRowTitle, ListRowDescription, ListRowTrailing }

@@ -21,7 +21,7 @@ iduk-ds는 디자인 시스템입니다. 테마는 npm 패키지로 설치하고
 | `packages/theme` | 설정값 4개와 선택값 2개로 `theme.css`를 만드는 테마 생성기 (`@iduk-ds/theme`) | npm |
 | `registry` | 컴포넌트 소스 코드 | shadcn CLI(GitHub 주소 또는 `@iduk-ds` 레지스트리) |
 | `guide` | 적용 방법, 사용 규칙, 컴포넌트 규격, `llms.txt` | GitHub 저장소 |
-| `examples` | 컴포넌트를 조합한 화면 예시 | GitHub 저장소 |
+| `registry/screens` | 로그인 · 결제 등 상황별 화면 9개 | shadcn CLI(GitHub 주소 또는 `@iduk-ds` 레지스트리) |
 
 ## 테마 설정
 
@@ -47,13 +47,18 @@ npx shadcn@latest add iduk/iduk-ds/setup    # shadcn/ui를 이미 쓰는 프로�
 
 테마 패키지, shadcn 색 연결, AI 도구가 읽는 가이드 폴더(`iduk-ds/`)를 설치합니다. shadcn/ui를 이미 쓰던 프로젝트는 앱 CSS의 `--radius` 줄과 `@theme inline` 블록을 지워 주세요.
 
-### 2. 컴포넌트
+### 2. 화면과 컴포넌트
+
+로그인, 홈, 둘러보기, 상세, 신청, 결제, 목록 관리, AI 챗봇, 설정 화면을 골라 설치하고 내용만 바꿔 사용합니다. 화면에 쓰인 컴포넌트도 함께 설치됩니다.
 
 ```bash
-# 전체
+# 화면 (예: 로그인)
+npx shadcn@latest add iduk/iduk-ds/login-screen
+
+# 컴포넌트 전체
 npx shadcn@latest add iduk/iduk-ds/all
 
-# 골라서 (예: 상단 바, 입력 화면, 하단 버튼)
+# 컴포넌트를 골라서 (예: 상단 바, 입력 화면, 하단 버튼)
 npx shadcn@latest add \
   iduk/iduk-ds/app-bar \
   iduk/iduk-ds/field \

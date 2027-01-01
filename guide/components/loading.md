@@ -39,5 +39,5 @@ npx shadcn@latest add @iduk-ds/spinner @iduk-ds/skeleton
 ## Skeleton
 
 - 모양과 크기는 `className`으로 준다(`h-4 w-40`, `size-12 rounded-full`). 스크린 리더에는 숨기고, 감싼 영역에 `aria-busy="true"`를 준다.
-- 면은 `surface-muted`이고 `motion-safe` 에서만 깜박인다.
+- 면은 옅은 글자색(`fg` 8%)이라 회색 카드 위에서도 보이고 `motion-safe` 에서만 깜박인다.
 - 3초 넘게 걸리면 스켈레톤을 계속 두지 말고 진행 상황이나 다시 시도 안내(Alert)로 바꾼다.

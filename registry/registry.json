@@ -140,7 +140,7 @@
       "name": "icons",
       "type": "registry:lib",
       "title": "아이콘 (ds 틀)",
-      "description": "컴포넌트가 쓰는 아이콘 22개. lucide 도형 그대로이고 상태 아이콘의 틀만 radius 를 따른다. lucide-react 를 따로 설치하지 않는다. @iduk-ds/theme 의 아이콘 규칙이 굵기 · 끝 모양 · 틀 모서리를 정한다.",
+      "description": "컴포넌트가 쓰는 아이콘 24개. lucide 도형 그대로이고 상태 아이콘의 틀만 radius 를 따른다. lucide-react 를 따로 설치하지 않는다. @iduk-ds/theme 의 아이콘 규칙이 굵기 · 끝 모양 · 틀 모서리를 정한다.",
       "files": [
         {
           "path": "lib/ds-icons.tsx",
@@ -547,7 +547,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "탭",
-      "description": "같은 자리에서 내용을 바꾼다(shadcn tabs). 밑줄(line)과 알약(segment) 두 가지. 밑줄 탭은 줄보다 길면 옆으로 넘긴다. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "같은 자리에서 내용을 바꾼다(shadcn tabs). 밑줄(line)과 알약(segment) 두 가지. 밑줄 탭은 줄보다 길면 옆으로 넘긴다. 긴 화면에서는 스크롤을 따라 탭이 바뀌게 할 수 있다. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [
         "radix-ui",
         "class-variance-authority"
@@ -602,7 +602,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "표",
-      "description": "컴팩트 행 높이의 표(shadcn table). 머리 36px · 행 40px, 선택 · hover 면, 머리 칸 정렬. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "컴팩트 행 높이의 표(shadcn table). 머리 36px · 행 40px, 선택 · hover 면, 머리 칸 정렬, 머리 행 고정. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [],
       "registryDependencies": [
         "@iduk-ds/cn",
@@ -798,7 +798,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@iduk-ds/cn"
+        "@iduk-ds/cn",
+        "@iduk-ds/scroll-row"
       ],
       "files": [
         {
@@ -865,7 +866,7 @@
       "name": "stepper",
       "type": "registry:ui",
       "title": "수량 조절",
-      "description": "빼기 · 숫자 · 더하기. 직접 입력할 수 있고 최소 · 최대에서 그 방향만 잠근다. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "빼기 · 숫자 · 더하기. 직접 입력할 수 있고 최소 · 최대에서 그 방향만 잠근다. 최소에서 한 번 더 눌러 빼게 할 수 있다. @iduk-ds/theme 토큰이 필요하다.",
       "registryDependencies": [
         "@iduk-ds/cn",
         "@iduk-ds/icons"
@@ -978,10 +979,11 @@
       "name": "media-card",
       "type": "registry:ui",
       "title": "목록 카드",
-      "description": "그림 · 분류 · 이름 · 정보 · 가격을 정해진 순서로 놓는 카드. 가로형(목록)과 세로형(격자, 옆으로 넘기는 줄). @iduk-ds/theme 토큰이 필요하다.",
+      "description": "그림 · 분류 · 이름 · 정보 · 가격을 정해진 순서로 놓는 카드. 가로형(목록)과 세로형(격자, 옆으로 넘기는 줄). 그림이 없을 때와 마감 표시를 갖는다. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [],
       "registryDependencies": [
-        "@iduk-ds/cn"
+        "@iduk-ds/cn",
+        "@iduk-ds/icons"
       ],
       "files": [
         {
@@ -1155,7 +1157,7 @@
       "name": "format-input",
       "type": "registry:ui",
       "title": "숫자 형식 입력",
-      "description": "생년월일 · 휴대폰 번호 · 사업자등록번호를 한 칸에 숫자만 쳐서 입력한다. 점과 하이픈은 자동으로 들어간다. @iduk-ds/theme 토큰이 필요하다.",
+      "description": "생년월일 · 휴대폰 번호 · 사업자등록번호 · 금액을 한 칸에 숫자만 쳐서 입력한다. 점 · 하이픈 · 쉼표는 자동으로 들어간다. @iduk-ds/theme 토큰이 필요하다.",
       "dependencies": [],
       "registryDependencies": [
         "@iduk-ds/cn",
@@ -1373,6 +1375,304 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "login-screen",
+      "type": "registry:block",
+      "title": "로그인 화면",
+      "description": "이메일과 비밀번호, 로그인 유지, 찾기 · 가입 링크, 간편 로그인. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/button",
+        "@iduk-ds/checkbox",
+        "@iduk-ds/field",
+        "@iduk-ds/input",
+        "@iduk-ds/input-group",
+        "@iduk-ds/social-button"
+      ],
+      "files": [
+        {
+          "path": "screens/login-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "home-screen",
+      "type": "registry:block",
+      "title": "홈 화면",
+      "description": "이용권 요약, 분류 타일, 알림, 최근 내역, 푸터. 불러오는 중 · 비어 있음 · 오류 상태를 담는다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/alert",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/badge",
+        "@iduk-ds/button",
+        "@iduk-ds/card",
+        "@iduk-ds/footer",
+        "@iduk-ds/list-row",
+        "@iduk-ds/skeleton"
+      ],
+      "files": [
+        {
+          "path": "screens/home-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "browse-screen",
+      "type": "registry:block",
+      "title": "둘러보기 화면",
+      "description": "검색, 분류 칩, 정렬, 카드 격자, 더 보기. 불러오는 중 · 결과 없음 · 오류 상태를 담는다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/badge",
+        "@iduk-ds/bottom-sheet",
+        "@iduk-ds/button",
+        "@iduk-ds/chip",
+        "@iduk-ds/empty",
+        "@iduk-ds/media-card",
+        "@iduk-ds/price",
+        "@iduk-ds/rating",
+        "@iduk-ds/search-field",
+        "@iduk-ds/skeleton"
+      ],
+      "files": [
+        {
+          "path": "screens/browse-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "detail-screen",
+      "type": "registry:block",
+      "title": "상세 화면",
+      "description": "그림, 가격, 핵심 정보, 안내 · 후기 · 자주 묻는 질문 탭, 하단 버튼. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/accordion",
+        "@iduk-ds/action-bar",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/button",
+        "@iduk-ds/empty",
+        "@iduk-ds/price",
+        "@iduk-ds/rating",
+        "@iduk-ds/skeleton",
+        "@iduk-ds/tabs"
+      ],
+      "files": [
+        {
+          "path": "screens/detail-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "apply-screen",
+      "type": "registry:block",
+      "title": "신청 화면",
+      "description": "고르기, 신청자 정보, 약관 동의를 한 단계씩 묻고 완료 화면까지 보여 준다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/action-bar",
+        "@iduk-ds/agreement",
+        "@iduk-ds/alert",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/button",
+        "@iduk-ds/field",
+        "@iduk-ds/format-input",
+        "@iduk-ds/input",
+        "@iduk-ds/price",
+        "@iduk-ds/progress",
+        "@iduk-ds/radio-group",
+        "@iduk-ds/result"
+      ],
+      "files": [
+        {
+          "path": "screens/apply-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "checkout-screen",
+      "type": "registry:block",
+      "title": "결제 화면",
+      "description": "결제 내용, 결제 수단, 금액, 환불 기준, 동의와 완료 · 실패 화면. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/action-bar",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/button",
+        "@iduk-ds/checkbox",
+        "@iduk-ds/field",
+        "@iduk-ds/price",
+        "@iduk-ds/radio-group",
+        "@iduk-ds/result"
+      ],
+      "files": [
+        {
+          "path": "screens/checkout-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "list-screen",
+      "type": "registry:block",
+      "title": "목록 관리 화면",
+      "description": "검색, 필터, 정렬, 여러 개 선택과 일괄 처리, 페이지 이동. 넓은 폭은 표, 좁은 폭은 목록. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/action-bar",
+        "@iduk-ds/alert-dialog",
+        "@iduk-ds/avatar",
+        "@iduk-ds/badge",
+        "@iduk-ds/bottom-sheet",
+        "@iduk-ds/button",
+        "@iduk-ds/checkbox",
+        "@iduk-ds/chip",
+        "@iduk-ds/dialog",
+        "@iduk-ds/dropdown-menu",
+        "@iduk-ds/empty",
+        "@iduk-ds/field",
+        "@iduk-ds/input",
+        "@iduk-ds/list-row",
+        "@iduk-ds/pagination",
+        "@iduk-ds/search-field",
+        "@iduk-ds/select",
+        "@iduk-ds/skeleton",
+        "@iduk-ds/table",
+        "@iduk-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "screens/list-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다. 알림(toast)이 보이려면 앱 맨 위에 <Toaster /> (components/ui/toast)를 한 번 둔다."
+    },
+    {
+      "name": "chat-screen",
+      "type": "registry:block",
+      "title": "AI 챗봇 화면",
+      "description": "추천 질문, 답변 멈추기와 다시 시도, 근거 링크, 평가, 상담원 연결. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/accordion",
+        "@iduk-ds/alert",
+        "@iduk-ds/avatar",
+        "@iduk-ds/button",
+        "@iduk-ds/chip",
+        "@iduk-ds/spinner",
+        "@iduk-ds/textarea"
+      ],
+      "files": [
+        {
+          "path": "screens/chat-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다."
+    },
+    {
+      "name": "settings-screen",
+      "type": "registry:block",
+      "title": "설정 화면",
+      "description": "프로필, 알림, 화면, 개인정보, 이용권. 넓은 폭은 메뉴와 내용을 나란히 둔다. @iduk-ds/theme 토큰이 필요하다.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@iduk-ds/cn",
+        "@iduk-ds/icons",
+        "@iduk-ds/alert-dialog",
+        "@iduk-ds/app-bar",
+        "@iduk-ds/avatar",
+        "@iduk-ds/badge",
+        "@iduk-ds/button",
+        "@iduk-ds/checkbox",
+        "@iduk-ds/field",
+        "@iduk-ds/input",
+        "@iduk-ds/label",
+        "@iduk-ds/list-row",
+        "@iduk-ds/segmented-control",
+        "@iduk-ds/select",
+        "@iduk-ds/slider",
+        "@iduk-ds/switch",
+        "@iduk-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "screens/settings-screen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "screen"
+      ],
+      "docs": "제목 · 데이터 · 동작은 props 로 넘긴다. 견본 내용은 파일 위쪽에 모여 있다. 알림(toast)이 보이려면 앱 맨 위에 <Toaster /> (components/ui/toast)를 한 번 둔다."
     }
   ]
 }

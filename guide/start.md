@@ -43,8 +43,12 @@ npx shadcn@latest add iduk/iduk-ds/setup      # shadcn/ui 를 이미 쓰는 프�
 
 - 순서: 필수 설치 뒤에 전체 또는 골라 받기
 - 방식: shadcn CLI로 소스 복사(자체 CLI 없음)
+- 만들 화면이 [llms.txt](llms.txt)의 「화면」에 있으면 그 화면을 먼저 설치하고 내용 변경(쓰는 컴포넌트도 함께 설치)
 
 ```bash
+# 화면 (예: 로그인)
+npx shadcn@latest add iduk/iduk-ds/login-screen
+
 # 전체
 npx shadcn@latest add iduk/iduk-ds/all
 

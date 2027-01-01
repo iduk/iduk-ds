@@ -162,7 +162,7 @@ export default [
 ## 칸 옆 버튼 · 단위
 
 - 「인증번호 받기」 · 「재전송」은 칸 **옆**에 `outline` 버튼으로 둔다. 칸이 너무 좁아지면 `code-field`는 버튼을 아랫줄로 내린다. `secondary`는 비활성 버튼과 바탕색이 같아 눌리지 않는 것처럼 보인다. 높이는 칸과 같게 맞춘다. 주소는 `address-field`를 쓴다([korean-input.md](korean-input.md)). 칸 안의 버튼은 「적용」처럼 짧은 것만 둔다.
-- 금액 · 개수는 `InputGroupAddon`으로 단위(원, 개)를 칸 안 오른쪽에 붙이고 숫자를 오른쪽으로 맞춘다. `inputMode="numeric"`으로 숫자 자판을 연다.
+- 금액 · 개수는 `InputGroupAddon`으로 단위(원, 개)를 칸 안 오른쪽에 붙이고 숫자를 오른쪽으로 맞춘다. 금액은 그 안에 `FormatInput format="#,###"`을 둬 쉼표가 들어가게 한다.
 - 주소처럼 검색으로만 채우는 칸은 `readOnly`로 둔다. 비활성으로 두면 값이 제출되지 않는다.
 
 ## Agreement

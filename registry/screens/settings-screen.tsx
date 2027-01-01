@@ -1,8 +1,10 @@
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react"
+"use client"
+
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { BellIcon, LockKeyholeIcon, MonitorIcon, TicketIcon, UserIcon } from "lucide-react"
-import { ChevronLeftIcon, ChevronRightIcon } from "@/lib/ds-icons"
 
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
+import { AppBar, AppBarBack, AppBarLeading, AppBarTitle } from "@/components/ui/app-bar"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -16,19 +18,19 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { toast } from "@/components/ui/toast"
+import { ChevronRightIcon } from "@/lib/ds-icons"
 import { cn } from "@/lib/ds"
 
 /*
- * 설정 화면 예시. 넓은 화면은 「왼쪽 분류 + 오른쪽 내용」, 좁은 화면은 「분류 목록 → 내용」 두 단계로 바뀐다.
- * 폭은 화면이 아니라 이 상자의 폭(container query)으로 정하므로 어느 틀 안에 넣어도 같은 코드가 맞는다.
- * 저장 방식은 컨트롤 종류로 나눈다: 스위치 · 선택은 바꾸는 즉시 저장하고, 글자를 쓰는 폼은 저장 버튼을 누를 때 저장한다.
+ * 설정 화면. 넓은 폭은 「왼쪽 분류 + 오른쪽 내용」, 좁은 폭은 「분류 목록 → 내용」 두 단계로 바뀐다.
+ *   <SettingsScreen defaultValues={settings} onChange={(patch) => api.save(patch)} onDeleteAccount={deleteAccount} />
+ * - 저장 방식은 컨트롤 종류로 나눈다. 스위치 · 선택은 바꾸는 즉시, 글자를 쓰는 폼은 저장 버튼을 누를 때 onChange 를 부른다.
+ *   onChange 가 실패(reject)하면 바꾸기 전 값으로 되돌리고 알린다. 알림(toast)은 앱에 <Toaster /> 가 있어야 보인다.
+ * - 테마를 고르면 html 에 light · dark 클래스를 붙인다. 이미 쓰는 테마 도구(next-themes 등)가 있으면 onThemeChange 를 넘긴다.
+ * - 쓰지 않는 분류는 SECTIONS 에서 지운다.
  */
-/* 모달 · 선택 목록은 기본이 body 에 그려져 틀의 테마(어둡게)를 따르지 못한다. 틀 요소를 container 로 넘겨 틀 안에 그린다 */
-const FrameContext = createContext<RefObject<HTMLDivElement | null> | null>(null)
-const useFrame = () => useContext(FrameContext)?.current ?? undefined
-
 type SectionId = "profile" | "alerts" | "display" | "privacy" | "plan"
-type Theme = "light" | "dark" | "system"
+export type Theme = "light" | "dark" | "system"
 
 const SECTIONS: { id: SectionId; title: string; icon: ReactNode }[] = [
   { id: "profile", title: "프로필", icon: <UserIcon /> },
@@ -42,7 +44,8 @@ const SIZE_LABEL = ["작게", "보통", "크게"]
 const KEEP_LABEL: Record<string, string> = { "3": "3개월", "6": "6개월", "12": "1년" }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const today = () => new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/\.\s/g, ".").replace(/\.$/, "")
-const saved = () => toast.success("저장했어요", { id: "settings-saved" })
+/** 바꾼 값과 알림 문구를 받는다. 저장에 실패하면 되돌리고 false 를 준다 */
+type Save = (patch: Partial<SettingsValues>, message?: string) => Promise<boolean>
 
 /* 바꾸는 즉시 저장하는 스위치 행. 행 전체를 눌러도 바뀐다 */
 function SwitchRow({ title, description, checked, onCheckedChange, disabled, nested }: { title: string; description?: string; checked: boolean; onCheckedChange: (v: boolean) => void; disabled?: boolean; nested?: boolean }) {
@@ -67,7 +70,6 @@ function SwitchRow({ title, description, checked, onCheckedChange, disabled, nes
 /* 값을 고르는 행. 현재 값이 오른쪽에 보인다 */
 function SelectRow({ title, description, value, onValueChange, options }: { title: string; description?: string; value: string; onValueChange: (v: string) => void; options: [string, string][] }) {
   const id = useId()
-  const frame = useFrame()
   return (
     <ListItem>
       <ListRow className="gap-4">
@@ -78,7 +80,7 @@ function SelectRow({ title, description, value, onValueChange, options }: { titl
         <ListRowTrailing>
           <Select value={value} onValueChange={onValueChange}>
             <SelectTrigger size="sm" className="w-32" aria-labelledby={`${id}-t`}><SelectValue placeholder={`${title} 선택`} /></SelectTrigger>
-            <SelectContent position="popper" align="end" container={frame}>{options.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent>
+            <SelectContent position="popper" align="end">{options.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent>
           </Select>
         </ListRowTrailing>
       </ListRow>
@@ -96,8 +98,7 @@ function Group({ title, children, className }: { title?: string; children: React
   )
 }
 
-function ProfilePanel({ s, set, dirtyRef }: { s: State; set: (p: Partial<State>) => void; dirtyRef: { current: boolean } }) {
-  const frame = useFrame()
+function ProfilePanel({ s, save, dirtyRef, onDelete }: { s: SettingsValues; save: Save; dirtyRef: { current: boolean }; onDelete?: () => void }) {
   const uid = useId()
   const saved0 = s.profile
   const [name, setName] = useState(saved0.name)
@@ -110,11 +111,9 @@ function ProfilePanel({ s, set, dirtyRef }: { s: State; set: (p: Partial<State>)
   const emailRef = useRef<HTMLInputElement>(null)
   const agreeRef = useRef<HTMLButtonElement>(null)
   const dirty = name !== saved0.name || email !== saved0.email
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => { dirtyRef.current = dirty }, [dirty, dirtyRef])
-  useEffect(() => () => clearTimeout(timer.current), [])
 
-  const save = () => {
+  const submit = async () => {
     if (!EMAIL.test(email)) {
       setError("올바른 이메일 형식이 아니에요. @ 뒤에 도메인을 적어 주세요")
       emailRef.current?.focus()
@@ -122,18 +121,15 @@ function ProfilePanel({ s, set, dirtyRef }: { s: State; set: (p: Partial<State>)
     }
     setError("")
     setBusy(true)
-    timer.current = setTimeout(() => {
-      setBusy(false)
-      set({ profile: { name, email } })
-      saved()
-    }, 700)
+    await save({ profile: { name, email } })
+    setBusy(false)
   }
 
   return (
     <div className="flex flex-col gap-8">
       <form
         noValidate
-        onSubmit={(e) => { e.preventDefault(); save() }}
+        onSubmit={(e) => { e.preventDefault(); void submit() }}
         className="mx-4 flex flex-col gap-5 @2xl:mx-0 @2xl:rounded-lg @2xl:border @2xl:border-border @2xl:p-5"
       >
         <div className="flex items-center gap-3">
@@ -173,7 +169,7 @@ function ProfilePanel({ s, set, dirtyRef }: { s: State; set: (p: Partial<State>)
       </Group>
 
       <AlertDialog open={asking} onOpenChange={setAsking}>
-        <AlertDialogContent container={frame} className="sm:max-w-[min(28rem,calc(100%-2rem))]">
+        <AlertDialogContent className="sm:max-w-[min(28rem,calc(100%-2rem))]">
           <AlertDialogHeader>
             <AlertDialogTitle>계정 삭제</AlertDialogTitle>
             <AlertDialogDescription>계정을 삭제할까요? 프로필, 활동 기록, 이용권이 모두 사라지고 복구할 수 없어요</AlertDialogDescription>
@@ -187,7 +183,7 @@ function ProfilePanel({ s, set, dirtyRef }: { s: State; set: (p: Partial<State>)
           </Field>
           <AlertDialogFooter>
             <AlertDialogCancel>취소</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={(e) => { if (!agree) { e.preventDefault(); setAgreeError(true); agreeRef.current?.focus(); return } toast.success("계정을 삭제했어요") }}>삭제하기</AlertDialogAction>
+            <AlertDialogAction variant="destructive" onClick={(e) => { if (!agree) { e.preventDefault(); setAgreeError(true); agreeRef.current?.focus(); return } onDelete?.() }}>삭제하기</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -195,11 +191,8 @@ function ProfilePanel({ s, set, dirtyRef }: { s: State; set: (p: Partial<State>)
   )
 }
 
-function AlertsPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
-  const toggle = (key: keyof State, label: string) => (v: boolean) => {
-    set({ [key]: v } as Partial<State>)
-    toast.success(`${label} ${v ? "켰어요" : "껐어요"}`, { id: "settings-saved" })
-  }
+function AlertsPanel({ s, save }: { s: SettingsValues; save: Save }) {
+  const toggle = (key: keyof SettingsValues, label: string) => (v: boolean) => void save({ [key]: v }, `${label} ${v ? "켰어요" : "껐어요"}`)
   return (
     <div className="flex flex-col gap-8">
       <Group title="앱 알림">
@@ -215,20 +208,21 @@ function AlertsPanel({ s, set }: { s: State; set: (p: Partial<State>) => void })
           title="혜택과 이벤트 소식 받기"
           description={s.marketing ? `${s.marketingDate}에 동의했어요` : "받지 않아도 서비스 이용에는 영향이 없어요"}
           checked={s.marketing}
-          onCheckedChange={(v) => { set({ marketing: v, marketingDate: v ? today() : "" }); toast.success(v ? "광고성 정보 수신에 동의했어요" : "수신 동의를 철회했어요", { id: "settings-saved" }) }}
+          onCheckedChange={(v) => void save({ marketing: v, marketingDate: v ? today() : "" }, v ? "광고성 정보 수신에 동의했어요" : "수신 동의를 철회했어요")}
         />
       </Group>
     </div>
   )
 }
 
-function DisplayPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
+function DisplayPanel({ s, save }: { s: SettingsValues; save: Save }) {
+  const [size, setSize] = useState(s.size) // 끄는 동안의 값. 손을 떼면 저장한다
   return (
     <div className="flex flex-col gap-8">
       <Group title="테마">
         <ListItem>
           <ListRow className="flex-col items-stretch gap-3">
-            <SegmentedControl fill aria-label="테마" value={s.theme} onValueChange={(v) => { set({ theme: v as Theme }); saved() }}>
+            <SegmentedControl fill aria-label="테마" value={s.theme} onValueChange={(v) => void save({ theme: v as Theme })}>
               {(Object.keys(THEME_LABEL) as Theme[]).map((t) => <SegmentedControlItem key={t} value={t}>{THEME_LABEL[t]}</SegmentedControlItem>)}
             </SegmentedControl>
           </ListRow>
@@ -237,25 +231,35 @@ function DisplayPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }
       <Group title="글자 크기">
         <ListItem>
           <ListRow className="flex-col items-stretch gap-3">
-            <div className="flex items-center justify-between text-body-sm"><span className="font-label">{SIZE_LABEL[s.size]}</span><span className="text-fg-tertiary">{["14px", "16px", "18px"][s.size]}</span></div>
-            <Slider aria-label="글자 크기" min={0} max={2} step={1} value={[s.size]} onValueChange={([v]) => set({ size: v })} onValueCommit={saved} thumbLabels={["글자 크기"]} />
-            <p className={cn("rounded-md bg-surface-subtle px-3 py-2.5 text-fg", ["text-body-sm", "text-body", "text-body-lg"][s.size])}>글자는 이 크기로 보여요</p>
+            <div className="flex items-center justify-between text-body-sm"><span className="font-label">{SIZE_LABEL[size]}</span><span className="text-fg-tertiary">{["14px", "16px", "18px"][size]}</span></div>
+            <Slider aria-label="글자 크기" min={0} max={2} step={1} value={[size]} onValueChange={([v]) => setSize(v)} onValueCommit={async ([v]) => { if (!(await save({ size: v }))) setSize(s.size) }} thumbLabels={["글자 크기"]} />
+            <p className={cn("rounded-md bg-surface-subtle px-3 py-2.5 text-fg", ["text-body-sm", "text-body", "text-body-lg"][size])}>글자는 이 크기로 보여요</p>
           </ListRow>
         </ListItem>
       </Group>
       <Group title="언어">
-        <SelectRow title="표시 언어" value={s.lang} onValueChange={(v) => { set({ lang: v }); saved() }} options={[["ko", "한국어"], ["en", "English"]]} />
+        <SelectRow title="표시 언어" value={s.lang} onValueChange={(v) => void save({ lang: v })} options={[["ko", "한국어"], ["en", "English"]]} />
       </Group>
     </div>
   )
 }
 
-function PrivacyPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
+function PrivacyPanel({ s, save, onExport }: { s: SettingsValues; save: Save; onExport?: () => Promise<unknown> | void }) {
   const [busy, setBusy] = useState(false)
+  const request = async () => {
+    setBusy(true)
+    try {
+      await onExport?.()
+      toast.success("요청했어요")
+    } catch {
+      toast.error("요청하지 못했어요. 다시 시도해 주세요")
+    }
+    setBusy(false)
+  }
   return (
     <div className="flex flex-col gap-8">
       <Group title="활동 기록">
-        <SelectRow title="보관 기간" description="지나면 자동으로 지워요" value={s.keep} onValueChange={(v) => { set({ keep: v }); saved() }} options={Object.entries(KEEP_LABEL)} />
+        <SelectRow title="보관 기간" description="지나면 자동으로 지워요" value={s.keep} onValueChange={(v) => void save({ keep: v })} options={Object.entries(KEEP_LABEL)} />
         <ListItem>
           <ListRow className="gap-4">
             <ListRowContent>
@@ -263,7 +267,7 @@ function PrivacyPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }
               <ListRowDescription className="whitespace-normal">파일이 준비되면 이메일로 알려요</ListRowDescription>
             </ListRowContent>
             <ListRowTrailing>
-              <Button variant="outline" size="sm" loading={busy} onClick={() => { setBusy(true); setTimeout(() => { setBusy(false); toast.success("요청했어요") }, 800) }}>요청하기</Button>
+              <Button variant="outline" size="sm" loading={busy} onClick={() => void request()}>요청하기</Button>
             </ListRowTrailing>
           </ListRow>
         </ListItem>
@@ -283,7 +287,7 @@ function PrivacyPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }
             <ListRow className="gap-4">
               <ListRowContent><ListRowTitle>{d.name}</ListRowTitle><ListRowDescription>{d.seen}</ListRowDescription></ListRowContent>
               <ListRowTrailing>
-                <Button variant="outline" size="sm" aria-label={`${d.name} 로그아웃`} onClick={() => { set({ devices: s.devices.filter((x) => x.id !== d.id) }); toast.success("로그아웃했어요", { id: "settings-saved" }) }}>로그아웃</Button>
+                <Button variant="outline" size="sm" aria-label={`${d.name} 로그아웃`} onClick={() => void save({ devices: s.devices.filter((x) => x.id !== d.id) }, "로그아웃했어요")}>로그아웃</Button>
               </ListRowTrailing>
             </ListRow>
           </ListItem>
@@ -293,8 +297,7 @@ function PrivacyPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }
   )
 }
 
-function PlanPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
-  const frame = useFrame()
+function PlanPanel({ s, save }: { s: SettingsValues; save: Save }) {
   const [asking, setAsking] = useState(false)
   return (
     <div className="flex flex-col gap-8">
@@ -302,29 +305,29 @@ function PlanPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-body-sm text-fg-tertiary">현재 이용권</p>
-            <p className="text-title-3 font-title">12개월 이용권</p>
+            <p className="text-title-3 font-title">{s.plan.name}</p>
           </div>
           {s.cancelled ? <Badge variant="warning">해지 예정</Badge> : <Badge variant="success">이용 중</Badge>}
         </div>
       </section>
       <Group title="결제 정보">
-        <ListItem><ListRow><ListRowContent><ListRowTitle>결제 금액</ListRowTitle><ListRowDescription>한 달에 8,250원</ListRowDescription></ListRowContent><ListRowTrailing>99,000원</ListRowTrailing></ListRow></ListItem>
-        <ListItem><ListRow><ListRowContent><ListRowTitle>{s.cancelled ? "이용 종료일" : "다음 결제일"}</ListRowTitle></ListRowContent><ListRowTrailing>2027.12.22</ListRowTrailing></ListRow></ListItem>
+        <ListItem><ListRow><ListRowContent><ListRowTitle>결제 금액</ListRowTitle><ListRowDescription>{s.plan.note}</ListRowDescription></ListRowContent><ListRowTrailing>{s.plan.price}</ListRowTrailing></ListRow></ListItem>
+        <ListItem><ListRow><ListRowContent><ListRowTitle>{s.cancelled ? "이용 종료일" : "다음 결제일"}</ListRowTitle></ListRowContent><ListRowTrailing>{s.plan.next}</ListRowTrailing></ListRow></ListItem>
       </Group>
       <div className="px-4 @2xl:px-0">
         {s.cancelled
-          ? <Button variant="outline" onClick={() => { set({ cancelled: false }); toast.success("해지를 취소했어요") }}>해지 취소</Button>
+          ? <Button variant="outline" onClick={() => void save({ cancelled: false }, "해지를 취소했어요")}>해지 취소</Button>
           : <Button variant="outline" onClick={() => setAsking(true)}>이용권 해지</Button>}
       </div>
       <AlertDialog open={asking} onOpenChange={setAsking}>
-        <AlertDialogContent container={frame} className="sm:max-w-[min(28rem,calc(100%-2rem))]">
+        <AlertDialogContent className="sm:max-w-[min(28rem,calc(100%-2rem))]">
           <AlertDialogHeader>
             <AlertDialogTitle>이용권 해지</AlertDialogTitle>
-            <AlertDialogDescription>이용권을 해지할까요? 다음 결제일부터 요금을 청구하지 않고, 2027.12.22까지는 그대로 쓸 수 있어요</AlertDialogDescription>
+            <AlertDialogDescription>이용권을 해지할까요? 다음 결제일부터 요금을 청구하지 않고, {s.plan.next}까지는 그대로 쓸 수 있어요</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>유지하기</AlertDialogCancel>
-            <AlertDialogAction onClick={() => { set({ cancelled: true }); toast.success("해지를 신청했어요") }}>해지하기</AlertDialogAction>
+            <AlertDialogAction onClick={() => void save({ cancelled: true }, "해지를 신청했어요")}>해지하기</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -332,28 +335,64 @@ function PlanPanel({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
   )
 }
 
-type State = {
+export type SettingsValues = {
   profile: { name: string; email: string }
   push: boolean; comment: boolean; mention: boolean; digest: boolean; marketing: boolean; marketingDate: string
-  theme: Theme; size: number; lang: string; keep: string; cancelled: boolean
+  theme: Theme; size: number; lang: string; keep: string
+  plan: { name: string; price: string; note: string; next: string }; cancelled: boolean
   devices: { id: string; name: string; seen: string }[]
 }
-const INITIAL: State = {
+const SAMPLE: SettingsValues = {
   profile: { name: "홍길동", email: "hong@example.com" },
   push: true, comment: true, mention: true, digest: false, marketing: false, marketingDate: "",
-  theme: "system", size: 1, lang: "ko", keep: "6", cancelled: false,
+  theme: "system", size: 1, lang: "ko", keep: "6",
+  plan: { name: "12개월 이용권", price: "99,000원", note: "한 달에 8,250원", next: "2027.12.22" }, cancelled: false,
   devices: [{ id: "d1", name: "노트북", seen: "마지막 접속 3일 전" }, { id: "d2", name: "태블릿", seen: "마지막 접속 2주 전" }],
 }
 
-export function SettingsScreen({ className, navLabel = "설정 분류" }: { className?: string; navLabel?: string }) {
-  const [s, setS] = useState(INITIAL)
-  const set = (p: Partial<State>) => setS((prev) => ({ ...prev, ...p }))
+type SettingsScreenProps = {
+  defaultValues?: SettingsValues
+  onChange?: (patch: Partial<SettingsValues>) => Promise<unknown> | void
+  onThemeChange?: (theme: Theme) => void
+  onExport?: () => Promise<unknown> | void
+  onDeleteAccount?: () => void
+  /** 화면을 나가는 뒤로 가기. 주면 좁은 폭의 분류 목록 위에 나온다 */
+  onBack?: () => void
+  className?: string
+}
+
+/** 테마 토큰은 light-dark() 라서 color-scheme 만 바꾸면 모든 색이 따라온다. 기기 설정은 둘 다 뗀다 */
+function applyTheme(theme: Theme) {
+  const html = document.documentElement
+  html.classList.toggle("dark", theme === "dark")
+  html.classList.toggle("light", theme === "light")
+}
+
+export function SettingsScreen({ defaultValues = SAMPLE, onChange, onThemeChange = applyTheme, onExport, onDeleteAccount, onBack, className }: SettingsScreenProps) {
+  const [s, setS] = useState(defaultValues)
+  const save: Save = async (patch, message = "저장했어요") => {
+    const before = Object.fromEntries(Object.keys(patch).map((k) => [k, s[k as keyof SettingsValues]])) as Partial<SettingsValues>
+    const apply = (p: Partial<SettingsValues>) => {
+      setS((prev) => ({ ...prev, ...p }))
+      if (p.theme) onThemeChange(p.theme)
+    }
+    if (!patch.profile) apply(patch) // 글자를 쓰는 폼은 저장이 끝난 뒤에 반영한다
+    try {
+      await onChange?.(patch)
+      if (patch.profile) apply(patch)
+      toast.success(message, { id: "settings-saved" })
+      return true
+    } catch {
+      apply(before)
+      toast.error("저장하지 못했어요. 다시 시도해 주세요", { id: "settings-saved" })
+      return false
+    }
+  }
   const [section, setSection] = useState<SectionId | null>(null) // null = 좁은 화면의 분류 목록
-  const [leaving, setLeaving] = useState<SectionId | null | undefined>(undefined)
+  const [leaving, setLeaving] = useState<SectionId | "exit" | null | undefined>(undefined) // exit = 화면 나가기
   const dirtyRef = useRef(false)
   const navRef = useRef<HTMLElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
-  const frame = rootRef.current ?? undefined
   const [wide, setWide] = useState(false) // 분류와 내용이 나란히 보이는 폭(@2xl, 42rem)인지
   const titleRef = useRef<HTMLHeadingElement>(null)
   const titleId = useId()
@@ -364,6 +403,10 @@ export function SettingsScreen({ className, navLabel = "설정 분류" }: { clas
     if (next) lastRef.current = next
     if (active === "profile" && dirtyRef.current && next !== "profile") { setLeaving(next); return }
     setSection(next)
+  }
+  const exit = () => {
+    if (active === "profile" && dirtyRef.current) setLeaving("exit")
+    else onBack?.()
   }
   // 좁은 화면에서 내용으로 들어가면 제목으로, 목록으로 돌아오면 방금 누른 분류로 포커스를 옮긴다
   useLayoutEffect(() => {
@@ -392,67 +435,56 @@ export function SettingsScreen({ className, navLabel = "설정 분류" }: { clas
   const current = SECTIONS.find((x) => x.id === active)!
 
   return (
-    // 모달은 이 상자 안에 뜬다. 기준은 transform 으로 잡는다(contain:layout 을 쓰면 아이폰에서 뒤 화면이 모달 위로 그려진다)
-    <FrameContext.Provider value={rootRef}>
-      <div
-        ref={rootRef}
-        className={cn("@container relative flex flex-col overflow-hidden bg-bg text-fg [transform:translate(0)]", s.theme === "dark" && "dark", className)}
-        style={{ colorScheme: s.theme === "system" ? undefined : s.theme }}
-      >
-        <div className="grid min-h-0 flex-1 grid-cols-1 @2xl:grid-cols-[15rem_1fr]">
-          <nav ref={navRef} aria-label={navLabel} className={cn("min-h-0 flex-col overflow-y-auto @2xl:flex @2xl:border-r @2xl:border-border @2xl:p-3", section ? "hidden" : "flex")}>
-            <h2 className="px-4 pt-5 pb-3 text-title-2 font-title @2xl:px-3 @2xl:pt-2">설정</h2>
-            <List className="@2xl:gap-0.5">
-              {SECTIONS.map((x) => (
-                <ListItem key={x.id} className="@2xl:border-b-0">
-                  <ListRow asChild className="@2xl:min-h-11 @2xl:rounded-md @2xl:px-3 @2xl:aria-[current=page]:bg-surface-muted @2xl:aria-[current=page]:font-title">
-                    <button type="button" aria-current={(wide || section !== null) && active === x.id ? "page" : undefined} data-last={lastRef.current === x.id ? "" : undefined} onClick={() => go(x.id)}>
-                      <ListRowLeading>{x.icon}</ListRowLeading>
-                      <ListRowContent><ListRowTitle className="@2xl:font-[inherit]">{x.title}</ListRowTitle></ListRowContent>
-                      <ListRowTrailing className="@2xl:hidden">{summary[x.id]}<ChevronRightIcon /></ListRowTrailing>
-                    </button>
-                  </ListRow>
-                </ListItem>
-              ))}
-            </List>
-          </nav>
+    <div ref={rootRef} className={cn("@container flex min-h-dvh flex-col bg-bg text-fg", className)}>
+      <AppBar className={cn(!onBack && !section && "hidden", !onBack && "@2xl:hidden")}>
+        <AppBarLeading>
+          {section ? <AppBarBack label="설정 목록" onClick={() => go(null)} className={cn("@2xl:hidden")} /> : null}
+          {onBack ? <AppBarBack label="뒤로" onClick={exit} className={cn(section && "hidden @2xl:inline-flex")} /> : null}
+        </AppBarLeading>
+        <AppBarTitle asChild><p>{section && !wide ? current.title : "설정"}</p></AppBarTitle>
+      </AppBar>
+      <main className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 content-start @2xl:grid-cols-[15rem_minmax(0,1fr)] @2xl:gap-6 @2xl:px-4">
+        <nav ref={navRef} aria-label="설정 분류" className={cn("flex-col @2xl:sticky @2xl:top-14 @2xl:flex @2xl:self-start @2xl:py-3", section ? "hidden" : "flex")}>
+          <h1 className={cn("px-4 pt-5 pb-3 text-title-2 font-title @2xl:px-3", onBack && "@max-2xl:sr-only")}>설정</h1>
+          <List className="@2xl:gap-0.5">
+            {SECTIONS.map((x) => (
+              <ListItem key={x.id} className="@2xl:border-b-0">
+                <ListRow asChild className="@2xl:min-h-11 @2xl:rounded-md @2xl:px-3 @2xl:aria-[current=page]:bg-surface-muted @2xl:aria-[current=page]:font-title">
+                  <button type="button" aria-current={(wide || section !== null) && active === x.id ? "page" : undefined} data-last={lastRef.current === x.id ? "" : undefined} onClick={() => go(x.id)}>
+                    <ListRowLeading>{x.icon}</ListRowLeading>
+                    <ListRowContent><ListRowTitle className="@2xl:font-[inherit]">{x.title}</ListRowTitle></ListRowContent>
+                    <ListRowTrailing className="@2xl:hidden">{summary[x.id]}<ChevronRightIcon /></ListRowTrailing>
+                  </button>
+                </ListRow>
+              </ListItem>
+            ))}
+          </List>
+        </nav>
 
-          <section aria-labelledby={titleId} className={cn("min-h-0 flex-col overflow-y-auto @2xl:flex", section ? "flex" : "hidden")}>
-            <div className="sticky top-0 z-10 flex items-center gap-1 bg-bg px-2 py-2 @2xl:hidden">
-              <Button variant="ghost" onClick={() => go(null)}><ChevronLeftIcon />설정</Button>
-            </div>
-            <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 pb-8 @2xl:px-8 @2xl:py-6">
-              <h2 id={titleId} ref={titleRef} tabIndex={-1} className="px-4 text-title-2 font-title outline-none @2xl:px-0">{current.title}</h2>
-              {active === "profile" ? <ProfilePanel s={s} set={set} dirtyRef={dirtyRef} /> : null}
-              {active === "alerts" ? <AlertsPanel s={s} set={set} /> : null}
-              {active === "display" ? <DisplayPanel s={s} set={set} /> : null}
-              {active === "privacy" ? <PrivacyPanel s={s} set={set} /> : null}
-              {active === "plan" ? <PlanPanel s={s} set={set} /> : null}
-            </div>
-          </section>
-        </div>
+        <section aria-labelledby={titleId} className={cn("min-w-0 flex-col @2xl:flex", section ? "flex" : "hidden")}>
+          <div className="flex w-full max-w-2xl flex-col gap-5 pt-2 pb-10 @2xl:py-8">
+            <h2 id={titleId} ref={titleRef} tabIndex={-1} className="px-4 text-title-2 font-title outline-none @max-2xl:sr-only @2xl:px-0">{current.title}</h2>
+            {active === "profile" ? <ProfilePanel s={s} save={save} dirtyRef={dirtyRef} onDelete={onDeleteAccount} /> : null}
+            {active === "alerts" ? <AlertsPanel s={s} save={save} /> : null}
+            {active === "display" ? <DisplayPanel s={s} save={save} /> : null}
+            {active === "privacy" ? <PrivacyPanel s={s} save={save} onExport={onExport} /> : null}
+            {active === "plan" ? <PlanPanel s={s} save={save} /> : null}
+          </div>
+        </section>
+      </main>
 
-        <AlertDialog open={leaving !== undefined} onOpenChange={(o) => { if (!o) setLeaving(undefined) }}>
-          <AlertDialogContent container={frame} className="sm:max-w-[min(28rem,calc(100%-2rem))]">
-            <AlertDialogHeader>
-              <AlertDialogTitle>저장하지 않은 변경</AlertDialogTitle>
-              <AlertDialogDescription>이 화면을 나가면 수정한 내용이 사라져요</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>계속 수정</AlertDialogCancel>
-              <AlertDialogAction onClick={() => { dirtyRef.current = false; setSection(leaving ?? null) }}>나가기</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
-    </FrameContext.Provider>
+      <AlertDialog open={leaving !== undefined} onOpenChange={(o) => { if (!o) setLeaving(undefined) }}>
+        <AlertDialogContent className="sm:max-w-[min(28rem,calc(100%-2rem))]">
+          <AlertDialogHeader>
+            <AlertDialogTitle>저장하지 않은 변경</AlertDialogTitle>
+            <AlertDialogDescription>이 화면을 나가면 수정한 내용이 사라져요</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>계속 수정</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { dirtyRef.current = false; if (leaving === "exit") onBack?.(); else setSection(leaving ?? null) }}>나가기</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
   )
-}
-
-export function SettingsDesktop() {
-  return <SettingsScreen className="h-[36rem]" navLabel="설정 분류, PC 화면" />
-}
-
-export function SettingsMobile() {
-  return <SettingsScreen className="h-[40rem]" navLabel="설정 분류, 모바일 화면" />
 }
